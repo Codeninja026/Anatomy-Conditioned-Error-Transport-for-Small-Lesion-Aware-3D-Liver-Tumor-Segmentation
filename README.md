@@ -59,7 +59,7 @@ Recreate the seed Dice and lesion detection plots from the released CSV files wi
 
 ![Recorded ACET-Net workflow for a local 9.1 mm example](assets/demo/acet_9mm_workflow.gif)
 
-The ~5-second GIF records the GPU workflow from the de-identified public LiTS-005
+The ~8-second GIF records the GPU workflow from the de-identified public LiTS-005
 case (reference lesion diameter 9.1 mm), through Stage 1 and Stage 2 to the
 result report and slice overlays. It shows the actual CT and model outputs.
 The case-level tumor Dice is 0.731; the paper-level five-seed means are reported
