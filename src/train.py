@@ -17,8 +17,7 @@ ABLATIONS = {"full": ("cers", "signed"), "no_signed_direction": ("cers", "absolu
 ACET_ABLATIONS = {
     "full": "Full ACET-Net",
     "anatomy_off": "A1: anatomy gate off",
-    "transformer_off": "A2: bottleneck transformer off",
-    "verification_off": "A3: self-verification off",
+    "verification_off": "A2: self-verification off",
 }
 
 

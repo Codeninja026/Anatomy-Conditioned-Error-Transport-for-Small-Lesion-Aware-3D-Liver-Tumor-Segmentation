@@ -1,0 +1,31 @@
+{
+  "seed": 44,
+  "checkpoint": "/kaggle/input/models/codeninjalucky/acet-stage2-5seed-anatomy-off-testing/pytorch/default/1/runs/acet_stage2_5seed/seed_44/checkpoints/best.pt",
+  "checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+  "best_checkpoint_epoch": 20,
+  "epoch_target": 20,
+  "LiTS_test_patient_count": 20,
+  "3DIRCADb_patient_count": 20,
+  "threshold_policy": "argmax default; no test/external tuning",
+  "roi_inference": false,
+  "split_seed": 42,
+  "training_protocol": {
+    "architecture": "acet",
+    "ablation": "anatomy_off",
+    "cerc_mode": "signed",
+    "loss_mode": "standard",
+    "base_channels": 32,
+    "batch_size": 2,
+    "patch_depth": 32,
+    "patch_height": 128,
+    "patch_width": 128,
+    "lr": 0.0002,
+    "lr_warmup_epochs": 5,
+    "min_lr": 1e-06,
+    "max_train_patches_per_patient": 64,
+    "instance_balanced": true,
+    "boundary_focus_weight": 0.2,
+    "amp": true,
+    "split_seed": 42
+  }
+}

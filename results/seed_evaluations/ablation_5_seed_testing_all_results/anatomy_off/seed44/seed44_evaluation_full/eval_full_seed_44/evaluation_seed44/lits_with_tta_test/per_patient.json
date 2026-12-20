@@ -1,0 +1,5137 @@
+[
+  {
+    "patient_id": "LiTS-009",
+    "metrics": {
+      "liver": {
+        "dice": 0.9728643981850045,
+        "iou": 0.947162571783033,
+        "precision": 0.9627438846825859,
+        "recall": 0.9831999490183375,
+        "specificity": 0.9993930850921893,
+        "asd_mm": 0.9438436573056979,
+        "hd95_mm": 2.320194125768359,
+        "rvd": 0.021247669978704534,
+        "rvd_percent": 2.1247669978704535,
+        "tp": 370279,
+        "fp": 14329,
+        "fn": 6327,
+        "tn": 23595241,
+        "prediction_voxels": 384608,
+        "reference_voxels": 376606,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8667102681491171,
+        "iou": 0.7647737765466297,
+        "precision": 0.8368274816872948,
+        "recall": 0.8988062940857298,
+        "specificity": 0.999973063681044,
+        "asd_mm": 0.8276472802467398,
+        "hd95_mm": 2.222982319008633,
+        "rvd": 0.07406402604449268,
+        "rvd_percent": 7.4064026044492675,
+        "tp": 3313,
+        "fp": 646,
+        "fn": 373,
+        "tn": 23981844,
+        "prediction_voxels": 3959,
+        "reference_voxels": 3686,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 370279,
+        "predicted": 384608,
+        "target": 376606,
+        "false_positive": 14329,
+        "false_negative": 6327
+      },
+      "tumor": {
+        "intersection": 3313,
+        "predicted": 3959,
+        "target": 3686,
+        "false_positive": 646,
+        "false_negative": 373
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 4,
+        "detection_recall": 1.0,
+        "local_dice": 0.7081141159362165
+      },
+      "medium_15_to_40mm": {
+        "lesions": 2,
+        "detection_recall": 1.0,
+        "local_dice": 0.9002691075708945
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.65227254129289,
+        "gt_voxel_bbox_zyx": [
+          [
+            315,
+            32,
+            152
+          ],
+          [
+            320,
+            36,
+            156
+          ]
+        ],
+        "gt_centroid_zyx": [
+          318.1309523809524,
+          34.26190476190476,
+          154.0952380952381
+        ],
+        "hit": true,
+        "intersection_voxels": 119,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            315,
+            32,
+            152
+          ],
+          [
+            320,
+            36,
+            156
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.258403423582632,
+        "gt_voxel_bbox_zyx": [
+          [
+            329,
+            120,
+            161
+          ],
+          [
+            334,
+            125,
+            167
+          ]
+        ],
+        "gt_centroid_zyx": [
+          331.45714285714286,
+          122.31428571428572,
+          164.00714285714287
+        ],
+        "hit": true,
+        "intersection_voxels": 164,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            329,
+            120,
+            161
+          ],
+          [
+            334,
+            125,
+            167
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.680447706131169,
+        "gt_voxel_bbox_zyx": [
+          [
+            332,
+            120,
+            173
+          ],
+          [
+            337,
+            126,
+            180
+          ]
+        ],
+        "gt_centroid_zyx": [
+          334.3354430379747,
+          122.84177215189874,
+          176.8860759493671
+        ],
+        "hit": true,
+        "intersection_voxels": 44,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            333,
+            121,
+            174
+          ],
+          [
+            335,
+            125,
+            178
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.307022175602436,
+        "gt_voxel_bbox_zyx": [
+          [
+            334,
+            91,
+            162
+          ],
+          [
+            339,
+            97,
+            169
+          ]
+        ],
+        "gt_centroid_zyx": [
+          336.67605633802816,
+          93.47887323943662,
+          165.61971830985917
+        ],
+        "hit": true,
+        "intersection_voxels": 215,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            334,
+            91,
+            163
+          ],
+          [
+            339,
+            97,
+            169
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 25.772393508109456,
+        "gt_voxel_bbox_zyx": [
+          [
+            247,
+            43,
+            105
+          ],
+          [
+            267,
+            60,
+            123
+          ]
+        ],
+        "gt_centroid_zyx": [
+          256.081981981982,
+          50.6036036036036,
+          113.90090090090091
+        ],
+        "hit": true,
+        "intersection_voxels": 2326,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            248,
+            43,
+            105
+          ],
+          [
+            267,
+            60,
+            122
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-009",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 19.366630348323696,
+        "gt_voxel_bbox_zyx": [
+          [
+            274,
+            43,
+            132
+          ],
+          [
+            287,
+            56,
+            142
+          ]
+        ],
+        "gt_centroid_zyx": [
+          280.5509554140127,
+          49.71868365180467,
+          137.82590233545648
+        ],
+        "hit": true,
+        "intersection_voxels": 967,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            274,
+            43,
+            133
+          ],
+          [
+            286,
+            55,
+            142
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 272.59831636799936,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-011",
+    "metrics": {
+      "liver": {
+        "dice": 0.9302705417763614,
+        "iou": 0.8696316013594141,
+        "precision": 0.8718705004439697,
+        "recall": 0.9970558042054105,
+        "specificity": 0.9960221758706052,
+        "asd_mm": 7.916007205760633,
+        "hd95_mm": 95.7594328195277,
+        "rvd": 0.1435824514049903,
+        "rvd_percent": 14.35824514049903,
+        "tp": 537101,
+        "fp": 78932,
+        "fn": 1586,
+        "tn": 19764077,
+        "prediction_voxels": 616033,
+        "reference_voxels": 538687,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.3151234943423774,
+        "iou": 0.1870306181398036,
+        "precision": 0.19783073632752826,
+        "recall": 0.7740585774058577,
+        "specificity": 0.9997423457274803,
+        "asd_mm": 26.937682160328286,
+        "hd95_mm": 67.02150491150431,
+        "rvd": 2.9127316198445907,
+        "rvd_percent": 291.2731619844591,
+        "tp": 1295,
+        "fp": 5251,
+        "fn": 378,
+        "tn": 20374772,
+        "prediction_voxels": 6546,
+        "reference_voxels": 1673,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 537101,
+        "predicted": 616033,
+        "target": 538687,
+        "false_positive": 78932,
+        "false_negative": 1586
+      },
+      "tumor": {
+        "intersection": 1295,
+        "predicted": 6546,
+        "target": 1673,
+        "false_positive": 5251,
+        "false_negative": 378
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 4,
+        "detection_recall": 0.75,
+        "local_dice": 0.5396698180833439
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8693221523410203
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-011",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.53246054359597,
+        "gt_voxel_bbox_zyx": [
+          [
+            248,
+            126,
+            198
+          ],
+          [
+            248,
+            131,
+            202
+          ]
+        ],
+        "gt_centroid_zyx": [
+          248.0,
+          128.44444444444446,
+          199.88888888888889
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-011",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.222726639012606,
+        "gt_voxel_bbox_zyx": [
+          [
+            259,
+            60,
+            177
+          ],
+          [
+            268,
+            69,
+            185
+          ]
+        ],
+        "gt_centroid_zyx": [
+          264.1813031161473,
+          64.56657223796034,
+          181.41076487252124
+        ],
+        "hit": true,
+        "intersection_voxels": 255,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            261,
+            61,
+            177
+          ],
+          [
+            268,
+            68,
+            185
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-011",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.369337972744763,
+        "gt_voxel_bbox_zyx": [
+          [
+            273,
+            90,
+            171
+          ],
+          [
+            279,
+            97,
+            180
+          ]
+        ],
+        "gt_centroid_zyx": [
+          275.69182389937106,
+          93.35849056603773,
+          175.1509433962264
+        ],
+        "hit": true,
+        "intersection_voxels": 77,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            274,
+            92,
+            172
+          ],
+          [
+            277,
+            96,
+            179
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-011",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.379406865528924,
+        "gt_voxel_bbox_zyx": [
+          [
+            274,
+            96,
+            156
+          ],
+          [
+            282,
+            107,
+            171
+          ]
+        ],
+        "gt_centroid_zyx": [
+          278.0129589632829,
+          101.51187904967603,
+          163.8574514038877
+        ],
+        "hit": true,
+        "intersection_voxels": 433,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            275,
+            96,
+            157
+          ],
+          [
+            281,
+            106,
+            171
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-011",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.208259044562928,
+        "gt_voxel_bbox_zyx": [
+          [
+            189,
+            40,
+            121
+          ],
+          [
+            200,
+            51,
+            132
+          ]
+        ],
+        "gt_centroid_zyx": [
+          194.4191176470588,
+          45.4485294117647,
+          126.93676470588235
+        ],
+        "hit": true,
+        "intersection_voxels": 751,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            189,
+            40,
+            121
+          ],
+          [
+            200,
+            50,
+            132
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 235.1306999389999,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-012",
+    "metrics": {
+      "liver": {
+        "dice": 0.963995378418045,
+        "iou": 0.9304933185974078,
+        "precision": 0.9341399024424358,
+        "recall": 0.9958222461806671,
+        "specificity": 0.9974440894902188,
+        "asd_mm": 1.3011784557255668,
+        "hd95_mm": 4.401610617193509,
+        "rvd": 0.0660311625453044,
+        "rvd_percent": 6.60311625453044,
+        "tp": 694590,
+        "fp": 48971,
+        "fn": 2914,
+        "tn": 19110933,
+        "prediction_voxels": 743561,
+        "reference_voxels": 697504,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.3132832080200501,
+        "iou": 0.18573551263001487,
+        "precision": 0.1899696048632219,
+        "recall": 0.8928571428571429,
+        "specificity": 0.9999731584425411,
+        "asd_mm": 16.188021216042525,
+        "hd95_mm": 32.960990379996424,
+        "rvd": 3.7,
+        "rvd_percent": 370.0,
+        "tp": 125,
+        "fp": 533,
+        "fn": 15,
+        "tn": 19856735,
+        "prediction_voxels": 658,
+        "reference_voxels": 140,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 694590,
+        "predicted": 743561,
+        "target": 697504,
+        "false_positive": 48971,
+        "false_negative": 2914
+      },
+      "tumor": {
+        "intersection": 125,
+        "predicted": 658,
+        "target": 140,
+        "false_positive": 533,
+        "false_negative": 15
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8445945945945946
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-012",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.82287484388941,
+        "gt_voxel_bbox_zyx": [
+          [
+            274,
+            39,
+            131
+          ],
+          [
+            279,
+            47,
+            136
+          ]
+        ],
+        "gt_centroid_zyx": [
+          276.2785714285714,
+          42.69285714285714,
+          133.70714285714286
+        ],
+        "hit": true,
+        "intersection_voxels": 156,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            274,
+            39,
+            131
+          ],
+          [
+            279,
+            46,
+            136
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 222.25385451699913,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-014",
+    "metrics": {
+      "liver": {
+        "dice": 0.9742371426101636,
+        "iou": 0.9497683948990066,
+        "precision": 0.9543262827001971,
+        "recall": 0.9949965380487292,
+        "specificity": 0.9990469728474016,
+        "asd_mm": 1.0088909231071927,
+        "hd95_mm": 2.7421875,
+        "rvd": 0.042616719339908064,
+        "rvd_percent": 4.261671933990806,
+        "tp": 501529,
+        "fp": 24003,
+        "fn": 2522,
+        "tn": 25162058,
+        "prediction_voxels": 525532,
+        "reference_voxels": 504051,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.6700507614213198,
+        "iou": 0.5038167938931297,
+        "precision": 0.5373134328358209,
+        "recall": 0.8898876404494382,
+        "specificity": 0.9999867261806079,
+        "asd_mm": 18.748331120406302,
+        "hd95_mm": 87.84273141743483,
+        "rvd": 0.6561797752808989,
+        "rvd_percent": 65.61797752808988,
+        "tp": 396,
+        "fp": 341,
+        "fn": 49,
+        "tn": 25689326,
+        "prediction_voxels": 737,
+        "reference_voxels": 445,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 501529,
+        "predicted": 525532,
+        "target": 504051,
+        "false_positive": 24003,
+        "false_negative": 2522
+      },
+      "tumor": {
+        "intersection": 396,
+        "predicted": 737,
+        "target": 445,
+        "false_positive": 341,
+        "false_negative": 49
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8139773895169579
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-014",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.382245207518858,
+        "gt_voxel_bbox_zyx": [
+          [
+            231,
+            115,
+            161
+          ],
+          [
+            240,
+            127,
+            171
+          ]
+        ],
+        "gt_centroid_zyx": [
+          235.72359550561796,
+          120.28988764044944,
+          165.84494382022473
+        ],
+        "hit": true,
+        "intersection_voxels": 528,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            232,
+            115,
+            161
+          ],
+          [
+            240,
+            126,
+            171
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 295.4054720490003,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-019",
+    "metrics": {
+      "liver": {
+        "dice": 0.9627927898361168,
+        "iou": 0.9282550105720837,
+        "precision": 0.9499517136418961,
+        "recall": 0.9759857844298018,
+        "specificity": 0.9985893013581417,
+        "asd_mm": 4.559026492358341,
+        "hd95_mm": 5.622929849099188,
+        "rvd": 0.027405678008724257,
+        "rvd_percent": 2.7405678008724257,
+        "tp": 498718,
+        "fp": 26275,
+        "fn": 12271,
+        "tn": 18599248,
+        "prediction_voxels": 524993,
+        "reference_voxels": 510989,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.5020787478601125,
+        "iou": 0.33518367346938777,
+        "precision": 0.3550674507090972,
+        "recall": 0.8568447412353923,
+        "specificity": 0.9998051125016698,
+        "asd_mm": 6.727801458596284,
+        "hd95_mm": 49.57844075865096,
+        "rvd": 1.4131886477462436,
+        "rvd_percent": 141.31886477462436,
+        "tp": 2053,
+        "fp": 3729,
+        "fn": 343,
+        "tn": 19130387,
+        "prediction_voxels": 5782,
+        "reference_voxels": 2396,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 498718,
+        "predicted": 524993,
+        "target": 510989,
+        "false_positive": 26275,
+        "false_negative": 12271
+      },
+      "tumor": {
+        "intersection": 2053,
+        "predicted": 5782,
+        "target": 2396,
+        "false_positive": 3729,
+        "false_negative": 343
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 4,
+        "detection_recall": 0.5,
+        "local_dice": 0.3360912765877064
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.6002631084382635
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-019",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.286161640667583,
+        "gt_voxel_bbox_zyx": [
+          [
+            226,
+            57,
+            136
+          ],
+          [
+            238,
+            68,
+            148
+          ]
+        ],
+        "gt_centroid_zyx": [
+          231.88888888888889,
+          61.60666666666667,
+          141.48666666666668
+        ],
+        "hit": true,
+        "intersection_voxels": 1107,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            226,
+            57,
+            136
+          ],
+          [
+            238,
+            67,
+            148
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-019",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.861977733905577,
+        "gt_voxel_bbox_zyx": [
+          [
+            229,
+            39,
+            146
+          ],
+          [
+            233,
+            42,
+            154
+          ]
+        ],
+        "gt_centroid_zyx": [
+          231.14666666666668,
+          40.36,
+          150.54666666666665
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-019",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.32211063955821,
+        "gt_voxel_bbox_zyx": [
+          [
+            237,
+            72,
+            173
+          ],
+          [
+            245,
+            87,
+            182
+          ]
+        ],
+        "gt_centroid_zyx": [
+          242.36160714285714,
+          80.03571428571429,
+          177.14285714285714
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-019",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.5928431923557405,
+        "gt_voxel_bbox_zyx": [
+          [
+            253,
+            50,
+            139
+          ],
+          [
+            257,
+            52,
+            141
+          ]
+        ],
+        "gt_centroid_zyx": [
+          255.14814814814815,
+          51.0,
+          139.88888888888889
+        ],
+        "hit": true,
+        "intersection_voxels": 24,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            253,
+            50,
+            139
+          ],
+          [
+            256,
+            52,
+            141
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-019",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 21.895240835885055,
+        "gt_voxel_bbox_zyx": [
+          [
+            226,
+            45,
+            111
+          ],
+          [
+            244,
+            59,
+            136
+          ]
+        ],
+        "gt_centroid_zyx": [
+          233.8037037037037,
+          51.82345679012346,
+          125.81481481481481
+        ],
+        "hit": true,
+        "intersection_voxels": 3701,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            226,
+            45,
+            114
+          ],
+          [
+            244,
+            59,
+            136
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 222.45775692700045,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-020",
+    "metrics": {
+      "liver": {
+        "dice": 0.959994259413025,
+        "iou": 0.9230663081448071,
+        "precision": 0.9483593558540039,
+        "recall": 0.9719181934985709,
+        "specificity": 0.9986972879197047,
+        "asd_mm": 3.408754310325822,
+        "hd95_mm": 7.331977140849889,
+        "rvd": 0.02484167789260873,
+        "rvd_percent": 2.484167789260873,
+        "tp": 468242,
+        "fp": 25497,
+        "fn": 13529,
+        "tn": 19546748,
+        "prediction_voxels": 493739,
+        "reference_voxels": 481771,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.1783876500857633,
+        "iou": 0.09792843691148775,
+        "precision": 0.11182795698924732,
+        "recall": 0.4406779661016949,
+        "specificity": 0.9999588107578721,
+        "asd_mm": 45.579217737090005,
+        "hd95_mm": 88.99373793626022,
+        "rvd": 2.940677966101695,
+        "rvd_percent": 294.0677966101695,
+        "tp": 104,
+        "fp": 826,
+        "fn": 132,
+        "tn": 20052954,
+        "prediction_voxels": 930,
+        "reference_voxels": 236,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 468242,
+        "predicted": 493739,
+        "target": 481771,
+        "false_positive": 25497,
+        "false_negative": 13529
+      },
+      "tumor": {
+        "intersection": 104,
+        "predicted": 930,
+        "target": 236,
+        "false_positive": 826,
+        "false_negative": 132
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 3,
+        "detection_recall": 0.3333333333333333,
+        "local_dice": 0.19312906220984216
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-020",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.813760156741878,
+        "gt_voxel_bbox_zyx": [
+          [
+            251,
+            78,
+            168
+          ],
+          [
+            255,
+            88,
+            175
+          ]
+        ],
+        "gt_centroid_zyx": [
+          253.0078125,
+          84.4375,
+          171.3671875
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-020",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 2.808487756106212,
+        "gt_voxel_bbox_zyx": [
+          [
+            253,
+            91,
+            169
+          ],
+          [
+            255,
+            91,
+            169
+          ]
+        ],
+        "gt_centroid_zyx": [
+          254.0,
+          91.0,
+          169.0
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-020",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.186749681576178,
+        "gt_voxel_bbox_zyx": [
+          [
+            256,
+            116,
+            178
+          ],
+          [
+            261,
+            123,
+            184
+          ]
+        ],
+        "gt_centroid_zyx": [
+          259.2761904761905,
+          120.01904761904763,
+          181.16190476190476
+        ],
+        "hit": true,
+        "intersection_voxels": 254,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            256,
+            116,
+            178
+          ],
+          [
+            261,
+            123,
+            184
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 233.49413168899991,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-024",
+    "metrics": {
+      "liver": {
+        "dice": 0.9448401681605457,
+        "iou": 0.8954474380562906,
+        "precision": 0.89630989646039,
+        "recall": 0.9989265707289255,
+        "specificity": 0.9966688752822697,
+        "asd_mm": 2.1017715578022553,
+        "hd95_mm": 7.5,
+        "rvd": 0.11448794069303277,
+        "rvd_percent": 11.448794069303277,
+        "tp": 506243,
+        "fp": 58565,
+        "fn": 544,
+        "tn": 17522584,
+        "prediction_voxels": 564808,
+        "reference_voxels": 506787,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8326639892904953,
+        "iou": 0.713302752293578,
+        "precision": 0.7994858611825193,
+        "recall": 0.8687150837988827,
+        "specificity": 0.9999956876481749,
+        "asd_mm": 1.0269155315968979,
+        "hd95_mm": 1.5,
+        "rvd": 0.08659217877094973,
+        "rvd_percent": 8.659217877094973,
+        "tp": 311,
+        "fp": 78,
+        "fn": 47,
+        "tn": 18087500,
+        "prediction_voxels": 389,
+        "reference_voxels": 358,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 506243,
+        "predicted": 564808,
+        "target": 506787,
+        "false_positive": 58565,
+        "false_negative": 544
+      },
+      "tumor": {
+        "intersection": 311,
+        "predicted": 389,
+        "target": 358,
+        "false_positive": 78,
+        "false_negative": 47
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8360215053763441
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-024",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.256354792908196,
+        "gt_voxel_bbox_zyx": [
+          [
+            196,
+            58,
+            174
+          ],
+          [
+            202,
+            69,
+            185
+          ]
+        ],
+        "gt_centroid_zyx": [
+          198.76536312849163,
+          62.96648044692738,
+          179.69553072625698
+        ],
+        "hit": true,
+        "intersection_voxels": 386,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            196,
+            58,
+            175
+          ],
+          [
+            202,
+            68,
+            185
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 208.95955791800043,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-031",
+    "metrics": {
+      "liver": {
+        "dice": 0.950939631655135,
+        "iou": 0.9064679787260116,
+        "precision": 0.9122408911076689,
+        "recall": 0.9930671535590581,
+        "specificity": 0.9953325229746652,
+        "asd_mm": 1.4274464911883697,
+        "hd95_mm": 3.605551275463989,
+        "rvd": 0.08860188491797116,
+        "rvd_percent": 8.860188491797116,
+        "tp": 184924,
+        "fp": 17790,
+        "fn": 1291,
+        "tn": 3793691,
+        "prediction_voxels": 202714,
+        "reference_voxels": 186215,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.7155290884104444,
+        "iou": 0.5570613409415122,
+        "precision": 0.7466539196940727,
+        "recall": 0.6868953386103782,
+        "specificity": 0.9999336929593683,
+        "asd_mm": 1.841191504210245,
+        "hd95_mm": 6.5,
+        "rvd": -0.08003518029903255,
+        "rvd_percent": -8.003518029903255,
+        "tp": 781,
+        "fp": 265,
+        "fn": 356,
+        "tn": 3996294,
+        "prediction_voxels": 1046,
+        "reference_voxels": 1137,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 184924,
+        "predicted": 202714,
+        "target": 186215,
+        "false_positive": 17790,
+        "false_negative": 1291
+      },
+      "tumor": {
+        "intersection": 781,
+        "predicted": 1046,
+        "target": 1137,
+        "false_positive": 265,
+        "false_negative": 356
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 7,
+        "detection_recall": 0.7142857142857143,
+        "local_dice": 0.45164836071840503
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8518518518518519
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 3.578800915758598,
+        "gt_voxel_bbox_zyx": [
+          [
+            20,
+            61,
+            142
+          ],
+          [
+            20,
+            62,
+            143
+          ]
+        ],
+        "gt_centroid_zyx": [
+          20.0,
+          61.5,
+          142.5
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.776773280386656,
+        "gt_voxel_bbox_zyx": [
+          [
+            25,
+            74,
+            172
+          ],
+          [
+            30,
+            78,
+            177
+          ]
+        ],
+        "gt_centroid_zyx": [
+          27.74576271186441,
+          76.05084745762711,
+          174.67796610169492
+        ],
+        "hit": true,
+        "intersection_voxels": 80,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            26,
+            74,
+            172
+          ],
+          [
+            30,
+            78,
+            177
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.464641082153825,
+        "gt_voxel_bbox_zyx": [
+          [
+            29,
+            68,
+            134
+          ],
+          [
+            34,
+            74,
+            142
+          ]
+        ],
+        "gt_centroid_zyx": [
+          31.37869822485207,
+          71.01183431952663,
+          138.41420118343194
+        ],
+        "hit": true,
+        "intersection_voxels": 217,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            29,
+            68,
+            134
+          ],
+          [
+            34,
+            74,
+            142
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.816940262112357,
+        "gt_voxel_bbox_zyx": [
+          [
+            31,
+            59,
+            101
+          ],
+          [
+            35,
+            66,
+            107
+          ]
+        ],
+        "gt_centroid_zyx": [
+          32.93055555555556,
+          62.78472222222222,
+          103.74305555555556
+        ],
+        "hit": true,
+        "intersection_voxels": 154,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            31,
+            59,
+            101
+          ],
+          [
+            35,
+            66,
+            106
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.834907357368538,
+        "gt_voxel_bbox_zyx": [
+          [
+            40,
+            47,
+            83
+          ],
+          [
+            43,
+            54,
+            93
+          ]
+        ],
+        "gt_centroid_zyx": [
+          41.567567567567565,
+          50.34234234234234,
+          88.05405405405405
+        ],
+        "hit": true,
+        "intersection_voxels": 90,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            40,
+            47,
+            86
+          ],
+          [
+            43,
+            52,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.853096866267324,
+        "gt_voxel_bbox_zyx": [
+          [
+            40,
+            105,
+            152
+          ],
+          [
+            44,
+            114,
+            161
+          ]
+        ],
+        "gt_centroid_zyx": [
+          42.081896551724135,
+          108.84913793103448,
+          156.16379310344828
+        ],
+        "hit": true,
+        "intersection_voxels": 4,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            42,
+            108,
+            157
+          ],
+          [
+            42,
+            109,
+            158
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.689555850780632,
+        "gt_voxel_bbox_zyx": [
+          [
+            45,
+            111,
+            192
+          ],
+          [
+            47,
+            112,
+            193
+          ]
+        ],
+        "gt_centroid_zyx": [
+          46.333333333333336,
+          111.55555555555556,
+          192.44444444444446
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-031",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.734984406666964,
+        "gt_voxel_bbox_zyx": [
+          [
+            33,
+            71,
+            113
+          ],
+          [
+            39,
+            81,
+            123
+          ]
+        ],
+        "gt_centroid_zyx": [
+          36.62836185819071,
+          76.31784841075795,
+          117.95843520782397
+        ],
+        "hit": true,
+        "intersection_voxels": 455,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            34,
+            71,
+            113
+          ],
+          [
+            39,
+            81,
+            123
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 37.25335576600082,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-038",
+    "metrics": {
+      "liver": {
+        "dice": 0.9774256337611039,
+        "iou": 0.9558479715819079,
+        "precision": 0.975853482150173,
+        "recall": 0.9790028591851322,
+        "specificity": 0.998764799444834,
+        "asd_mm": 0.7891794506962697,
+        "hd95_mm": 2.5,
+        "rvd": 0.003227305218012866,
+        "rvd_percent": 0.32273052180128664,
+        "tp": 273925,
+        "fp": 6778,
+        "fn": 5875,
+        "tn": 5480590,
+        "prediction_voxels": 280703,
+        "reference_voxels": 279800,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": null,
+        "iou": null,
+        "precision": null,
+        "recall": null,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5767168,
+        "prediction_voxels": 0,
+        "reference_voxels": 0,
+        "surface_status": "both_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 273925,
+        "predicted": 280703,
+        "target": 279800,
+        "false_positive": 6778,
+        "false_negative": 5875
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 0,
+        "false_positive": 0,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 60.47524573600003,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-039",
+    "metrics": {
+      "liver": {
+        "dice": 0.966183227671517,
+        "iou": 0.9345787895231824,
+        "precision": 0.9511840861339377,
+        "recall": 0.9816629884460599,
+        "specificity": 0.9977097644423986,
+        "asd_mm": 1.6514172019320335,
+        "hd95_mm": 4.5,
+        "rvd": 0.032043116318317535,
+        "rvd_percent": 3.2043116318317537,
+        "tp": 483952,
+        "fp": 24837,
+        "fn": 9040,
+        "tn": 10819899,
+        "prediction_voxels": 508789,
+        "reference_voxels": 492992,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": -1.0,
+        "rvd_percent": -100.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 57986,
+        "tn": 11279742,
+        "prediction_voxels": 0,
+        "reference_voxels": 57986,
+        "surface_status": "prediction_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 483952,
+        "predicted": 508789,
+        "target": 492992,
+        "false_positive": 24837,
+        "false_negative": 9040
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 57986,
+        "false_positive": 0,
+        "false_negative": 57986
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 0.0,
+        "local_dice": 0.0
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-039",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 87.26201952814206,
+        "gt_voxel_bbox_zyx": [
+          [
+            6,
+            73,
+            138
+          ],
+          [
+            56,
+            130,
+            183
+          ]
+        ],
+        "gt_centroid_zyx": [
+          30.801865967647363,
+          103.51748697961577,
+          162.09752354016487
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      }
+    ],
+    "inference_seconds": 120.47439857500012,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-044",
+    "metrics": {
+      "liver": {
+        "dice": 0.9469351514384093,
+        "iou": 0.8992182701111459,
+        "precision": 0.9138474766421187,
+        "recall": 0.9825088484648943,
+        "specificity": 0.9939816557543295,
+        "asd_mm": 1.5065132228321543,
+        "hd95_mm": 4.924428900898052,
+        "rvd": 0.0751343890285367,
+        "rvd_percent": 7.51343890285367,
+        "tp": 310349,
+        "fp": 29258,
+        "fn": 5525,
+        "tn": 4832212,
+        "prediction_voxels": 339607,
+        "reference_voxels": 315874,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.6942436128485105,
+        "iou": 0.531679277757932,
+        "precision": 0.9939894359783863,
+        "recall": 0.5333941486935557,
+        "specificity": 0.9999807641864126,
+        "asd_mm": 4.2776309106640005,
+        "hd95_mm": 11.661903789690601,
+        "rvd": -0.4633804652375057,
+        "rvd_percent": -46.33804652375057,
+        "tp": 16372,
+        "fp": 99,
+        "fn": 14322,
+        "tn": 5146551,
+        "prediction_voxels": 16471,
+        "reference_voxels": 30694,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 310349,
+        "predicted": 339607,
+        "target": 315874,
+        "false_positive": 29258,
+        "false_negative": 5525
+      },
+      "tumor": {
+        "intersection": 16372,
+        "predicted": 16471,
+        "target": 30694,
+        "false_positive": 99,
+        "false_negative": 14322
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 2,
+        "detection_recall": 1.0,
+        "local_dice": 0.6948593943244779
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-044",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 55.182540835553674,
+        "gt_voxel_bbox_zyx": [
+          [
+            52,
+            118,
+            152
+          ],
+          [
+            69,
+            169,
+            186
+          ]
+        ],
+        "gt_centroid_zyx": [
+          60.93419258046918,
+          138.48322422258593,
+          169.9102564102564
+        ],
+        "hit": true,
+        "intersection_voxels": 8825,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            53,
+            120,
+            154
+          ],
+          [
+            68,
+            163,
+            184
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-044",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 56.84540741842575,
+        "gt_voxel_bbox_zyx": [
+          [
+            56,
+            50,
+            140
+          ],
+          [
+            75,
+            89,
+            183
+          ]
+        ],
+        "gt_centroid_zyx": [
+          65.047972551466,
+          68.54978165938864,
+          161.86281971303805
+        ],
+        "hit": true,
+        "intersection_voxels": 7616,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            58,
+            52,
+            144
+          ],
+          [
+            74,
+            83,
+            183
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 49.89567559999978,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-055",
+    "metrics": {
+      "liver": {
+        "dice": 0.9268232090455655,
+        "iou": 0.8636258413875044,
+        "precision": 0.8976302485932633,
+        "recall": 0.9579788418787232,
+        "specificity": 0.9962001589114168,
+        "asd_mm": 9.450465274197782,
+        "hd95_mm": 117.97507645381448,
+        "rvd": 0.06723101564373095,
+        "rvd_percent": 6.723101564373095,
+        "tp": 675263,
+        "fp": 77010,
+        "fn": 29620,
+        "tn": 20189627,
+        "prediction_voxels": 752273,
+        "reference_voxels": 704883,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.07468462582298839,
+        "iou": 0.038790853085517385,
+        "precision": 0.03971775271288822,
+        "recall": 0.6243697478991597,
+        "specificity": 0.9991433611202113,
+        "asd_mm": 167.0824472763428,
+        "hd95_mm": 210.59033984779853,
+        "rvd": 14.72016806722689,
+        "rvd_percent": 1472.016806722689,
+        "tp": 743,
+        "fp": 17964,
+        "fn": 447,
+        "tn": 20952366,
+        "prediction_voxels": 18707,
+        "reference_voxels": 1190,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 675263,
+        "predicted": 752273,
+        "target": 704883,
+        "false_positive": 77010,
+        "false_negative": 29620
+      },
+      "tumor": {
+        "intersection": 743,
+        "predicted": 18707,
+        "target": 1190,
+        "false_positive": 17964,
+        "false_negative": 447
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.7192642787996127
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-055",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 18.220332467241672,
+        "gt_voxel_bbox_zyx": [
+          [
+            274,
+            173,
+            140
+          ],
+          [
+            283,
+            187,
+            155
+          ]
+        ],
+        "gt_centroid_zyx": [
+          278.0067226890756,
+          180.20252100840335,
+          146.9689075630252
+        ],
+        "hit": true,
+        "intersection_voxels": 876,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            274,
+            174,
+            140
+          ],
+          [
+            281,
+            186,
+            155
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 234.61966834800023,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-063",
+    "metrics": {
+      "liver": {
+        "dice": 0.9548263190774846,
+        "iou": 0.9135575612990118,
+        "precision": 0.9214398166267965,
+        "recall": 0.9907231630315405,
+        "specificity": 0.9979847436435976,
+        "asd_mm": 2.010053498247553,
+        "hd95_mm": 4.5,
+        "rvd": 0.07519031102690585,
+        "rvd_percent": 7.519031102690585,
+        "tp": 525006,
+        "fp": 44761,
+        "fn": 4916,
+        "tn": 22166309,
+        "prediction_voxels": 569767,
+        "reference_voxels": 529922,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.5138055222088835,
+        "iou": 0.345718901453958,
+        "precision": 0.8199233716475096,
+        "recall": 0.3741258741258741,
+        "specificity": 0.999997933195605,
+        "asd_mm": 5.253720608264114,
+        "hd95_mm": 42.2825677359524,
+        "rvd": -0.5437062937062938,
+        "rvd_percent": -54.37062937062937,
+        "tp": 214,
+        "fp": 47,
+        "fn": 358,
+        "tn": 22740373,
+        "prediction_voxels": 261,
+        "reference_voxels": 572,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 525006,
+        "predicted": 569767,
+        "target": 529922,
+        "false_positive": 44761,
+        "false_negative": 4916
+      },
+      "tumor": {
+        "intersection": 214,
+        "predicted": 261,
+        "target": 572,
+        "false_positive": 47,
+        "false_negative": 358
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 5,
+        "detection_recall": 0.6,
+        "local_dice": 0.35140746282614793
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-063",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.007722261679979,
+        "gt_voxel_bbox_zyx": [
+          [
+            237,
+            56,
+            142
+          ],
+          [
+            240,
+            58,
+            143
+          ]
+        ],
+        "gt_centroid_zyx": [
+          238.5,
+          57.2,
+          142.4
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-063",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.945374338040494,
+        "gt_voxel_bbox_zyx": [
+          [
+            268,
+            50,
+            97
+          ],
+          [
+            273,
+            55,
+            102
+          ]
+        ],
+        "gt_centroid_zyx": [
+          270.89473684210526,
+          52.71052631578947,
+          99.57894736842105
+        ],
+        "hit": true,
+        "intersection_voxels": 34,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            271,
+            51,
+            99
+          ],
+          [
+            273,
+            54,
+            101
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-063",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.40933714731433,
+        "gt_voxel_bbox_zyx": [
+          [
+            271,
+            73,
+            78
+          ],
+          [
+            280,
+            81,
+            86
+          ]
+        ],
+        "gt_centroid_zyx": [
+          275.171875,
+          76.7421875,
+          81.6953125
+        ],
+        "hit": true,
+        "intersection_voxels": 194,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            273,
+            74,
+            81
+          ],
+          [
+            280,
+            81,
+            86
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-063",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.4127847923514345,
+        "gt_voxel_bbox_zyx": [
+          [
+            288,
+            52,
+            126
+          ],
+          [
+            290,
+            56,
+            129
+          ]
+        ],
+        "gt_centroid_zyx": [
+          289.0,
+          54.0,
+          127.5
+        ],
+        "hit": true,
+        "intersection_voxels": 26,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            288,
+            52,
+            126
+          ],
+          [
+            290,
+            55,
+            129
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-063",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.223676534259649,
+        "gt_voxel_bbox_zyx": [
+          [
+            298,
+            75,
+            106
+          ],
+          [
+            300,
+            76,
+            107
+          ]
+        ],
+        "gt_centroid_zyx": [
+          299.0,
+          75.5,
+          106.5
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      }
+    ],
+    "inference_seconds": 259.49141777299974,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-083",
+    "metrics": {
+      "liver": {
+        "dice": 0.959569981041106,
+        "iou": 0.9222820983205573,
+        "precision": 0.9303279139955499,
+        "recall": 0.990709977097513,
+        "specificity": 0.9990367616979812,
+        "asd_mm": 1.3983802533407839,
+        "hd95_mm": 3.661521306950159,
+        "rvd": 0.06490406467826551,
+        "rvd_percent": 6.490406467826551,
+        "tp": 337843,
+        "fp": 25301,
+        "fn": 3168,
+        "tn": 26241304,
+        "prediction_voxels": 363144,
+        "reference_voxels": 341011,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.9999986470034679,
+        "asd_mm": 131.1215361234594,
+        "hd95_mm": 133.51303670249888,
+        "rvd": 3.0,
+        "rvd_percent": 300.0,
+        "tp": 0,
+        "fp": 36,
+        "fn": 9,
+        "tn": 26607571,
+        "prediction_voxels": 36,
+        "reference_voxels": 9,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 337843,
+        "predicted": 363144,
+        "target": 341011,
+        "false_positive": 25301,
+        "false_negative": 3168
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 36,
+        "target": 9,
+        "false_positive": 36,
+        "false_negative": 9
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 0.0,
+        "local_dice": 0.0
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-083",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 3.8442132351319502,
+        "gt_voxel_bbox_zyx": [
+          [
+            265,
+            69,
+            130
+          ],
+          [
+            266,
+            70,
+            132
+          ]
+        ],
+        "gt_centroid_zyx": [
+          265.44444444444446,
+          69.44444444444444,
+          131.11111111111111
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      }
+    ],
+    "inference_seconds": 306.6698233119996,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-087",
+    "metrics": {
+      "liver": {
+        "dice": 0.9603553417833348,
+        "iou": 0.9237342145639089,
+        "precision": 0.9369373683202452,
+        "recall": 0.984973949812489,
+        "specificity": 0.99888859695346,
+        "asd_mm": 1.7885722905948416,
+        "hd95_mm": 5.649695146129716,
+        "rvd": 0.051269789333266216,
+        "rvd_percent": 5.126978933326622,
+        "tp": 508742,
+        "fp": 34242,
+        "fn": 7761,
+        "tn": 30775463,
+        "prediction_voxels": 542984,
+        "reference_voxels": 516503,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9999999042335415,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "tn": 31326205,
+        "prediction_voxels": 3,
+        "reference_voxels": 0,
+        "surface_status": "reference_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 508742,
+        "predicted": 542984,
+        "target": 516503,
+        "false_positive": 34242,
+        "false_negative": 7761
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 3,
+        "target": 0,
+        "false_positive": 3,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 349.0966499720007,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-093",
+    "metrics": {
+      "liver": {
+        "dice": 0.9437246319909424,
+        "iou": 0.8934456492815327,
+        "precision": 0.939124247859393,
+        "recall": 0.9483703087789541,
+        "specificity": 0.9985336078279562,
+        "asd_mm": 1.4485049335034967,
+        "hd95_mm": 4.001487724597105,
+        "rvd": 0.009845407506659817,
+        "rvd_percent": 0.9845407506659817,
+        "tp": 537211,
+        "fp": 34823,
+        "fn": 29246,
+        "tn": 23712576,
+        "prediction_voxels": 572034,
+        "reference_voxels": 566457,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.7633804096090095,
+        "iou": 0.6173122401915422,
+        "precision": 0.655703430951898,
+        "recall": 0.9133704251064939,
+        "specificity": 0.9990906897209327,
+        "asd_mm": 3.1699495870585133,
+        "hd95_mm": 12.70943586573587,
+        "rvd": 0.3929627053812049,
+        "rvd_percent": 39.296270538120496,
+        "tp": 42026,
+        "fp": 22067,
+        "fn": 3986,
+        "tn": 24245777,
+        "prediction_voxels": 64093,
+        "reference_voxels": 46012,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 537211,
+        "predicted": 572034,
+        "target": 566457,
+        "false_positive": 34823,
+        "false_negative": 29246
+      },
+      "tumor": {
+        "intersection": 42026,
+        "predicted": 64093,
+        "target": 46012,
+        "false_positive": 22067,
+        "false_negative": 3986
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 19,
+        "detection_recall": 0.9473684210526315,
+        "local_dice": 0.7054406003090558
+      },
+      "medium_15_to_40mm": {
+        "lesions": 10,
+        "detection_recall": 0.9,
+        "local_dice": 0.7230502375938324
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8313543717061401
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.007291470596171,
+        "gt_voxel_bbox_zyx": [
+          [
+            158,
+            54,
+            138
+          ],
+          [
+            160,
+            59,
+            140
+          ]
+        ],
+        "gt_centroid_zyx": [
+          158.88,
+          56.56,
+          139.08
+        ],
+        "hit": true,
+        "intersection_voxels": 11,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            159,
+            55,
+            138
+          ],
+          [
+            160,
+            57,
+            139
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.740071467845638,
+        "gt_voxel_bbox_zyx": [
+          [
+            160,
+            45,
+            130
+          ],
+          [
+            167,
+            52,
+            139
+          ]
+        ],
+        "gt_centroid_zyx": [
+          164.5108695652174,
+          48.54891304347826,
+          134.3586956521739
+        ],
+        "hit": true,
+        "intersection_voxels": 306,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            160,
+            45,
+            130
+          ],
+          [
+            167,
+            52,
+            139
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.654450017127599,
+        "gt_voxel_bbox_zyx": [
+          [
+            164,
+            52,
+            143
+          ],
+          [
+            166,
+            57,
+            147
+          ]
+        ],
+        "gt_centroid_zyx": [
+          165.33333333333334,
+          54.80555555555556,
+          145.19444444444446
+        ],
+        "hit": true,
+        "intersection_voxels": 43,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            165,
+            52,
+            143
+          ],
+          [
+            166,
+            57,
+            147
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.887643956624984,
+        "gt_voxel_bbox_zyx": [
+          [
+            174,
+            60,
+            105
+          ],
+          [
+            180,
+            68,
+            112
+          ]
+        ],
+        "gt_centroid_zyx": [
+          176.71984435797665,
+          63.840466926070036,
+          108.60700389105058
+        ],
+        "hit": true,
+        "intersection_voxels": 328,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            174,
+            60,
+            105
+          ],
+          [
+            180,
+            68,
+            112
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.454579072999575,
+        "gt_voxel_bbox_zyx": [
+          [
+            181,
+            41,
+            105
+          ],
+          [
+            189,
+            51,
+            116
+          ]
+        ],
+        "gt_centroid_zyx": [
+          185.35463917525774,
+          46.03917525773196,
+          110.6701030927835
+        ],
+        "hit": true,
+        "intersection_voxels": 702,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            181,
+            41,
+            105
+          ],
+          [
+            189,
+            51,
+            116
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.427461714749754,
+        "gt_voxel_bbox_zyx": [
+          [
+            181,
+            58,
+            113
+          ],
+          [
+            189,
+            67,
+            123
+          ]
+        ],
+        "gt_centroid_zyx": [
+          185.4665551839465,
+          62.561872909699,
+          118.38127090301003
+        ],
+        "hit": true,
+        "intersection_voxels": 758,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            181,
+            58,
+            113
+          ],
+          [
+            189,
+            67,
+            123
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.01458294119234,
+        "gt_voxel_bbox_zyx": [
+          [
+            194,
+            106,
+            54
+          ],
+          [
+            198,
+            115,
+            61
+          ]
+        ],
+        "gt_centroid_zyx": [
+          196.24,
+          110.61,
+          57.015
+        ],
+        "hit": true,
+        "intersection_voxels": 274,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            194,
+            107,
+            54
+          ],
+          [
+            198,
+            115,
+            61
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.493293773128617,
+        "gt_voxel_bbox_zyx": [
+          [
+            199,
+            53,
+            85
+          ],
+          [
+            204,
+            60,
+            93
+          ]
+        ],
+        "gt_centroid_zyx": [
+          201.36065573770492,
+          56.467213114754095,
+          89.48360655737704
+        ],
+        "hit": true,
+        "intersection_voxels": 342,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            199,
+            53,
+            85
+          ],
+          [
+            204,
+            60,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.856563632170077,
+        "gt_voxel_bbox_zyx": [
+          [
+            202,
+            76,
+            74
+          ],
+          [
+            204,
+            80,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          203.05,
+          78.0,
+          75.775
+        ],
+        "hit": true,
+        "intersection_voxels": 73,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            202,
+            76,
+            74
+          ],
+          [
+            204,
+            80,
+            78
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.362836159836775,
+        "gt_voxel_bbox_zyx": [
+          [
+            202,
+            78,
+            109
+          ],
+          [
+            211,
+            89,
+            121
+          ]
+        ],
+        "gt_centroid_zyx": [
+          206.66101694915255,
+          83.99152542372882,
+          115.40847457627119
+        ],
+        "hit": true,
+        "intersection_voxels": 941,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            202,
+            78,
+            109
+          ],
+          [
+            211,
+            89,
+            121
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.285395126942585,
+        "gt_voxel_bbox_zyx": [
+          [
+            220,
+            50,
+            117
+          ],
+          [
+            225,
+            56,
+            121
+          ]
+        ],
+        "gt_centroid_zyx": [
+          222.14285714285714,
+          52.42857142857143,
+          119.28571428571429
+        ],
+        "hit": true,
+        "intersection_voxels": 184,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            220,
+            50,
+            117
+          ],
+          [
+            225,
+            56,
+            121
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.74124748272719,
+        "gt_voxel_bbox_zyx": [
+          [
+            227,
+            80,
+            76
+          ],
+          [
+            228,
+            90,
+            85
+          ]
+        ],
+        "gt_centroid_zyx": [
+          227.6315789473684,
+          84.57142857142857,
+          81.0
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.296715270625478,
+        "gt_voxel_bbox_zyx": [
+          [
+            232,
+            145,
+            74
+          ],
+          [
+            236,
+            152,
+            83
+          ]
+        ],
+        "gt_centroid_zyx": [
+          234.4375,
+          149.15,
+          78.625
+        ],
+        "hit": true,
+        "intersection_voxels": 152,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            232,
+            146,
+            75
+          ],
+          [
+            236,
+            152,
+            81
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.045614182394088,
+        "gt_voxel_bbox_zyx": [
+          [
+            233,
+            80,
+            106
+          ],
+          [
+            235,
+            85,
+            109
+          ]
+        ],
+        "gt_centroid_zyx": [
+          234.20454545454547,
+          82.86363636363636,
+          107.25
+        ],
+        "hit": true,
+        "intersection_voxels": 65,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            233,
+            80,
+            106
+          ],
+          [
+            235,
+            85,
+            109
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.399790614685896,
+        "gt_voxel_bbox_zyx": [
+          [
+            242,
+            46,
+            132
+          ],
+          [
+            252,
+            55,
+            139
+          ]
+        ],
+        "gt_centroid_zyx": [
+          246.10508474576272,
+          50.5728813559322,
+          135.52542372881356
+        ],
+        "hit": true,
+        "intersection_voxels": 437,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            242,
+            46,
+            132
+          ],
+          [
+            251,
+            54,
+            139
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.2612491487922375,
+        "gt_voxel_bbox_zyx": [
+          [
+            247,
+            67,
+            108
+          ],
+          [
+            248,
+            71,
+            112
+          ]
+        ],
+        "gt_centroid_zyx": [
+          247.6206896551724,
+          68.41379310344827,
+          110.0
+        ],
+        "hit": true,
+        "intersection_voxels": 42,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            247,
+            67,
+            108
+          ],
+          [
+            248,
+            71,
+            112
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.499793365780483,
+        "gt_voxel_bbox_zyx": [
+          [
+            250,
+            68,
+            101
+          ],
+          [
+            254,
+            74,
+            106
+          ]
+        ],
+        "gt_centroid_zyx": [
+          252.20238095238096,
+          70.85714285714286,
+          103.07142857142857
+        ],
+        "hit": true,
+        "intersection_voxels": 133,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            250,
+            68,
+            101
+          ],
+          [
+            254,
+            73,
+            106
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.068284802327973,
+        "gt_voxel_bbox_zyx": [
+          [
+            252,
+            76,
+            94
+          ],
+          [
+            260,
+            84,
+            103
+          ]
+        ],
+        "gt_centroid_zyx": [
+          256.15714285714284,
+          79.84571428571428,
+          98.32
+        ],
+        "hit": true,
+        "intersection_voxels": 445,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            252,
+            76,
+            94
+          ],
+          [
+            260,
+            84,
+            103
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.821924148383607,
+        "gt_voxel_bbox_zyx": [
+          [
+            255,
+            69,
+            117
+          ],
+          [
+            263,
+            77,
+            124
+          ]
+        ],
+        "gt_centroid_zyx": [
+          259.20060790273556,
+          73.27051671732522,
+          120.81155015197568
+        ],
+        "hit": true,
+        "intersection_voxels": 487,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            255,
+            69,
+            117
+          ],
+          [
+            263,
+            77,
+            124
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 23.1140321016199,
+        "gt_voxel_bbox_zyx": [
+          [
+            164,
+            73,
+            71
+          ],
+          [
+            180,
+            89,
+            91
+          ]
+        ],
+        "gt_centroid_zyx": [
+          172.05124034160227,
+          80.68971126474176,
+          81.0687271248475
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 24.03268064473912,
+        "gt_voxel_bbox_zyx": [
+          [
+            174,
+            57,
+            151
+          ],
+          [
+            190,
+            76,
+            171
+          ]
+        ],
+        "gt_centroid_zyx": [
+          182.81946454413892,
+          66.5842981186686,
+          159.49602026049203
+        ],
+        "hit": true,
+        "intersection_voxels": 3701,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            174,
+            57,
+            151
+          ],
+          [
+            190,
+            76,
+            170
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.362737209961033,
+        "gt_voxel_bbox_zyx": [
+          [
+            181,
+            97,
+            137
+          ],
+          [
+            194,
+            106,
+            154
+          ]
+        ],
+        "gt_centroid_zyx": [
+          187.36703601108033,
+          100.6606648199446,
+          145.05540166204986
+        ],
+        "hit": true,
+        "intersection_voxels": 860,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            182,
+            97,
+            137
+          ],
+          [
+            194,
+            106,
+            153
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.269973413922683,
+        "gt_voxel_bbox_zyx": [
+          [
+            189,
+            40,
+            140
+          ],
+          [
+            200,
+            50,
+            155
+          ]
+        ],
+        "gt_centroid_zyx": [
+          195.28490832157968,
+          45.228490832157966,
+          146.3906911142454
+        ],
+        "hit": true,
+        "intersection_voxels": 910,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            189,
+            40,
+            140
+          ],
+          [
+            200,
+            50,
+            153
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.26608896073815,
+        "gt_voxel_bbox_zyx": [
+          [
+            192,
+            90,
+            62
+          ],
+          [
+            202,
+            106,
+            74
+          ]
+        ],
+        "gt_centroid_zyx": [
+          195.90081680280048,
+          97.11668611435239,
+          69.20186697782964
+        ],
+        "hit": true,
+        "intersection_voxels": 1018,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            192,
+            90,
+            64
+          ],
+          [
+            202,
+            106,
+            74
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 19.49777203394181,
+        "gt_voxel_bbox_zyx": [
+          [
+            196,
+            118,
+            53
+          ],
+          [
+            214,
+            133,
+            66
+          ]
+        ],
+        "gt_centroid_zyx": [
+          203.71883468834687,
+          126.54742547425474,
+          59.81165311653117
+        ],
+        "hit": true,
+        "intersection_voxels": 2077,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            196,
+            118,
+            53
+          ],
+          [
+            214,
+            133,
+            66
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 27.15427932381046,
+        "gt_voxel_bbox_zyx": [
+          [
+            199,
+            115,
+            83
+          ],
+          [
+            222,
+            137,
+            108
+          ]
+        ],
+        "gt_centroid_zyx": [
+          210.76423375971908,
+          126.96313017306245,
+          96.65864058189115
+        ],
+        "hit": true,
+        "intersection_voxels": 5205,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            199,
+            117,
+            83
+          ],
+          [
+            222,
+            137,
+            108
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 37.03004495780323,
+        "gt_voxel_bbox_zyx": [
+          [
+            217,
+            90,
+            78
+          ],
+          [
+            245,
+            116,
+            129
+          ]
+        ],
+        "gt_centroid_zyx": [
+          232.40965285332805,
+          102.25754129166255,
+          110.3036297102166
+        ],
+        "hit": true,
+        "intersection_voxels": 13650,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            217,
+            90,
+            81
+          ],
+          [
+            245,
+            116,
+            129
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 29.008909927207473,
+        "gt_voxel_bbox_zyx": [
+          [
+            224,
+            134,
+            95
+          ],
+          [
+            243,
+            160,
+            126
+          ]
+        ],
+        "gt_centroid_zyx": [
+          233.2287595145032,
+          147.71075910306521,
+          110.93252417198107
+        ],
+        "hit": true,
+        "intersection_voxels": 7463,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            224,
+            135,
+            96
+          ],
+          [
+            243,
+            160,
+            125
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.36044193506185,
+        "gt_voxel_bbox_zyx": [
+          [
+            231,
+            75,
+            80
+          ],
+          [
+            245,
+            92,
+            92
+          ]
+        ],
+        "gt_centroid_zyx": [
+          237.76605504587155,
+          82.21444954128441,
+          86.16399082568807
+        ],
+        "hit": true,
+        "intersection_voxels": 1387,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            231,
+            75,
+            81
+          ],
+          [
+            245,
+            91,
+            91
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-093",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 40.42631516625362,
+        "gt_voxel_bbox_zyx": [
+          [
+            207,
+            47,
+            86
+          ],
+          [
+            245,
+            83,
+            117
+          ]
+        ],
+        "gt_centroid_zyx": [
+          226.81430525995742,
+          63.1505016722408,
+          100.93326238978413
+        ],
+        "hit": true,
+        "intersection_voxels": 18342,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            207,
+            47,
+            86
+          ],
+          [
+            245,
+            83,
+            117
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 290.74764683800004,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-099",
+    "metrics": {
+      "liver": {
+        "dice": 0.9745563829308768,
+        "iou": 0.9503753953009235,
+        "precision": 0.9574366841219163,
+        "recall": 0.9922994546914851,
+        "specificity": 0.9990030660601419,
+        "asd_mm": 0.9436853623542627,
+        "hd95_mm": 2.165965431395432,
+        "rvd": 0.03641261207945253,
+        "rvd_percent": 3.641261207945253,
+        "tp": 422535,
+        "fp": 18784,
+        "fn": 3279,
+        "tn": 18822986,
+        "prediction_voxels": 441319,
+        "reference_voxels": 425814,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.6539357242664182,
+        "iou": 0.48581314878892734,
+        "precision": 0.904639175257732,
+        "recall": 0.5120350109409191,
+        "specificity": 0.9999961590791091,
+        "asd_mm": 4.058746788114633,
+        "hd95_mm": 18.842469685802616,
+        "rvd": -0.4339897884755653,
+        "rvd_percent": -43.39897884755653,
+        "tp": 702,
+        "fp": 74,
+        "fn": 669,
+        "tn": 19266139,
+        "prediction_voxels": 776,
+        "reference_voxels": 1371,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 422535,
+        "predicted": 441319,
+        "target": 425814,
+        "false_positive": 18784,
+        "false_negative": 3279
+      },
+      "tumor": {
+        "intersection": 702,
+        "predicted": 776,
+        "target": 1371,
+        "false_positive": 74,
+        "false_negative": 669
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 12,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.5666908220243508
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.48911574222876,
+        "gt_voxel_bbox_zyx": [
+          [
+            196,
+            74,
+            126
+          ],
+          [
+            203,
+            81,
+            131
+          ]
+        ],
+        "gt_centroid_zyx": [
+          199.73939393939395,
+          77.60606060606061,
+          128.5818181818182
+        ],
+        "hit": true,
+        "intersection_voxels": 140,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            197,
+            74,
+            126
+          ],
+          [
+            203,
+            80,
+            130
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.3725238705449545,
+        "gt_voxel_bbox_zyx": [
+          [
+            218,
+            89,
+            80
+          ],
+          [
+            221,
+            92,
+            84
+          ]
+        ],
+        "gt_centroid_zyx": [
+          219.35135135135135,
+          90.1891891891892,
+          81.64864864864865
+        ],
+        "hit": true,
+        "intersection_voxels": 7,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            220,
+            89,
+            81
+          ],
+          [
+            221,
+            91,
+            82
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.228399539026434,
+        "gt_voxel_bbox_zyx": [
+          [
+            224,
+            74,
+            111
+          ],
+          [
+            227,
+            77,
+            115
+          ]
+        ],
+        "gt_centroid_zyx": [
+          225.59259259259258,
+          75.62962962962963,
+          112.70370370370371
+        ],
+        "hit": true,
+        "intersection_voxels": 32,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            224,
+            74,
+            111
+          ],
+          [
+            227,
+            77,
+            114
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.901500369481541,
+        "gt_voxel_bbox_zyx": [
+          [
+            230,
+            82,
+            95
+          ],
+          [
+            232,
+            86,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          231.0,
+          83.76595744680851,
+          97.27659574468085
+        ],
+        "hit": true,
+        "intersection_voxels": 15,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            231,
+            82,
+            96
+          ],
+          [
+            232,
+            84,
+            98
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.594352853280043,
+        "gt_voxel_bbox_zyx": [
+          [
+            241,
+            67,
+            99
+          ],
+          [
+            243,
+            71,
+            104
+          ]
+        ],
+        "gt_centroid_zyx": [
+          241.65853658536585,
+          69.02439024390245,
+          101.3170731707317
+        ],
+        "hit": true,
+        "intersection_voxels": 37,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            241,
+            67,
+            99
+          ],
+          [
+            243,
+            70,
+            103
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.49668032089147,
+        "gt_voxel_bbox_zyx": [
+          [
+            243,
+            128,
+            73
+          ],
+          [
+            245,
+            130,
+            76
+          ]
+        ],
+        "gt_centroid_zyx": [
+          244.07692307692307,
+          128.76923076923077,
+          74.23076923076923
+        ],
+        "hit": true,
+        "intersection_voxels": 16,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            243,
+            128,
+            74
+          ],
+          [
+            245,
+            130,
+            76
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.778483812149378,
+        "gt_voxel_bbox_zyx": [
+          [
+            246,
+            141,
+            74
+          ],
+          [
+            255,
+            155,
+            79
+          ]
+        ],
+        "gt_centroid_zyx": [
+          250.36898395721926,
+          147.82085561497325,
+          75.8903743315508
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.23016606406292,
+        "gt_voxel_bbox_zyx": [
+          [
+            252,
+            125,
+            107
+          ],
+          [
+            260,
+            134,
+            116
+          ]
+        ],
+        "gt_centroid_zyx": [
+          256.06067961165047,
+          129.9878640776699,
+          111.44417475728156
+        ],
+        "hit": true,
+        "intersection_voxels": 392,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            252,
+            126,
+            107
+          ],
+          [
+            260,
+            134,
+            115
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.601840004792246,
+        "gt_voxel_bbox_zyx": [
+          [
+            255,
+            147,
+            84
+          ],
+          [
+            259,
+            152,
+            89
+          ]
+        ],
+        "gt_centroid_zyx": [
+          256.97802197802196,
+          149.3846153846154,
+          86.52747252747253
+        ],
+        "hit": true,
+        "intersection_voxels": 62,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            255,
+            148,
+            85
+          ],
+          [
+            258,
+            152,
+            89
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.647535414920726,
+        "gt_voxel_bbox_zyx": [
+          [
+            256,
+            135,
+            90
+          ],
+          [
+            259,
+            139,
+            93
+          ]
+        ],
+        "gt_centroid_zyx": [
+          257.45238095238096,
+          137.11904761904762,
+          91.69047619047619
+        ],
+        "hit": true,
+        "intersection_voxels": 35,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            256,
+            136,
+            90
+          ],
+          [
+            259,
+            139,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.716371242129086,
+        "gt_voxel_bbox_zyx": [
+          [
+            261,
+            110,
+            138
+          ],
+          [
+            262,
+            113,
+            140
+          ]
+        ],
+        "gt_centroid_zyx": [
+          261.4,
+          111.73333333333333,
+          138.66666666666666
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-099",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.240259563136085,
+        "gt_voxel_bbox_zyx": [
+          [
+            261,
+            157,
+            93
+          ],
+          [
+            264,
+            162,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          262.3375,
+          159.025,
+          96.3625
+        ],
+        "hit": true,
+        "intersection_voxels": 37,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            261,
+            157,
+            94
+          ],
+          [
+            263,
+            161,
+            98
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 223.576628025,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-100",
+    "metrics": {
+      "liver": {
+        "dice": 0.9360255349727187,
+        "iou": 0.8797443601700705,
+        "precision": 0.9056942120028783,
+        "recall": 0.9684588185457029,
+        "specificity": 0.9971401202314599,
+        "asd_mm": 1.4962986164743395,
+        "hd95_mm": 4.23025052818979,
+        "rvd": 0.06929999740643722,
+        "rvd_percent": 6.929999740643722,
+        "tp": 560113,
+        "fp": 58322,
+        "fn": 18242,
+        "tn": 20334843,
+        "prediction_voxels": 618435,
+        "reference_voxels": 578355,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.9067229312698145,
+        "iou": 0.8293624344677337,
+        "precision": 0.9006741281707792,
+        "recall": 0.9128535295470223,
+        "specificity": 0.9991154878992414,
+        "asd_mm": 2.003220923590245,
+        "hd95_mm": 7.837292691885461,
+        "rvd": 0.013522539390555026,
+        "rvd_percent": 1.3522539390555026,
+        "tp": 166740,
+        "fp": 18388,
+        "fn": 15918,
+        "tn": 20770474,
+        "prediction_voxels": 185128,
+        "reference_voxels": 182658,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 560113,
+        "predicted": 618435,
+        "target": 578355,
+        "false_positive": 58322,
+        "false_negative": 18242
+      },
+      "tumor": {
+        "intersection": 166740,
+        "predicted": 185128,
+        "target": 182658,
+        "false_positive": 18388,
+        "false_negative": 15918
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 9,
+        "detection_recall": 0.8888888888888888,
+        "local_dice": 0.6621812190146212
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8463114754098361
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.9040319026935004
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.579305613389352,
+        "gt_voxel_bbox_zyx": [
+          [
+            190,
+            46,
+            98
+          ],
+          [
+            192,
+            49,
+            101
+          ]
+        ],
+        "gt_centroid_zyx": [
+          191.0,
+          47.29032258064516,
+          99.38709677419355
+        ],
+        "hit": true,
+        "intersection_voxels": 43,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            190,
+            46,
+            98
+          ],
+          [
+            192,
+            49,
+            101
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.735918497673017,
+        "gt_voxel_bbox_zyx": [
+          [
+            250,
+            44,
+            89
+          ],
+          [
+            256,
+            51,
+            94
+          ]
+        ],
+        "gt_centroid_zyx": [
+          252.27731092436974,
+          46.8235294117647,
+          91.47899159663865
+        ],
+        "hit": true,
+        "intersection_voxels": 139,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            250,
+            44,
+            89
+          ],
+          [
+            255,
+            50,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 3.227329714428569,
+        "gt_voxel_bbox_zyx": [
+          [
+            253,
+            46,
+            98
+          ],
+          [
+            255,
+            47,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          253.66666666666666,
+          46.5,
+          98.5
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.760320631405115,
+        "gt_voxel_bbox_zyx": [
+          [
+            259,
+            62,
+            80
+          ],
+          [
+            266,
+            67,
+            84
+          ]
+        ],
+        "gt_centroid_zyx": [
+          262.71666666666664,
+          64.76666666666667,
+          82.0
+        ],
+        "hit": true,
+        "intersection_voxels": 189,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            259,
+            62,
+            80
+          ],
+          [
+            266,
+            67,
+            84
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.929690836793174,
+        "gt_voxel_bbox_zyx": [
+          [
+            261,
+            50,
+            81
+          ],
+          [
+            265,
+            55,
+            89
+          ]
+        ],
+        "gt_centroid_zyx": [
+          263.2584269662921,
+          52.51685393258427,
+          85.10112359550561
+        ],
+        "hit": true,
+        "intersection_voxels": 119,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            261,
+            50,
+            81
+          ],
+          [
+            265,
+            55,
+            89
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.832723258826908,
+        "gt_voxel_bbox_zyx": [
+          [
+            269,
+            133,
+            65
+          ],
+          [
+            273,
+            139,
+            71
+          ]
+        ],
+        "gt_centroid_zyx": [
+          271.6422764227642,
+          135.58536585365854,
+          67.82926829268293
+        ],
+        "hit": true,
+        "intersection_voxels": 182,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            269,
+            133,
+            65
+          ],
+          [
+            273,
+            139,
+            71
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.363736621534179,
+        "gt_voxel_bbox_zyx": [
+          [
+            277,
+            35,
+            89
+          ],
+          [
+            280,
+            38,
+            93
+          ]
+        ],
+        "gt_centroid_zyx": [
+          278.0,
+          36.41304347826087,
+          90.78260869565217
+        ],
+        "hit": true,
+        "intersection_voxels": 51,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            277,
+            35,
+            89
+          ],
+          [
+            280,
+            38,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.981348803708993,
+        "gt_voxel_bbox_zyx": [
+          [
+            280,
+            39,
+            80
+          ],
+          [
+            287,
+            47,
+            88
+          ]
+        ],
+        "gt_centroid_zyx": [
+          283.9185667752443,
+          43.71986970684039,
+          84.28990228013029
+        ],
+        "hit": true,
+        "intersection_voxels": 401,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            280,
+            40,
+            80
+          ],
+          [
+            287,
+            47,
+            88
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 3.826422484210934,
+        "gt_voxel_bbox_zyx": [
+          [
+            299,
+            45,
+            105
+          ],
+          [
+            301,
+            46,
+            108
+          ]
+        ],
+        "gt_centroid_zyx": [
+          300.3,
+          45.7,
+          106.6
+        ],
+        "hit": true,
+        "intersection_voxels": 20,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            299,
+            45,
+            105
+          ],
+          [
+            301,
+            46,
+            108
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.889847833707105,
+        "gt_voxel_bbox_zyx": [
+          [
+            237,
+            25,
+            117
+          ],
+          [
+            251,
+            37,
+            127
+          ]
+        ],
+        "gt_centroid_zyx": [
+          243.71511627906978,
+          30.704651162790697,
+          122.02093023255814
+        ],
+        "hit": true,
+        "intersection_voxels": 1092,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            238,
+            25,
+            117
+          ],
+          [
+            249,
+            37,
+            127
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-100",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 100.45619297475642,
+        "gt_voxel_bbox_zyx": [
+          [
+            196,
+            30,
+            54
+          ],
+          [
+            300,
+            130,
+            133
+          ]
+        ],
+        "gt_centroid_zyx": [
+          250.64290648642972,
+          84.17178510834664,
+          90.14768965498185
+        ],
+        "hit": true,
+        "intersection_voxels": 184414,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            197,
+            30,
+            55
+          ],
+          [
+            300,
+            130,
+            133
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 238.11640090899982,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-101",
+    "metrics": {
+      "liver": {
+        "dice": 0.9628126320504782,
+        "iou": 0.928291899614937,
+        "precision": 0.9409394657839847,
+        "recall": 0.9857269319169586,
+        "specificity": 0.9976974980030661,
+        "asd_mm": 1.3171908091779514,
+        "hd95_mm": 3.194395498002126,
+        "rvd": 0.0475986689490777,
+        "rvd_percent": 4.75986689490777,
+        "tp": 739378,
+        "fp": 46409,
+        "fn": 10706,
+        "tn": 20109491,
+        "prediction_voxels": 785787,
+        "reference_voxels": 750084,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8840625787990747,
+        "iou": 0.7922151923605926,
+        "precision": 0.8441824919913737,
+        "recall": 0.9278974500598361,
+        "specificity": 0.9996432839503853,
+        "asd_mm": 1.2107986157884554,
+        "hd95_mm": 3.153205233896188,
+        "rvd": 0.09916689680567063,
+        "rvd_percent": 9.916689680567064,
+        "tp": 40319,
+        "fp": 7442,
+        "fn": 3133,
+        "tn": 20855090,
+        "prediction_voxels": 47761,
+        "reference_voxels": 43452,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 739378,
+        "predicted": 785787,
+        "target": 750084,
+        "false_positive": 46409,
+        "false_negative": 10706
+      },
+      "tumor": {
+        "intersection": 40319,
+        "predicted": 47761,
+        "target": 43452,
+        "false_positive": 7442,
+        "false_negative": 3133
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 3,
+        "detection_recall": 0.6666666666666666,
+        "local_dice": 0.37115348812468413
+      },
+      "medium_15_to_40mm": {
+        "lesions": 6,
+        "detection_recall": 1.0,
+        "local_dice": 0.8698983299328843
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.9091109932838459
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.267394213836068,
+        "gt_voxel_bbox_zyx": [
+          [
+            218,
+            42,
+            147
+          ],
+          [
+            223,
+            49,
+            154
+          ]
+        ],
+        "gt_centroid_zyx": [
+          220.81578947368422,
+          45.536842105263155,
+          151.1263157894737
+        ],
+        "hit": true,
+        "intersection_voxels": 59,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            220,
+            44,
+            150
+          ],
+          [
+            223,
+            48,
+            154
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.036881278744996,
+        "gt_voxel_bbox_zyx": [
+          [
+            226,
+            35,
+            117
+          ],
+          [
+            231,
+            44,
+            128
+          ]
+        ],
+        "gt_centroid_zyx": [
+          228.95762711864407,
+          39.889830508474574,
+          123.73305084745763
+        ],
+        "hit": true,
+        "intersection_voxels": 368,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            226,
+            37,
+            117
+          ],
+          [
+            231,
+            44,
+            128
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 1.785976348653049,
+        "gt_voxel_bbox_zyx": [
+          [
+            247,
+            99,
+            98
+          ],
+          [
+            247,
+            99,
+            98
+          ]
+        ],
+        "gt_centroid_zyx": [
+          247.0,
+          99.0,
+          98.0
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 38.54682956529962,
+        "gt_voxel_bbox_zyx": [
+          [
+            189,
+            31,
+            72
+          ],
+          [
+            224,
+            70,
+            106
+          ]
+        ],
+        "gt_centroid_zyx": [
+          204.46469067037995,
+          51.243186791326835,
+          90.89675750944897
+        ],
+        "hit": true,
+        "intersection_voxels": 12423,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            189,
+            32,
+            73
+          ],
+          [
+            224,
+            67,
+            106
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 29.28570856818781,
+        "gt_voxel_bbox_zyx": [
+          [
+            211,
+            50,
+            121
+          ],
+          [
+            231,
+            70,
+            142
+          ]
+        ],
+        "gt_centroid_zyx": [
+          221.6110229076888,
+          59.32161487865729,
+          132.4073486051259
+        ],
+        "hit": true,
+        "intersection_voxels": 4873,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            211,
+            50,
+            121
+          ],
+          [
+            231,
+            70,
+            142
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 22.362265694148775,
+        "gt_voxel_bbox_zyx": [
+          [
+            223,
+            139,
+            60
+          ],
+          [
+            238,
+            160,
+            75
+          ]
+        ],
+        "gt_centroid_zyx": [
+          231.70759042282222,
+          149.19765664798777,
+          66.87213448802852
+        ],
+        "hit": true,
+        "intersection_voxels": 2502,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            223,
+            140,
+            60
+          ],
+          [
+            238,
+            159,
+            74
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.541902310210231,
+        "gt_voxel_bbox_zyx": [
+          [
+            238,
+            41,
+            133
+          ],
+          [
+            247,
+            53,
+            147
+          ]
+        ],
+        "gt_centroid_zyx": [
+          242.79666160849771,
+          46.90591805766313,
+          139.82852807283763
+        ],
+        "hit": true,
+        "intersection_voxels": 726,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            238,
+            42,
+            134
+          ],
+          [
+            247,
+            53,
+            147
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.544922843824647,
+        "gt_voxel_bbox_zyx": [
+          [
+            250,
+            122,
+            98
+          ],
+          [
+            259,
+            134,
+            110
+          ]
+        ],
+        "gt_centroid_zyx": [
+          255.09811320754716,
+          128.02012578616353,
+          104.18238993710692
+        ],
+        "hit": true,
+        "intersection_voxels": 973,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            250,
+            122,
+            98
+          ],
+          [
+            259,
+            134,
+            110
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 26.199956118969315,
+        "gt_voxel_bbox_zyx": [
+          [
+            268,
+            87,
+            119
+          ],
+          [
+            284,
+            109,
+            137
+          ]
+        ],
+        "gt_centroid_zyx": [
+          275.8023439974659,
+          97.4225530566994,
+          128.5083940449794
+        ],
+        "hit": true,
+        "intersection_voxels": 2517,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            268,
+            89,
+            121
+          ],
+          [
+            284,
+            106,
+            137
+          ]
+        ]
+      },
+      {
+        "patient_id": "LiTS-101",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 50.03465920521612,
+        "gt_voxel_bbox_zyx": [
+          [
+            222,
+            97,
+            59
+          ],
+          [
+            256,
+            143,
+            117
+          ]
+        ],
+        "gt_centroid_zyx": [
+          238.0415226487175,
+          121.10660360196471,
+          89.49486083318173
+        ],
+        "hit": true,
+        "intersection_voxels": 23276,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            222,
+            98,
+            60
+          ],
+          [
+            256,
+            143,
+            115
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 237.24019230299973,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "LiTS-126",
+    "metrics": {
+      "liver": {
+        "dice": 0.9664156871641034,
+        "iou": 0.9350138882356881,
+        "precision": 0.9387183361377243,
+        "recall": 0.9957971777798352,
+        "specificity": 0.9983283304892574,
+        "asd_mm": 1.346399114886923,
+        "hd95_mm": 3.3270978461904304,
+        "rvd": 0.06080507799278432,
+        "rvd_percent": 6.080507799278432,
+        "tp": 656074,
+        "fp": 42830,
+        "fn": 2769,
+        "tn": 25578263,
+        "prediction_voxels": 698904,
+        "reference_voxels": 658843,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8012769353551477,
+        "iou": 0.6684420772303595,
+        "precision": 0.8109854604200323,
+        "recall": 0.7917981072555205,
+        "specificity": 0.9999910954390839,
+        "asd_mm": 5.485457920754645,
+        "hd95_mm": 7.35901128678336,
+        "rvd": -0.02365930599369085,
+        "rvd_percent": -2.365930599369085,
+        "tp": 1004,
+        "fp": 234,
+        "fn": 264,
+        "tn": 26278434,
+        "prediction_voxels": 1238,
+        "reference_voxels": 1268,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 656074,
+        "predicted": 698904,
+        "target": 658843,
+        "false_positive": 42830,
+        "false_negative": 2769
+      },
+      "tumor": {
+        "intersection": 1004,
+        "predicted": 1238,
+        "target": 1268,
+        "false_positive": 234,
+        "false_negative": 264
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8205966489579076
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "LiTS-126",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 18.573621791913784,
+        "gt_voxel_bbox_zyx": [
+          [
+            218,
+            74,
+            152
+          ],
+          [
+            232,
+            91,
+            167
+          ]
+        ],
+        "gt_centroid_zyx": [
+          225.5544164037855,
+          83.08044164037855,
+          158.82807570977917
+        ],
+        "hit": true,
+        "intersection_voxels": 1179,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            220,
+            78,
+            152
+          ],
+          [
+            232,
+            91,
+            165
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 308.09798160900027,
+    "volumes": 1,
+    "tta": true
+  }
+]

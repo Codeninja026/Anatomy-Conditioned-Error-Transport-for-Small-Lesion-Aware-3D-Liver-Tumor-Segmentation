@@ -239,9 +239,11 @@
     </div>
 
     <p class="footer-note">
-      Model: Stage-1 3D U-Net (liver localizer) → Stage-2 ACET-Net seed 44.
-      Reference metrics are computed when an aligned mask is supplied. Research demonstration
-      only — not a medical device.
+      Model: Stage-1 3D U-Net localizer → Stage-2 ACET-Net seed 44. Paper-level
+      five-seed full-volume LiTS results: tumor Dice 0.737 ± 0.030 and liver Dice
+      0.952 ± 0.002 (mean ± sample SD across seeds; no test-time augmentation).
+      The displayed case metrics are this single cascade example, not the paper
+      aggregate. Research demonstration only — not a medical device.
     </p>
   </section>
 </main>

@@ -1,0 +1,44 @@
+{
+  "hardware": "Tesla T4",
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "input_shape": [
+    1,
+    1,
+    32,
+    128,
+    128
+  ],
+  "parameters": 27716655,
+  "parameters_millions": 27.716655,
+  "model_forward_latency_ms_mean": 261.1351643880208,
+  "model_forward_latency_ms_median": 261.55433654785156,
+  "model_forward_latency_ms_p95": 263.4707000732422,
+  "model_forward_patches_per_second_median": 3.8232973431012076,
+  "model_forward_peak_gpu_memory_gb": 0.9829144477844238,
+  "torch_profiler_flops_per_patch_supported_ops": 6682870841,
+  "torch_profiler_macs_estimate_supported_ops": 3341435420.5,
+  "torch_profiler_error": null,
+  "flops_scope_note": "torch.profiler with_flops counts supported operators; unsupported/custom attention and elementwise operations may be omitted. Treat this as a profiler estimate and report the tool and patch shape.",
+  "profiler_operator_flops_top": [
+    {
+      "operator": "aten::addmm",
+      "estimated_flops": 6442450944
+    },
+    {
+      "operator": "aten::add",
+      "estimated_flops": 199712816
+    },
+    {
+      "operator": "aten::mul",
+      "estimated_flops": 40707081
+    }
+  ],
+  "warmup_iterations": 5,
+  "timed_iterations": 30,
+  "timing_scope": "model forward only, one 32x128x128 patch; volume-level time is reported separately per patient",
+  "training_epochs_recorded": 20,
+  "training_seconds_sum_from_epoch_log": 37570.389096497995,
+  "training_epoch_wall_seconds_sum_from_epoch_log": 68670.899459518,
+  "training_time_source": "/kaggle/input/models/codeninjalucky/acet-stage2-5seed-anatomy-off-testing/pytorch/default/1/runs/acet_stage2_5seed/seed_44/metrics/history.json"
+}

@@ -1,0 +1,97 @@
+{
+  "selection_basis": "ground-truth tumor size only; no model predictions or scores used",
+  "size_measure": "largest 3-D GT lesion equivalent-sphere diameter from voxel volume and physical spacing",
+  "requested_cases": 6,
+  "selected_cases": [
+    {
+      "patient_id": "LiTS-012",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 8.82287484388941,
+      "largest_gt_lesion_size_group": "small_lt_15mm",
+      "largest_gt_lesion_size_group_label": "Small (<15 mm)",
+      "gt_tumor_lesion_count": 1,
+      "gt_lesion_equivalent_diameters_mm": [
+        8.82287484388941
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    },
+    {
+      "patient_id": "LiTS-009",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 25.772393508109456,
+      "largest_gt_lesion_size_group": "medium_15_to_40mm",
+      "largest_gt_lesion_size_group_label": "Medium (15\u201340 mm)",
+      "gt_tumor_lesion_count": 6,
+      "gt_lesion_equivalent_diameters_mm": [
+        25.772393508109456,
+        19.366630348323696,
+        10.680447706131169,
+        10.307022175602436,
+        10.258403423582632,
+        8.65227254129289
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    },
+    {
+      "patient_id": "LiTS-101",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 50.03465920521612,
+      "largest_gt_lesion_size_group": "large_gt_40mm",
+      "largest_gt_lesion_size_group_label": "Large (>40 mm)",
+      "gt_tumor_lesion_count": 10,
+      "gt_lesion_equivalent_diameters_mm": [
+        50.03465920521612,
+        38.54682956529962,
+        29.28570856818781,
+        26.199956118969315,
+        22.362265694148775,
+        16.544922843824647,
+        15.541902310210231,
+        11.036881278744996,
+        10.267394213836068,
+        1.785976348653049
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    },
+    {
+      "patient_id": "LiTS-083",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 3.8442132351319502,
+      "largest_gt_lesion_size_group": "small_lt_15mm",
+      "largest_gt_lesion_size_group_label": "Small (<15 mm)",
+      "gt_tumor_lesion_count": 1,
+      "gt_lesion_equivalent_diameters_mm": [
+        3.8442132351319502
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    },
+    {
+      "patient_id": "LiTS-011",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 15.208259044562928,
+      "largest_gt_lesion_size_group": "medium_15_to_40mm",
+      "largest_gt_lesion_size_group_label": "Medium (15\u201340 mm)",
+      "gt_tumor_lesion_count": 5,
+      "gt_lesion_equivalent_diameters_mm": [
+        15.208259044562928,
+        13.379406865528924,
+        12.222726639012606,
+        9.369337972744763,
+        4.53246054359597
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    },
+    {
+      "patient_id": "LiTS-044",
+      "largest_gt_lesion_equivalent_sphere_diameter_mm": 56.84540741842575,
+      "largest_gt_lesion_size_group": "large_gt_40mm",
+      "largest_gt_lesion_size_group_label": "Large (>40 mm)",
+      "gt_tumor_lesion_count": 2,
+      "gt_lesion_equivalent_diameters_mm": [
+        56.84540741842575,
+        55.182540835553674
+      ],
+      "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing"
+    }
+  ],
+  "size_groups": {
+    "small": "<15 mm",
+    "medium": "15-40 mm",
+    "large": ">40 mm"
+  }
+}

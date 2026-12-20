@@ -59,9 +59,12 @@ Recreate the seed Dice and lesion detection plots from the released CSV files wi
 
 ![Recorded ACET-Net workflow for a local 9.1 mm example](assets/demo/acet_9mm_workflow.gif)
 
-The GIF records the actual local workflow through Stage 1, Stage 2 and the
-report. Scan panels are omitted from the public recording. The example's
-reference lesion diameter is 9.1 mm.
+The ~5-second GIF records the GPU workflow from the de-identified public LiTS-005
+case (reference lesion diameter 9.1 mm), through Stage 1 and Stage 2 to the
+result report and slice overlays. It shows the actual CT and model outputs.
+The case-level tumor Dice is 0.731; the paper-level five-seed means are reported
+separately above. LiTS reuse attribution and terms are in
+[`DATASET_ATTRIBUTION.md`](DATASET_ATTRIBUTION.md).
 
 Install Git LFS and Python with a compatible CUDA PyTorch environment. After
 cloning, run `git lfs pull` to retrieve the included main model parts. The web

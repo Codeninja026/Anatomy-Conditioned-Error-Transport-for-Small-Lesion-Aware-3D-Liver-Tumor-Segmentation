@@ -206,7 +206,7 @@ class ACET(nn.Module):
         super().__init__()
         if mode not in {"signed", "absolute", "no_correction"}:
             raise ValueError(f"Unknown ACET mode: {mode}")
-        if ablation not in {"full", "anatomy_off", "transformer_off", "verification_off"}:
+        if ablation not in {"full", "anatomy_off", "verification_off"}:
             raise ValueError(f"Unknown ACET ablation: {ablation}")
         self.mode = mode
         self.dropout = dropout
@@ -391,13 +391,12 @@ class ACETNet3D(nn.Module):
                  transformer_layers: int = 1, ablation: str = "full",
                  boundary_decoder: bool = False):
         super().__init__()
-        if ablation not in {"full", "anatomy_off", "transformer_off", "verification_off"}:
+        if ablation not in {"full", "anatomy_off", "verification_off"}:
             raise ValueError(f"Unknown ACET ablation: {ablation}")
         self.architecture = "acet_v2" if boundary_decoder else "acet"
         self.cerc_mode = cerc_mode
         self.ablation = ablation
         self.use_anatomy_gate = ablation != "anatomy_off"
-        self.use_transformer = ablation != "transformer_off"
         self.use_self_verification = ablation != "verification_off"
         self.correction_scale = 1.0
         channels = [base, base * 2, base * 4, base * 8]
@@ -480,8 +479,7 @@ class ACETNet3D(nn.Module):
         # ── bottleneck ──
         current = self.bottleneck_conv(current)
         current = self.bottleneck_se(current)
-        if self.use_transformer:
-            current = self.bottleneck_transformer(current)
+        current = self.bottleneck_transformer(current)
 
         # ── decode with ACET ──
         deep_logits: list[torch.Tensor] = []

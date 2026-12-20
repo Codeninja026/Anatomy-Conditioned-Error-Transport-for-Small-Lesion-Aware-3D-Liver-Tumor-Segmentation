@@ -1,0 +1,19 @@
+{
+  "patient_id": "LiTS-011",
+  "largest_gt_lesion_equivalent_sphere_diameter_mm": 15.208259044562928,
+  "largest_gt_lesion_size_group": "medium_15_to_40mm",
+  "largest_gt_lesion_size_group_label": "Medium (15\u201340 mm)",
+  "gt_tumor_lesion_count": 5,
+  "gt_lesion_equivalent_diameters_mm": [
+    15.208259044562928,
+    13.379406865528924,
+    12.222726639012606,
+    9.369337972744763,
+    4.53246054359597
+  ],
+  "diameter_definition": "equivalent-sphere diameter from 3-D GT lesion voxel volume and physical voxel spacing",
+  "slice_index_zyx": 277,
+  "slice_selection": "largest ground-truth tumor cross-section; if no tumor, largest foreground cross-section",
+  "target_tumor_area_voxels": 124,
+  "image": "/kaggle/working/acet_anatomy_off_seeds_44-45-46-47/results/evaluation_seed44/images/qualitative_test/individual/LiTS-011.png"
+}

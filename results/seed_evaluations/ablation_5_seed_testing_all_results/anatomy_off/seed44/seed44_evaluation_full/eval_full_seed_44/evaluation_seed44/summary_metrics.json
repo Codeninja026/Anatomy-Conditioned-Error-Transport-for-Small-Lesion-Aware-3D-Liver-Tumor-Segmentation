@@ -1,0 +1,778 @@
+{
+  "seed": 44,
+  "evaluation_metadata": {
+    "seed": 44,
+    "checkpoint": "/kaggle/input/models/codeninjalucky/acet-stage2-5seed-anatomy-off-testing/pytorch/default/1/runs/acet_stage2_5seed/seed_44/checkpoints/best.pt",
+    "checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+    "best_checkpoint_epoch": 20,
+    "epoch_target": 20,
+    "LiTS_test_patient_count": 20,
+    "3DIRCADb_patient_count": 20,
+    "threshold_policy": "argmax default; no test/external tuning",
+    "roi_inference": false,
+    "split_seed": 42,
+    "training_protocol": {
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "cerc_mode": "signed",
+      "loss_mode": "standard",
+      "base_channels": 32,
+      "batch_size": 2,
+      "patch_depth": 32,
+      "patch_height": 128,
+      "patch_width": 128,
+      "lr": 0.0002,
+      "lr_warmup_epochs": 5,
+      "min_lr": 1e-06,
+      "max_train_patches_per_patient": 64,
+      "instance_balanced": true,
+      "boundary_focus_weight": 0.2,
+      "amp": true,
+      "split_seed": 42
+    }
+  },
+  "lits_without_tta_test": {
+    "patients": 20,
+    "macro_patient_mean_sd": {
+      "liver": {
+        "dice": {
+          "mean": 0.9555945774880042,
+          "std": 0.016765802802262943,
+          "n_defined": 20
+        },
+        "iou": {
+          "mean": 0.9154274645322327,
+          "std": 0.030319803381974732,
+          "n_defined": 20
+        },
+        "precision": {
+          "mean": 0.9309003274700551,
+          "std": 0.027433711781473035,
+          "n_defined": 20
+        },
+        "recall": {
+          "mean": 0.9821554120079818,
+          "std": 0.015888454576423076,
+          "n_defined": 20
+        },
+        "specificity": {
+          "mean": 0.99768262609988,
+          "std": 0.0014894891553310684,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 2.407823298317189,
+          "std": 2.378711524740327,
+          "n_defined": 20
+        },
+        "hd95_mm": {
+          "mean": 11.575906042061568,
+          "std": 26.222896377609448,
+          "n_defined": 20
+        },
+        "rvd": {
+          "mean": 0.055921378550361334,
+          "std": 0.03540177972189126,
+          "n_defined": 20
+        },
+        "rvd_percent": {
+          "mean": 5.5921378550361345,
+          "std": 3.540177972189127,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "dice": {
+          "mean": 0.5070894568554895,
+          "std": 0.3225256359648794,
+          "n_defined": 19
+        },
+        "iou": {
+          "mean": 0.39630158701051105,
+          "std": 0.2805620453832807,
+          "n_defined": 19
+        },
+        "precision": {
+          "mean": 0.5472506031616858,
+          "std": 0.35220295900247034,
+          "n_defined": 18
+        },
+        "recall": {
+          "mean": 0.6213492926980647,
+          "std": 0.31527819717140254,
+          "n_defined": 18
+        },
+        "specificity": {
+          "mean": 0.9997925270249848,
+          "std": 0.00037813880371428634,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 26.817187336166796,
+          "std": 49.554214379554374,
+          "n_defined": 17
+        },
+        "hd95_mm": {
+          "mean": 56.360338665653096,
+          "std": 55.54899523908502,
+          "n_defined": 17
+        },
+        "rvd": {
+          "mean": 1.5779793844172336,
+          "std": 3.867758066887455,
+          "n_defined": 18
+        },
+        "rvd_percent": {
+          "mean": 157.79793844172343,
+          "std": 386.77580668874555,
+          "n_defined": 18
+        }
+      }
+    },
+    "pooled_voxel_metrics": {
+      "liver": {
+        "tp": 9775764,
+        "fp": 752345,
+        "fn": 187384,
+        "tn": 376143515,
+        "prediction_voxels": 10528109,
+        "reference_voxels": 9963148,
+        "dice": 0.9541400022458358,
+        "iou": 0.9123018418284627,
+        "precision": 0.9285393986707394,
+        "recall": 0.9811922898264686,
+        "specificity": 0.9980038385139067,
+        "rvd": 0.05670506952220322,
+        "rvd_percent": 5.670506952220322,
+        "asd_mm_patient_macro": {
+          "mean": 2.407823298317189,
+          "std": 2.378711524740327,
+          "n_defined": 20
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 11.575906042061568,
+          "std": 26.222896377609448,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "tp": 275463,
+        "fp": 89237,
+        "fn": 99820,
+        "tn": 386394488,
+        "prediction_voxels": 364700,
+        "reference_voxels": 375283,
+        "dice": 0.7445116982417164,
+        "iou": 0.5930056832859726,
+        "precision": 0.7553139566767206,
+        "recall": 0.7340140640529946,
+        "specificity": 0.999769105413171,
+        "rvd": -0.02820005169432135,
+        "rvd_percent": -2.820005169432135,
+        "asd_mm_patient_macro": {
+          "mean": 26.817187336166796,
+          "std": 49.554214379554374,
+          "n_defined": 17
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 56.360338665653096,
+          "std": 55.54899523908502,
+          "n_defined": 17
+        }
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 74,
+        "detection_recall": 0.7972972972972973,
+        "local_dice": 0.5656189683220003
+      },
+      "medium_15_to_40mm": {
+        "lesions": 24,
+        "detection_recall": 0.9583333333333334,
+        "local_dice": 0.7695289368421824
+      },
+      "large_gt_40mm": {
+        "lesions": 6,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.6690826657528813
+      }
+    },
+    "cohort": "LiTS",
+    "condition": "without_tta",
+    "inference_seconds_total": 1364.1682458380005,
+    "inference_seconds_per_patient_mean": 68.20841229190003,
+    "inference_seconds_per_patient_median": 72.92634603800025,
+    "dataset_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset",
+    "test_threshold": "argmax default; no threshold fitted on test/external cohort"
+  },
+  "lits_with_tta_test": {
+    "patients": 20,
+    "macro_patient_mean_sd": {
+      "liver": {
+        "dice": {
+          "mean": 0.956779402149102,
+          "std": 0.014727764474245968,
+          "n_defined": 20
+        },
+        "iou": {
+          "mean": 0.9175004280764213,
+          "std": 0.026872281588857565,
+          "n_defined": 20
+        },
+        "precision": {
+          "mean": 0.9319537882850565,
+          "std": 0.02592834991471066,
+          "n_defined": 20
+        },
+        "recall": {
+          "mean": 0.9834592779649393,
+          "std": 0.013502669788082369,
+          "n_defined": 20
+        },
+        "specificity": {
+          "mean": 0.9977231707147547,
+          "std": 0.0014436020918982976,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 2.3906789560906136,
+          "std": 2.3364213302526773,
+          "n_defined": 20
+        },
+        "hd95_mm": {
+          "mean": 14.495690108203496,
+          "std": 31.828973202931632,
+          "n_defined": 20
+        },
+        "rvd": {
+          "mean": 0.056088846998134566,
+          "std": 0.03443967713633121,
+          "n_defined": 20
+        },
+        "rvd_percent": {
+          "mean": 5.608884699813457,
+          "std": 3.4439677136331213,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "dice": {
+          "mean": 0.5097862919873436,
+          "std": 0.32970935317612593,
+          "n_defined": 19
+        },
+        "iou": {
+          "mean": 0.4028508963243214,
+          "std": 0.29333488002726993,
+          "n_defined": 19
+        },
+        "precision": {
+          "mean": 0.5413773161899668,
+          "std": 0.3610109648693463,
+          "n_defined": 18
+        },
+        "recall": {
+          "mean": 0.6610326154540498,
+          "std": 0.2987830429730678,
+          "n_defined": 18
+        },
+        "specificity": {
+          "mean": 0.9998162961863375,
+          "std": 0.00031688554822452154,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 25.97295980956201,
+          "std": 48.22883734373812,
+          "n_defined": 17
+        },
+        "hd95_mm": {
+          "mean": 46.151155915464656,
+          "std": 57.1473611065209,
+          "n_defined": 17
+        },
+        "rvd": {
+          "mean": 1.5258046327156167,
+          "std": 3.5884639447171462,
+          "n_defined": 18
+        },
+        "rvd_percent": {
+          "mean": 152.58046327156168,
+          "std": 358.84639447171463,
+          "n_defined": 18
+        }
+      }
+    },
+    "pooled_voxel_metrics": {
+      "liver": {
+        "tp": 9792017,
+        "fp": 737717,
+        "fn": 171131,
+        "tn": 376158143,
+        "prediction_voxels": 10529734,
+        "reference_voxels": 9963148,
+        "dice": 0.9556505522258899,
+        "iou": 0.9150678005936903,
+        "precision": 0.9299396357020985,
+        "recall": 0.9828236015363818,
+        "specificity": 0.9980426502960261,
+        "rvd": 0.056868170582229635,
+        "rvd_percent": 5.686817058222964,
+        "asd_mm_patient_macro": {
+          "mean": 2.3906789560906136,
+          "std": 2.3364213302526773,
+          "n_defined": 20
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 14.495690108203496,
+          "std": 31.828973202931632,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "tp": 276498,
+        "fp": 78023,
+        "fn": 98785,
+        "tn": 386405702,
+        "prediction_voxels": 354521,
+        "reference_voxels": 375283,
+        "dice": 0.7577322130325402,
+        "iou": 0.6099588357533322,
+        "precision": 0.7799199483246408,
+        "recall": 0.7367719827436894,
+        "specificity": 0.9997981208652447,
+        "rvd": -0.05532358246976282,
+        "rvd_percent": -5.532358246976282,
+        "asd_mm_patient_macro": {
+          "mean": 25.97295980956201,
+          "std": 48.22883734373812,
+          "n_defined": 17
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 46.151155915464656,
+          "std": 57.1473611065209,
+          "n_defined": 17
+        }
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 74,
+        "detection_recall": 0.7972972972972973,
+        "local_dice": 0.5622271630185943
+      },
+      "medium_15_to_40mm": {
+        "lesions": 24,
+        "detection_recall": 0.9583333333333334,
+        "local_dice": 0.7899183369364963
+      },
+      "large_gt_40mm": {
+        "lesions": 6,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.6723693427220737
+      }
+    },
+    "cohort": "LiTS",
+    "condition": "with_tta",
+    "inference_seconds_total": 4406.054874173,
+    "inference_seconds_per_patient_mean": 220.30274370864998,
+    "inference_seconds_per_patient_median": 234.87518414350006,
+    "dataset_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset",
+    "test_threshold": "argmax default; no threshold fitted on test/external cohort"
+  },
+  "3dircadb_without_tta_test": {
+    "patients": 20,
+    "macro_patient_mean_sd": {
+      "liver": {
+        "dice": {
+          "mean": 0.9405917029702688,
+          "std": 0.021250527674542535,
+          "n_defined": 20
+        },
+        "iou": {
+          "mean": 0.8885678659074738,
+          "std": 0.037874327565854925,
+          "n_defined": 20
+        },
+        "precision": {
+          "mean": 0.918262965776582,
+          "std": 0.035738138998340906,
+          "n_defined": 20
+        },
+        "recall": {
+          "mean": 0.9656076201685385,
+          "std": 0.03128599037676934,
+          "n_defined": 20
+        },
+        "specificity": {
+          "mean": 0.9954416406276773,
+          "std": 0.0024838888094030676,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 4.120762428413365,
+          "std": 2.382916781484364,
+          "n_defined": 20
+        },
+        "hd95_mm": {
+          "mean": 21.821977128273897,
+          "std": 31.07493131101572,
+          "n_defined": 20
+        },
+        "rvd": {
+          "mean": 0.0534498003271099,
+          "std": 0.0598992129288458,
+          "n_defined": 20
+        },
+        "rvd_percent": {
+          "mean": 5.344980032710991,
+          "std": 5.9899212928845795,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "dice": {
+          "mean": 0.45761137179102684,
+          "std": 0.35409260441501506,
+          "n_defined": 17
+        },
+        "iou": {
+          "mean": 0.3627232495938771,
+          "std": 0.3082260548183027,
+          "n_defined": 17
+        },
+        "precision": {
+          "mean": 0.5736749832955897,
+          "std": 0.4512419472251887,
+          "n_defined": 17
+        },
+        "recall": {
+          "mean": 0.5178045790545086,
+          "std": 0.2839694563238312,
+          "n_defined": 15
+        },
+        "specificity": {
+          "mean": 0.999623573745523,
+          "std": 0.0007589360989410677,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 26.00351723569687,
+          "std": 44.771171902827916,
+          "n_defined": 15
+        },
+        "hd95_mm": {
+          "mean": 51.04434732737535,
+          "std": 64.87653826787849,
+          "n_defined": 15
+        },
+        "rvd": {
+          "mean": 1.3349224338054717,
+          "std": 4.989382352132097,
+          "n_defined": 15
+        },
+        "rvd_percent": {
+          "mean": 133.49224338054722,
+          "std": 498.9382352132097,
+          "n_defined": 15
+        }
+      }
+    },
+    "pooled_voxel_metrics": {
+      "liver": {
+        "tp": 9528474,
+        "fp": 836832,
+        "fn": 323924,
+        "tn": 200074546,
+        "prediction_voxels": 10365306,
+        "reference_voxels": 9852398,
+        "dice": 0.9425871503509993,
+        "iou": 0.8914088292608542,
+        "precision": 0.9192660592943421,
+        "recall": 0.9671223188507001,
+        "specificity": 0.9958348202658787,
+        "rvd": 0.052059204266819106,
+        "rvd_percent": 5.205920426681911,
+        "asd_mm_patient_macro": {
+          "mean": 4.120762428413365,
+          "std": 2.382916781484364,
+          "n_defined": 20
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 21.821977128273897,
+          "std": 31.07493131101572,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "tp": 210687,
+        "fp": 74998,
+        "fn": 164451,
+        "tn": 210313640,
+        "prediction_voxels": 285685,
+        "reference_voxels": 375138,
+        "dice": 0.6376503239142706,
+        "iou": 0.46805187765475326,
+        "precision": 0.7374800917094002,
+        "recall": 0.5616253218815476,
+        "specificity": 0.9996435263771231,
+        "rvd": -0.2384535824150046,
+        "rvd_percent": -23.84535824150046,
+        "asd_mm_patient_macro": {
+          "mean": 26.00351723569687,
+          "std": 44.771171902827916,
+          "n_defined": 15
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 51.04434732737535,
+          "std": 64.87653826787849,
+          "n_defined": 15
+        }
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 72,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.5321773482246214
+      },
+      "medium_15_to_40mm": {
+        "lesions": 38,
+        "detection_recall": 0.9736842105263158,
+        "local_dice": 0.7222237541193642
+      },
+      "large_gt_40mm": {
+        "lesions": 6,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.6303101148790226
+      }
+    },
+    "cohort": "3DIRCADb-01",
+    "condition": "without_tta",
+    "inference_seconds_total": 3307.7377954830044,
+    "inference_seconds_per_patient_mean": 165.38688977415023,
+    "inference_seconds_per_patient_median": 130.49372572500033,
+    "dataset_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset/3Dircadb1",
+    "test_threshold": "argmax default; no threshold fitted on test/external cohort"
+  },
+  "3dircadb_with_tta_test": {
+    "patients": 20,
+    "macro_patient_mean_sd": {
+      "liver": {
+        "dice": {
+          "mean": 0.943575945443067,
+          "std": 0.019770826591372487,
+          "n_defined": 20
+        },
+        "iou": {
+          "mean": 0.8938089236620007,
+          "std": 0.03542777516418551,
+          "n_defined": 20
+        },
+        "precision": {
+          "mean": 0.9199198593240243,
+          "std": 0.034977995742188184,
+          "n_defined": 20
+        },
+        "recall": {
+          "mean": 0.969835053377565,
+          "std": 0.026959428111914104,
+          "n_defined": 20
+        },
+        "specificity": {
+          "mean": 0.9955753273849728,
+          "std": 0.0023635783534184385,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 3.9681928438905723,
+          "std": 2.2988915759156274,
+          "n_defined": 20
+        },
+        "hd95_mm": {
+          "mean": 20.781285578127846,
+          "std": 31.270972589735873,
+          "n_defined": 20
+        },
+        "rvd": {
+          "mean": 0.05602864585022595,
+          "std": 0.0557986172620099,
+          "n_defined": 20
+        },
+        "rvd_percent": {
+          "mean": 5.602864585022594,
+          "std": 5.57986172620099,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "dice": {
+          "mean": 0.46877190894457405,
+          "std": 0.35364968800588586,
+          "n_defined": 17
+        },
+        "iou": {
+          "mean": 0.3726886822307699,
+          "std": 0.3087332409083177,
+          "n_defined": 17
+        },
+        "precision": {
+          "mean": 0.6129543762850435,
+          "std": 0.4328410980273885,
+          "n_defined": 16
+        },
+        "recall": {
+          "mean": 0.5259947069994623,
+          "std": 0.28170751463548976,
+          "n_defined": 15
+        },
+        "specificity": {
+          "mean": 0.9997042215459399,
+          "std": 0.0005426118520796808,
+          "n_defined": 20
+        },
+        "asd_mm": {
+          "mean": 17.683174654906946,
+          "std": 28.6161863709458,
+          "n_defined": 14
+        },
+        "hd95_mm": {
+          "mean": 41.43280481568591,
+          "std": 53.72011591058399,
+          "n_defined": 14
+        },
+        "rvd": {
+          "mean": 0.8392807606886324,
+          "std": 3.4840146716219658,
+          "n_defined": 15
+        },
+        "rvd_percent": {
+          "mean": 83.92807606886322,
+          "std": 348.4014671621965,
+          "n_defined": 15
+        }
+      }
+    },
+    "pooled_voxel_metrics": {
+      "liver": {
+        "tp": 9568435,
+        "fp": 815527,
+        "fn": 283963,
+        "tn": 200095851,
+        "prediction_voxels": 10383962,
+        "reference_voxels": 9852398,
+        "dice": 0.9456676002996587,
+        "iou": 0.8969349709526454,
+        "precision": 0.9214628289279179,
+        "recall": 0.9711782857330774,
+        "specificity": 0.9959408620451551,
+        "rvd": 0.05395275343119513,
+        "rvd_percent": 5.395275343119513,
+        "asd_mm_patient_macro": {
+          "mean": 3.9681928438905723,
+          "std": 2.2988915759156274,
+          "n_defined": 20
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 20.781285578127846,
+          "std": 31.270972589735873,
+          "n_defined": 20
+        }
+      },
+      "tumor": {
+        "tp": 212114,
+        "fp": 58090,
+        "fn": 163024,
+        "tn": 210330548,
+        "prediction_voxels": 270204,
+        "reference_voxels": 375138,
+        "dice": 0.6573692708672301,
+        "iou": 0.489612859741291,
+        "precision": 0.7850142855028053,
+        "recall": 0.5654292553673581,
+        "specificity": 0.999723891933746,
+        "rvd": -0.2797210626489452,
+        "rvd_percent": -27.97210626489452,
+        "asd_mm_patient_macro": {
+          "mean": 17.683174654906946,
+          "std": 28.6161863709458,
+          "n_defined": 14
+        },
+        "hd95_mm_patient_macro": {
+          "mean": 41.43280481568591,
+          "std": 53.72011591058399,
+          "n_defined": 14
+        }
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 72,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.513650870753358
+      },
+      "medium_15_to_40mm": {
+        "lesions": 38,
+        "detection_recall": 0.9210526315789473,
+        "local_dice": 0.7223144009123094
+      },
+      "large_gt_40mm": {
+        "lesions": 6,
+        "detection_recall": 0.8333333333333334,
+        "local_dice": 0.6399947360627943
+      }
+    },
+    "cohort": "3DIRCADb-01",
+    "condition": "with_tta",
+    "inference_seconds_total": 2358.190286836996,
+    "inference_seconds_per_patient_mean": 117.90951434184981,
+    "inference_seconds_per_patient_median": 100.96323085950007,
+    "dataset_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset/3Dircadb1",
+    "test_threshold": "argmax default; no threshold fitted on test/external cohort"
+  },
+  "efficiency": {
+    "hardware": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "input_shape": [
+      1,
+      1,
+      32,
+      128,
+      128
+    ],
+    "parameters": 27716655,
+    "parameters_millions": 27.716655,
+    "model_forward_latency_ms_mean": 261.1351643880208,
+    "model_forward_latency_ms_median": 261.55433654785156,
+    "model_forward_latency_ms_p95": 263.4707000732422,
+    "model_forward_patches_per_second_median": 3.8232973431012076,
+    "model_forward_peak_gpu_memory_gb": 0.9829144477844238,
+    "torch_profiler_flops_per_patch_supported_ops": 6682870841,
+    "torch_profiler_macs_estimate_supported_ops": 3341435420.5,
+    "torch_profiler_error": null,
+    "flops_scope_note": "torch.profiler with_flops counts supported operators; unsupported/custom attention and elementwise operations may be omitted. Treat this as a profiler estimate and report the tool and patch shape.",
+    "profiler_operator_flops_top": [
+      {
+        "operator": "aten::addmm",
+        "estimated_flops": 6442450944
+      },
+      {
+        "operator": "aten::add",
+        "estimated_flops": 199712816
+      },
+      {
+        "operator": "aten::mul",
+        "estimated_flops": 40707081
+      }
+    ],
+    "warmup_iterations": 5,
+    "timed_iterations": 30,
+    "timing_scope": "model forward only, one 32x128x128 patch; volume-level time is reported separately per patient",
+    "training_epochs_recorded": 20,
+    "training_seconds_sum_from_epoch_log": 37570.389096497995,
+    "training_epoch_wall_seconds_sum_from_epoch_log": 68670.899459518,
+    "training_time_source": "/kaggle/input/models/codeninjalucky/acet-stage2-5seed-anatomy-off-testing/pytorch/default/1/runs/acet_stage2_5seed/seed_44/metrics/history.json"
+  }
+}

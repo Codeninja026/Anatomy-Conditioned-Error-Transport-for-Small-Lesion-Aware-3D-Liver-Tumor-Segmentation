@@ -1,0 +1,5588 @@
+[
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.1",
+    "metrics": {
+      "liver": {
+        "dice": 0.9557494958393844,
+        "iou": 0.9152492548783879,
+        "precision": 0.9277604289850889,
+        "recall": 0.9854798669768459,
+        "specificity": 0.9935173019639594,
+        "asd_mm": 3.319736100522521,
+        "hd95_mm": 5.894064742145989,
+        "rvd": 0.0622137312483766,
+        "rvd_percent": 6.22137312483766,
+        "tp": 694309,
+        "fp": 54062,
+        "fn": 10230,
+        "tn": 8285367,
+        "prediction_voxels": 748371,
+        "reference_voxels": 704539,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8987103634430297,
+        "iou": 0.8160526836997425,
+        "precision": 0.9359241311425759,
+        "recall": 0.8643427792248658,
+        "specificity": 0.9996233349820541,
+        "asd_mm": 1.496928246518248,
+        "hd95_mm": 2.957701782959481,
+        "rvd": -0.0764820026921665,
+        "rvd_percent": -7.64820026921665,
+        "tp": 49443,
+        "fp": 3385,
+        "fn": 7760,
+        "tn": 8983380,
+        "prediction_voxels": 52828,
+        "reference_voxels": 57203,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 694309,
+        "predicted": 748371,
+        "target": 704539,
+        "false_positive": 54062,
+        "false_negative": 10230
+      },
+      "tumor": {
+        "intersection": 49443,
+        "predicted": 52828,
+        "target": 57203,
+        "false_positive": 3385,
+        "false_negative": 7760
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.7719298245614035
+      },
+      "medium_15_to_40mm": {
+        "lesions": 5,
+        "detection_recall": 0.8,
+        "local_dice": 0.6932992470564282
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.9211253220677329
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.138720532042054,
+        "gt_voxel_bbox_zyx": [
+          [
+            114,
+            83,
+            49
+          ],
+          [
+            119,
+            90,
+            57
+          ]
+        ],
+        "gt_centroid_zyx": [
+          116.82926829268293,
+          86.39024390243902,
+          52.917073170731705
+        ],
+        "hit": true,
+        "intersection_voxels": 137,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            115,
+            84,
+            50
+          ],
+          [
+            119,
+            90,
+            56
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 24.49381791284005,
+        "gt_voxel_bbox_zyx": [
+          [
+            75,
+            155,
+            81
+          ],
+          [
+            92,
+            180,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          83.14922726121105,
+          167.82847732455028,
+          89.04180390169749
+        ],
+        "hit": true,
+        "intersection_voxels": 2891,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            75,
+            157,
+            81
+          ],
+          [
+            91,
+            178,
+            96
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 19.4555212977171,
+        "gt_voxel_bbox_zyx": [
+          [
+            94,
+            61,
+            126
+          ],
+          [
+            105,
+            80,
+            142
+          ]
+        ],
+        "gt_centroid_zyx": [
+          100.0025278058645,
+          70.59453993933266,
+          133.75429726996967
+        ],
+        "hit": true,
+        "intersection_voxels": 1557,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            95,
+            62,
+            126
+          ],
+          [
+            105,
+            79,
+            142
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.677852308935993,
+        "gt_voxel_bbox_zyx": [
+          [
+            96,
+            115,
+            92
+          ],
+          [
+            111,
+            127,
+            107
+          ]
+        ],
+        "gt_centroid_zyx": [
+          105.06340288924558,
+          120.8362760834671,
+          99.3354735152488
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 26.664303330179816,
+        "gt_voxel_bbox_zyx": [
+          [
+            113,
+            99,
+            93
+          ],
+          [
+            132,
+            123,
+            120
+          ]
+        ],
+        "gt_centroid_zyx": [
+          122.84917517674783,
+          111.00157109190887,
+          104.97918303220739
+        ],
+        "hit": true,
+        "intersection_voxels": 4454,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            115,
+            100,
+            95
+          ],
+          [
+            130,
+            123,
+            117
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.735653912022908,
+        "gt_voxel_bbox_zyx": [
+          [
+            118,
+            71,
+            115
+          ],
+          [
+            128,
+            84,
+            133
+          ]
+        ],
+        "gt_centroid_zyx": [
+          123.27879269261318,
+          78.20492454328833,
+          123.5559968228753
+        ],
+        "hit": true,
+        "intersection_voxels": 1068,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            119,
+            72,
+            116
+          ],
+          [
+            128,
+            84,
+            131
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.1",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 54.49842727765059,
+        "gt_voxel_bbox_zyx": [
+          [
+            51,
+            53,
+            48
+          ],
+          [
+            90,
+            101,
+            109
+          ]
+        ],
+        "gt_centroid_zyx": [
+          70.41903578986107,
+          78.26292667218695,
+          80.55285674855092
+        ],
+        "hit": true,
+        "intersection_voxels": 42686,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            52,
+            53,
+            49
+          ],
+          [
+            89,
+            99,
+            106
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 100.0529712589996,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.10",
+    "metrics": {
+      "liver": {
+        "dice": 0.9727530739786425,
+        "iou": 0.9469515550133835,
+        "precision": 0.9620117443923709,
+        "recall": 0.9837369763591168,
+        "specificity": 0.9976212227241552,
+        "asd_mm": 1.373760290580083,
+        "hd95_mm": 3.6171701704667223,
+        "rvd": 0.02258312551108001,
+        "rvd_percent": 2.258312551108001,
+        "tp": 483611,
+        "fp": 19097,
+        "fn": 7995,
+        "tn": 8008977,
+        "prediction_voxels": 502708,
+        "reference_voxels": 491606,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8607866827762116,
+        "iou": 0.7555974546311572,
+        "precision": 0.9330616996507567,
+        "recall": 0.7989035634188886,
+        "specificity": 0.9999729909588997,
+        "asd_mm": 0.7571195199748116,
+        "hd95_mm": 2.0866954307413206,
+        "rvd": -0.1437827062048343,
+        "rvd_percent": -14.37827062048343,
+        "tp": 3206,
+        "fp": 230,
+        "fn": 807,
+        "tn": 8515437,
+        "prediction_voxels": 3436,
+        "reference_voxels": 4013,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 483611,
+        "predicted": 502708,
+        "target": 491606,
+        "false_positive": 19097,
+        "false_negative": 7995
+      },
+      "tumor": {
+        "intersection": 3206,
+        "predicted": 3436,
+        "target": 4013,
+        "false_positive": 230,
+        "false_negative": 807
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 5,
+        "detection_recall": 1.0,
+        "local_dice": 0.4011759457234131
+      },
+      "medium_15_to_40mm": {
+        "lesions": 3,
+        "detection_recall": 1.0,
+        "local_dice": 0.8904612953316855
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.692974319154901,
+        "gt_voxel_bbox_zyx": [
+          [
+            45,
+            106,
+            65
+          ],
+          [
+            52,
+            118,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          48.71232876712329,
+          111.49706457925636,
+          70.88454011741683
+        ],
+        "hit": true,
+        "intersection_voxels": 436,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            46,
+            107,
+            65
+          ],
+          [
+            52,
+            117,
+            77
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.8509094361687,
+        "gt_voxel_bbox_zyx": [
+          [
+            53,
+            67,
+            57
+          ],
+          [
+            58,
+            75,
+            66
+          ]
+        ],
+        "gt_centroid_zyx": [
+          55.16883116883117,
+          71.28571428571429,
+          61.88961038961039
+        ],
+        "hit": true,
+        "intersection_voxels": 44,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            54,
+            68,
+            61
+          ],
+          [
+            57,
+            73,
+            65
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.351276265992194,
+        "gt_voxel_bbox_zyx": [
+          [
+            86,
+            123,
+            50
+          ],
+          [
+            90,
+            128,
+            54
+          ]
+        ],
+        "gt_centroid_zyx": [
+          88.125,
+          125.453125,
+          52.09375
+        ],
+        "hit": true,
+        "intersection_voxels": 10,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            87,
+            125,
+            52
+          ],
+          [
+            89,
+            127,
+            54
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.4294054060740145,
+        "gt_voxel_bbox_zyx": [
+          [
+            113,
+            74,
+            114
+          ],
+          [
+            114,
+            77,
+            116
+          ]
+        ],
+        "gt_centroid_zyx": [
+          113.71428571428571,
+          75.5,
+          115.0
+        ],
+        "hit": true,
+        "intersection_voxels": 1,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            114,
+            75,
+            115
+          ],
+          [
+            114,
+            75,
+            115
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.770583329780682,
+        "gt_voxel_bbox_zyx": [
+          [
+            116,
+            71,
+            111
+          ],
+          [
+            118,
+            77,
+            117
+          ]
+        ],
+        "gt_centroid_zyx": [
+          116.94,
+          73.92,
+          114.12
+        ],
+        "hit": true,
+        "intersection_voxels": 12,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            116,
+            72,
+            112
+          ],
+          [
+            117,
+            74,
+            116
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.148353404932582,
+        "gt_voxel_bbox_zyx": [
+          [
+            65,
+            101,
+            86
+          ],
+          [
+            74,
+            115,
+            96
+          ]
+        ],
+        "gt_centroid_zyx": [
+          69.37678571428572,
+          107.76964285714286,
+          90.925
+        ],
+        "hit": true,
+        "intersection_voxels": 467,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            65,
+            103,
+            86
+          ],
+          [
+            74,
+            113,
+            96
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 20.23624092809832,
+        "gt_voxel_bbox_zyx": [
+          [
+            96,
+            88,
+            134
+          ],
+          [
+            109,
+            102,
+            148
+          ]
+        ],
+        "gt_centroid_zyx": [
+          103.44044943820225,
+          95.44269662921349,
+          141.33932584269664
+        ],
+        "hit": true,
+        "intersection_voxels": 1216,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            96,
+            88,
+            135
+          ],
+          [
+            109,
+            102,
+            148
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.10",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 20.18558679652498,
+        "gt_voxel_bbox_zyx": [
+          [
+            103,
+            88,
+            107
+          ],
+          [
+            115,
+            105,
+            120
+          ]
+        ],
+        "gt_centroid_zyx": [
+          109.27849056603773,
+          95.32452830188679,
+          113.17509433962265
+        ],
+        "hit": true,
+        "intersection_voxels": 1246,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            104,
+            88,
+            107
+          ],
+          [
+            115,
+            103,
+            120
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 99.07199234399923,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.11",
+    "metrics": {
+      "liver": {
+        "dice": 0.9672338980659159,
+        "iou": 0.9365469066563623,
+        "precision": 0.953487057882531,
+        "recall": 0.9813829251760031,
+        "specificity": 0.997566402803322,
+        "asd_mm": 4.444313163729526,
+        "hd95_mm": 5.9195451260210366,
+        "rvd": 0.029256681632808288,
+        "rvd_percent": 2.925668163280829,
+        "tp": 438687,
+        "fp": 21400,
+        "fn": 8322,
+        "tn": 8772167,
+        "prediction_voxels": 460087,
+        "reference_voxels": 447009,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": null,
+        "iou": null,
+        "precision": null,
+        "recall": null,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 9240576,
+        "prediction_voxels": 0,
+        "reference_voxels": 0,
+        "surface_status": "both_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 438687,
+        "predicted": 460087,
+        "target": 447009,
+        "false_positive": 21400,
+        "false_negative": 8322
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 0,
+        "false_positive": 0,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 96.439053185999,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.12",
+    "metrics": {
+      "liver": {
+        "dice": 0.9484846168583707,
+        "iou": 0.9020168720923207,
+        "precision": 0.9287681992001975,
+        "recall": 0.9690562930027262,
+        "specificity": 0.9966214023098395,
+        "asd_mm": 4.3402055029457,
+        "hd95_mm": 17.02157187183571,
+        "rvd": 0.04337798584966896,
+        "rvd_percent": 4.3377985849668965,
+        "tp": 477737,
+        "fp": 36640,
+        "fn": 15255,
+        "tn": 10808096,
+        "prediction_voxels": 514377,
+        "reference_voxels": 492992,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": -1.0,
+        "rvd_percent": -100.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 57986,
+        "tn": 11279742,
+        "prediction_voxels": 0,
+        "reference_voxels": 57986,
+        "surface_status": "prediction_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 477737,
+        "predicted": 514377,
+        "target": 492992,
+        "false_positive": 36640,
+        "false_negative": 15255
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 57986,
+        "false_positive": 0,
+        "false_negative": 57986
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 0.0,
+        "local_dice": 0.0
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.12",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 67.45771893182979,
+        "gt_voxel_bbox_zyx": [
+          [
+            6,
+            72,
+            73
+          ],
+          [
+            56,
+            117,
+            130
+          ]
+        ],
+        "gt_centroid_zyx": [
+          30.801865967647363,
+          92.90247645983513,
+          103.51748697961577
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      }
+    ],
+    "inference_seconds": 120.51028507499905,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.13",
+    "metrics": {
+      "liver": {
+        "dice": 0.9091280301621077,
+        "iou": 0.8333957194786182,
+        "precision": 0.8520050479109337,
+        "recall": 0.9744611236794345,
+        "specificity": 0.9891306099317215,
+        "asd_mm": 9.578188978541283,
+        "hd95_mm": 101.29439815438869,
+        "rvd": 0.14372693691047486,
+        "rvd_percent": 14.372693691047486,
+        "tp": 500950,
+        "fp": 87016,
+        "fn": 13129,
+        "tn": 7918585,
+        "prediction_voxels": 587966,
+        "reference_voxels": 514079,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.7943019943019943,
+        "iou": 0.6587901701323251,
+        "precision": 0.9379310344827586,
+        "recall": 0.6888202594193947,
+        "specificity": 0.999826093103814,
+        "asd_mm": 3.137770251143513,
+        "hd95_mm": 13.165558922452554,
+        "rvd": -0.2655960469425571,
+        "rvd_percent": -26.55960469425571,
+        "tp": 22304,
+        "fp": 1476,
+        "fn": 10076,
+        "tn": 8485824,
+        "prediction_voxels": 23780,
+        "reference_voxels": 32380,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 500950,
+        "predicted": 587966,
+        "target": 514079,
+        "false_positive": 87016,
+        "false_negative": 13129
+      },
+      "tumor": {
+        "intersection": 22304,
+        "predicted": 23780,
+        "target": 32380,
+        "false_positive": 1476,
+        "false_negative": 10076
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 11,
+        "detection_recall": 0.5454545454545454,
+        "local_dice": 0.390490859058773
+      },
+      "medium_15_to_40mm": {
+        "lesions": 6,
+        "detection_recall": 1.0,
+        "local_dice": 0.8043485477052484
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.57624928976819,
+        "gt_voxel_bbox_zyx": [
+          [
+            59,
+            75,
+            53
+          ],
+          [
+            66,
+            88,
+            72
+          ]
+        ],
+        "gt_centroid_zyx": [
+          62.69484536082474,
+          82.49278350515463,
+          62.424742268041236
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.014922674443797,
+        "gt_voxel_bbox_zyx": [
+          [
+            60,
+            64,
+            66
+          ],
+          [
+            64,
+            73,
+            73
+          ]
+        ],
+        "gt_centroid_zyx": [
+          62.28169014084507,
+          68.32394366197182,
+          69.44366197183099
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.463753567333137,
+        "gt_voxel_bbox_zyx": [
+          [
+            70,
+            96,
+            107
+          ],
+          [
+            76,
+            103,
+            117
+          ]
+        ],
+        "gt_centroid_zyx": [
+          73.53424657534246,
+          99.49657534246575,
+          112.5068493150685
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.32923723659608,
+        "gt_voxel_bbox_zyx": [
+          [
+            72,
+            107,
+            23
+          ],
+          [
+            76,
+            114,
+            28
+          ]
+        ],
+        "gt_centroid_zyx": [
+          74.09821428571429,
+          110.59821428571429,
+          25.035714285714285
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.437520629957774,
+        "gt_voxel_bbox_zyx": [
+          [
+            76,
+            108,
+            112
+          ],
+          [
+            82,
+            117,
+            121
+          ]
+        ],
+        "gt_centroid_zyx": [
+          79.32758620689656,
+          112.7,
+          116.69310344827586
+        ],
+        "hit": true,
+        "intersection_voxels": 245,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            76,
+            109,
+            113
+          ],
+          [
+            82,
+            116,
+            120
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.353953218965634,
+        "gt_voxel_bbox_zyx": [
+          [
+            79,
+            161,
+            62
+          ],
+          [
+            83,
+            166,
+            69
+          ]
+        ],
+        "gt_centroid_zyx": [
+          80.8141592920354,
+          163.13274336283186,
+          65.21238938053098
+        ],
+        "hit": true,
+        "intersection_voxels": 84,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            79,
+            161,
+            63
+          ],
+          [
+            83,
+            165,
+            67
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.168301915676803,
+        "gt_voxel_bbox_zyx": [
+          [
+            82,
+            105,
+            57
+          ],
+          [
+            86,
+            118,
+            67
+          ]
+        ],
+        "gt_centroid_zyx": [
+          84.20370370370371,
+          110.32962962962964,
+          61.45925925925926
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.553476932741864,
+        "gt_voxel_bbox_zyx": [
+          [
+            98,
+            60,
+            138
+          ],
+          [
+            102,
+            67,
+            146
+          ]
+        ],
+        "gt_centroid_zyx": [
+          100.1301775147929,
+          63.36094674556213,
+          142.23668639053255
+        ],
+        "hit": true,
+        "intersection_voxels": 133,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            99,
+            61,
+            139
+          ],
+          [
+            102,
+            66,
+            146
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.682040770248719,
+        "gt_voxel_bbox_zyx": [
+          [
+            101,
+            80,
+            67
+          ],
+          [
+            109,
+            89,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          105.03559870550161,
+          84.58252427184466,
+          72.37540453074433
+        ],
+        "hit": true,
+        "intersection_voxels": 85,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            102,
+            82,
+            70
+          ],
+          [
+            108,
+            88,
+            75
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.859981303294827,
+        "gt_voxel_bbox_zyx": [
+          [
+            107,
+            85,
+            99
+          ],
+          [
+            113,
+            98,
+            115
+          ]
+        ],
+        "gt_centroid_zyx": [
+          110.72955974842768,
+          92.65566037735849,
+          106.67767295597484
+        ],
+        "hit": true,
+        "intersection_voxels": 460,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            107,
+            87,
+            99
+          ],
+          [
+            113,
+            97,
+            113
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.451384197014773,
+        "gt_voxel_bbox_zyx": [
+          [
+            108,
+            84,
+            145
+          ],
+          [
+            111,
+            92,
+            151
+          ]
+        ],
+        "gt_centroid_zyx": [
+          109.38461538461539,
+          88.05982905982906,
+          148.18803418803418
+        ],
+        "hit": true,
+        "intersection_voxels": 64,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            108,
+            86,
+            147
+          ],
+          [
+            111,
+            91,
+            151
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 25.081011740507485,
+        "gt_voxel_bbox_zyx": [
+          [
+            56,
+            120,
+            72
+          ],
+          [
+            85,
+            144,
+            93
+          ]
+        ],
+        "gt_centroid_zyx": [
+          67.18247220405493,
+          131.27795945062132,
+          82.282864617397
+        ],
+        "hit": true,
+        "intersection_voxels": 2482,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            57,
+            120,
+            72
+          ],
+          [
+            85,
+            144,
+            91
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 18.17157047219905,
+        "gt_voxel_bbox_zyx": [
+          [
+            67,
+            149,
+            27
+          ],
+          [
+            80,
+            164,
+            43
+          ]
+        ],
+        "gt_centroid_zyx": [
+          74.33018056749785,
+          155.53740326741186,
+          34.791057609630265
+        ],
+        "hit": true,
+        "intersection_voxels": 998,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            67,
+            151,
+            28
+          ],
+          [
+            80,
+            163,
+            42
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 29.317331846319085,
+        "gt_voxel_bbox_zyx": [
+          [
+            75,
+            57,
+            103
+          ],
+          [
+            97,
+            88,
+            131
+          ]
+        ],
+        "gt_centroid_zyx": [
+          84.66687141687142,
+          72.57944307944308,
+          116.96498771498771
+        ],
+        "hit": true,
+        "intersection_voxels": 3392,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            75,
+            61,
+            106
+          ],
+          [
+            94,
+            87,
+            130
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 36.07951897115277,
+        "gt_voxel_bbox_zyx": [
+          [
+            76,
+            127,
+            33
+          ],
+          [
+            101,
+            163,
+            76
+          ]
+        ],
+        "gt_centroid_zyx": [
+          88.09952762825442,
+          146.97363506536306,
+          56.84741294078875
+        ],
+        "hit": true,
+        "intersection_voxels": 8589,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            76,
+            127,
+            33
+          ],
+          [
+            101,
+            163,
+            76
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 37.8140318211726,
+        "gt_voxel_bbox_zyx": [
+          [
+            78,
+            101,
+            66
+          ],
+          [
+            112,
+            138,
+            95
+          ]
+        ],
+        "gt_centroid_zyx": [
+          94.99770992366412,
+          118.1331106870229,
+          81.18778625954198
+        ],
+        "hit": true,
+        "intersection_voxels": 7172,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            78,
+            104,
+            68
+          ],
+          [
+            111,
+            138,
+            93
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.13",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.748209524066434,
+        "gt_voxel_bbox_zyx": [
+          [
+            106,
+            82,
+            122
+          ],
+          [
+            112,
+            95,
+            140
+          ]
+        ],
+        "gt_centroid_zyx": [
+          109.86922060766182,
+          88.4768824306473,
+          131.04095112285336
+        ],
+        "hit": true,
+        "intersection_voxels": 558,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            107,
+            83,
+            122
+          ],
+          [
+            112,
+            95,
+            140
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 100.43154625200077,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.14",
+    "metrics": {
+      "liver": {
+        "dice": 0.9459427213009945,
+        "iou": 0.897430092668727,
+        "precision": 0.9240365479554475,
+        "recall": 0.9689127773050823,
+        "specificity": 0.995391781913251,
+        "asd_mm": 3.3772662798614084,
+        "hd95_mm": 9.775582203417432,
+        "rvd": 0.04856542682097292,
+        "rvd_percent": 4.856542682097293,
+        "tp": 420201,
+        "fp": 34544,
+        "fn": 13482,
+        "tn": 7461629,
+        "prediction_voxels": 454745,
+        "reference_voxels": 433683,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9994794356921488,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 4128,
+        "fn": 0,
+        "tn": 7925728,
+        "prediction_voxels": 4128,
+        "reference_voxels": 0,
+        "surface_status": "reference_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 420201,
+        "predicted": 454745,
+        "target": 433683,
+        "false_positive": 34544,
+        "false_negative": 13482
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 4128,
+        "target": 0,
+        "false_positive": 4128,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 84.53035903199998,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.15",
+    "metrics": {
+      "liver": {
+        "dice": 0.9217863961882264,
+        "iou": 0.8549200204203182,
+        "precision": 0.9730420045999274,
+        "recall": 0.8756604246326133,
+        "specificity": 0.9989330586530285,
+        "asd_mm": 2.8164776069755066,
+        "hd95_mm": 14.49717775255557,
+        "rvd": -0.10007952329596828,
+        "rvd_percent": -10.007952329596828,
+        "tp": 321532,
+        "fp": 8908,
+        "fn": 45656,
+        "tn": 8340192,
+        "prediction_voxels": 330440,
+        "reference_voxels": 367188,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.5342706502636204,
+        "iou": 0.3645083932853717,
+        "precision": 0.9382716049382716,
+        "recall": 0.37346437346437344,
+        "specificity": 0.9999988526690532,
+        "asd_mm": 1.7666185979236593,
+        "hd95_mm": 3.72722310381711,
+        "rvd": -0.601965601965602,
+        "rvd_percent": -60.1965601965602,
+        "tp": 152,
+        "fp": 10,
+        "fn": 255,
+        "tn": 8715871,
+        "prediction_voxels": 162,
+        "reference_voxels": 407,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 321532,
+        "predicted": 330440,
+        "target": 367188,
+        "false_positive": 8908,
+        "false_negative": 45656
+      },
+      "tumor": {
+        "intersection": 152,
+        "predicted": 162,
+        "target": 407,
+        "false_positive": 10,
+        "false_negative": 255
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 2,
+        "detection_recall": 1.0,
+        "local_dice": 0.6132837492002559
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.15",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.933208890760449,
+        "gt_voxel_bbox_zyx": [
+          [
+            109,
+            87,
+            133
+          ],
+          [
+            115,
+            97,
+            143
+          ]
+        ],
+        "gt_centroid_zyx": [
+          112.15284974093264,
+          91.97409326424871,
+          138.2357512953368
+        ],
+        "hit": true,
+        "intersection_voxels": 135,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            110,
+            89,
+            135
+          ],
+          [
+            114,
+            96,
+            142
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.15",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.279528576388343,
+        "gt_voxel_bbox_zyx": [
+          [
+            112,
+            110,
+            69
+          ],
+          [
+            114,
+            113,
+            72
+          ]
+        ],
+        "gt_centroid_zyx": [
+          112.80952380952381,
+          111.38095238095238,
+          70.23809523809524
+        ],
+        "hit": true,
+        "intersection_voxels": 27,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            112,
+            110,
+            69
+          ],
+          [
+            114,
+            113,
+            72
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 98.09016215800148,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.16",
+    "metrics": {
+      "liver": {
+        "dice": 0.9403576053391772,
+        "iou": 0.8874292026039341,
+        "precision": 0.9320980289709591,
+        "recall": 0.9487648711688812,
+        "specificity": 0.995096086109222,
+        "asd_mm": 4.877727035916076,
+        "hd95_mm": 18.2851330331016,
+        "rvd": 0.01788099714825315,
+        "rvd_percent": 1.7880997148253148,
+        "tp": 679698,
+        "fp": 49515,
+        "fn": 36705,
+        "tn": 10047522,
+        "prediction_voxels": 729213,
+        "reference_voxels": 716403,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.10077301475755446,
+        "iou": 0.05306001628061866,
+        "precision": 0.05394425008464056,
+        "recall": 0.7639850825785829,
+        "specificity": 0.9976738793456599,
+        "asd_mm": 72.70785752166836,
+        "hd95_mm": 108.13715751646761,
+        "rvd": 13.162493340436868,
+        "rvd_percent": 1316.2493340436868,
+        "tp": 1434,
+        "fp": 25149,
+        "fn": 443,
+        "tn": 10786414,
+        "prediction_voxels": 26583,
+        "reference_voxels": 1877,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 679698,
+        "predicted": 729213,
+        "target": 716403,
+        "false_positive": 49515,
+        "false_negative": 36705
+      },
+      "tumor": {
+        "intersection": 1434,
+        "predicted": 26583,
+        "target": 1877,
+        "false_positive": 25149,
+        "false_negative": 443
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8408091468777484
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.16",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 21.883120629345797,
+        "gt_voxel_bbox_zyx": [
+          [
+            55,
+            112,
+            60
+          ],
+          [
+            70,
+            128,
+            76
+          ]
+        ],
+        "gt_centroid_zyx": [
+          62.77890250399574,
+          120.61800745871071,
+          67.74693660095897
+        ],
+        "hit": true,
+        "intersection_voxels": 1534,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            56,
+            112,
+            60
+          ],
+          [
+            68,
+            127,
+            75
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 123.83687751599973,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.17",
+    "metrics": {
+      "liver": {
+        "dice": 0.9439049948924012,
+        "iou": 0.8937690173018409,
+        "precision": 0.9088416338204017,
+        "recall": 0.9817824320933443,
+        "specificity": 0.9935705545657472,
+        "asd_mm": 2.2428924201543117,
+        "hd95_mm": 5.943999767303467,
+        "rvd": 0.08025688476256194,
+        "rvd_percent": 8.025688476256194,
+        "tp": 500819,
+        "fp": 50233,
+        "fn": 9293,
+        "tn": 7762727,
+        "prediction_voxels": 551052,
+        "reference_voxels": 510112,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.6955253685067921,
+        "iou": 0.5331842810240297,
+        "precision": 0.9856642835865356,
+        "recall": 0.5373513052657221,
+        "specificity": 0.9999534676285774,
+        "asd_mm": 4.607646897755783,
+        "hd95_mm": 12.202042942626923,
+        "rvd": -0.45483334009987414,
+        "rvd_percent": -45.483334009987416,
+        "tp": 26471,
+        "fp": 385,
+        "fn": 22791,
+        "tn": 8273425,
+        "prediction_voxels": 26856,
+        "reference_voxels": 49262,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 500819,
+        "predicted": 551052,
+        "target": 510112,
+        "false_positive": 50233,
+        "false_negative": 9293
+      },
+      "tumor": {
+        "intersection": 26471,
+        "predicted": 26856,
+        "target": 49262,
+        "false_positive": 385,
+        "false_negative": 22791
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 2,
+        "detection_recall": 1.0,
+        "local_dice": 0.6905522548173921
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.17",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 52.99768121029357,
+        "gt_voxel_bbox_zyx": [
+          [
+            83,
+            69,
+            118
+          ],
+          [
+            112,
+            103,
+            169
+          ]
+        ],
+        "gt_centroid_zyx": [
+          98.48871701160172,
+          85.12035187624835,
+          138.4627087671582
+        ],
+        "hit": true,
+        "intersection_voxels": 16441,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            85,
+            70,
+            120
+          ],
+          [
+            111,
+            102,
+            164
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.17",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 54.60037541610547,
+        "gt_voxel_bbox_zyx": [
+          [
+            90,
+            72,
+            50
+          ],
+          [
+            121,
+            115,
+            90
+          ]
+        ],
+        "gt_centroid_zyx": [
+          104.89005479771482,
+          93.1187283821072,
+          68.51490420115813
+        ],
+        "hit": true,
+        "intersection_voxels": 10266,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            93,
+            72,
+            53
+          ],
+          [
+            120,
+            111,
+            83
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 87.76695653099887,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.18",
+    "metrics": {
+      "liver": {
+        "dice": 0.9482479484499562,
+        "iou": 0.9015888745379237,
+        "precision": 0.9336470850492631,
+        "recall": 0.9633127389242263,
+        "specificity": 0.9954307396040327,
+        "asd_mm": 2.369909591986382,
+        "hd95_mm": 5.391056286794467,
+        "rvd": 0.03177394794029472,
+        "rvd_percent": 3.177394794029472,
+        "tp": 485841,
+        "fp": 34528,
+        "fn": 18503,
+        "tn": 7522056,
+        "prediction_voxels": 520369,
+        "reference_voxels": 504344,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.9993238590043144,
+        "asd_mm": 90.46031059177282,
+        "hd95_mm": 164.5984711057749,
+        "rvd": 1.7829417773237999,
+        "rvd_percent": 178.29417773237998,
+        "tp": 0,
+        "fp": 5449,
+        "fn": 1958,
+        "tn": 8053521,
+        "prediction_voxels": 5449,
+        "reference_voxels": 1958,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 485841,
+        "predicted": 520369,
+        "target": 504344,
+        "false_positive": 34528,
+        "false_negative": 18503
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 5449,
+        "target": 1958,
+        "false_positive": 5449,
+        "false_negative": 1958
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 0.0,
+        "local_dice": 0.0
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.18",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 23.12052625261458,
+        "gt_voxel_bbox_zyx": [
+          [
+            51,
+            91,
+            59
+          ],
+          [
+            69,
+            108,
+            75
+          ]
+        ],
+        "gt_centroid_zyx": [
+          59.945863125638404,
+          98.53268641470889,
+          66.61082737487231
+        ],
+        "hit": true,
+        "intersection_voxels": 10,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            65,
+            91,
+            63
+          ],
+          [
+            67,
+            106,
+            68
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 87.0051941519996,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.19",
+    "metrics": {
+      "liver": {
+        "dice": 0.9349826560749843,
+        "iou": 0.8779036899335354,
+        "precision": 0.912682738281188,
+        "recall": 0.9583995907791876,
+        "specificity": 0.9984539234306306,
+        "asd_mm": 3.121178522565904,
+        "hd95_mm": 5.070306481121235,
+        "rvd": 0.050090629065797816,
+        "rvd_percent": 5.009062906579782,
+        "tp": 344744,
+        "fp": 32982,
+        "fn": 14964,
+        "tn": 21299726,
+        "prediction_voxels": 377726,
+        "reference_voxels": 359708,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.800616937745373,
+        "iou": 0.6675239653963059,
+        "precision": 0.8977987421383647,
+        "recall": 0.722419028340081,
+        "specificity": 0.9998949907204108,
+        "asd_mm": 1.2834313891014195,
+        "hd95_mm": 3.3132369463260547,
+        "rvd": -0.19534412955465588,
+        "rvd_percent": -19.534412955465587,
+        "tp": 19985,
+        "fp": 2275,
+        "fn": 7679,
+        "tn": 21662477,
+        "prediction_voxels": 22260,
+        "reference_voxels": 27664,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 344744,
+        "predicted": 377726,
+        "target": 359708,
+        "false_positive": 32982,
+        "false_negative": 14964
+      },
+      "tumor": {
+        "intersection": 19985,
+        "predicted": 22260,
+        "target": 27664,
+        "false_positive": 2275,
+        "false_negative": 7679
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 37,
+        "detection_recall": 0.8918918918918919,
+        "local_dice": 0.5797966780545539
+      },
+      "medium_15_to_40mm": {
+        "lesions": 10,
+        "detection_recall": 1.0,
+        "local_dice": 0.839279686697591
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.077935302152431,
+        "gt_voxel_bbox_zyx": [
+          [
+            93,
+            109,
+            59
+          ],
+          [
+            100,
+            116,
+            66
+          ]
+        ],
+        "gt_centroid_zyx": [
+          96.66881028938907,
+          112.7427652733119,
+          62.72025723472669
+        ],
+        "hit": true,
+        "intersection_voxels": 163,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            93,
+            109,
+            60
+          ],
+          [
+            100,
+            116,
+            65
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.167653813805201,
+        "gt_voxel_bbox_zyx": [
+          [
+            101,
+            118,
+            57
+          ],
+          [
+            105,
+            122,
+            61
+          ]
+        ],
+        "gt_centroid_zyx": [
+          103.23076923076923,
+          120.24615384615385,
+          59.03076923076923
+        ],
+        "hit": true,
+        "intersection_voxels": 52,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            102,
+            118,
+            57
+          ],
+          [
+            105,
+            122,
+            60
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.657653301066729,
+        "gt_voxel_bbox_zyx": [
+          [
+            106,
+            97,
+            89
+          ],
+          [
+            111,
+            102,
+            95
+          ]
+        ],
+        "gt_centroid_zyx": [
+          108.86792452830188,
+          99.73584905660377,
+          91.9622641509434
+        ],
+        "hit": true,
+        "intersection_voxels": 118,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            106,
+            97,
+            89
+          ],
+          [
+            111,
+            102,
+            94
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.521981067433114,
+        "gt_voxel_bbox_zyx": [
+          [
+            106,
+            112,
+            66
+          ],
+          [
+            111,
+            119,
+            73
+          ]
+        ],
+        "gt_centroid_zyx": [
+          108.43333333333334,
+          115.56666666666666,
+          69.38888888888889
+        ],
+        "hit": true,
+        "intersection_voxels": 146,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            106,
+            113,
+            67
+          ],
+          [
+            111,
+            119,
+            72
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.548589231755999,
+        "gt_voxel_bbox_zyx": [
+          [
+            112,
+            90,
+            117
+          ],
+          [
+            124,
+            98,
+            126
+          ]
+        ],
+        "gt_centroid_zyx": [
+          120.20501138952164,
+          93.71526195899773,
+          121.77676537585421
+        ],
+        "hit": true,
+        "intersection_voxels": 201,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            120,
+            90,
+            118
+          ],
+          [
+            124,
+            95,
+            125
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.745222459904884,
+        "gt_voxel_bbox_zyx": [
+          [
+            115,
+            103,
+            63
+          ],
+          [
+            122,
+            111,
+            70
+          ]
+        ],
+        "gt_centroid_zyx": [
+          118.52097902097903,
+          107.17832167832168,
+          66.32517482517483
+        ],
+        "hit": true,
+        "intersection_voxels": 224,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            115,
+            103,
+            64
+          ],
+          [
+            122,
+            110,
+            69
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.111281690949477,
+        "gt_voxel_bbox_zyx": [
+          [
+            120,
+            163,
+            72
+          ],
+          [
+            130,
+            172,
+            81
+          ]
+        ],
+        "gt_centroid_zyx": [
+          124.8850806451613,
+          167.1733870967742,
+          76.10685483870968
+        ],
+        "hit": true,
+        "intersection_voxels": 370,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            120,
+            164,
+            72
+          ],
+          [
+            129,
+            172,
+            80
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.940273994657255,
+        "gt_voxel_bbox_zyx": [
+          [
+            123,
+            126,
+            75
+          ],
+          [
+            127,
+            128,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          125.32432432432432,
+          127.08108108108108,
+          76.51351351351352
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.281605789349836,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            92,
+            127
+          ],
+          [
+            135,
+            102,
+            138
+          ]
+        ],
+        "gt_centroid_zyx": [
+          129.85321100917432,
+          97.28440366972477,
+          133.49847094801223
+        ],
+        "hit": true,
+        "intersection_voxels": 256,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            127,
+            95,
+            131
+          ],
+          [
+            133,
+            102,
+            138
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.841045854778807,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            140,
+            61
+          ],
+          [
+            138,
+            154,
+            71
+          ]
+        ],
+        "gt_centroid_zyx": [
+          131.91854419410745,
+          148.0467937608319,
+          66.62045060658579
+        ],
+        "hit": true,
+        "intersection_voxels": 426,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            127,
+            142,
+            62
+          ],
+          [
+            137,
+            153,
+            70
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.478676800840937,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            168,
+            84
+          ],
+          [
+            127,
+            172,
+            88
+          ]
+        ],
+        "gt_centroid_zyx": [
+          126.0,
+          170.125,
+          86.375
+        ],
+        "hit": true,
+        "intersection_voxels": 30,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            125,
+            169,
+            85
+          ],
+          [
+            127,
+            172,
+            88
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.212247513520959,
+        "gt_voxel_bbox_zyx": [
+          [
+            128,
+            170,
+            88
+          ],
+          [
+            132,
+            176,
+            94
+          ]
+        ],
+        "gt_centroid_zyx": [
+          129.7608695652174,
+          172.95652173913044,
+          91.19565217391305
+        ],
+        "hit": true,
+        "intersection_voxels": 59,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            128,
+            171,
+            90
+          ],
+          [
+            131,
+            175,
+            94
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.598847070804887,
+        "gt_voxel_bbox_zyx": [
+          [
+            133,
+            157,
+            89
+          ],
+          [
+            140,
+            165,
+            97
+          ]
+        ],
+        "gt_centroid_zyx": [
+          136.3342776203966,
+          161.24929178470256,
+          92.22946175637394
+        ],
+        "hit": true,
+        "intersection_voxels": 298,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            133,
+            158,
+            89
+          ],
+          [
+            140,
+            165,
+            96
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.643855928450286,
+        "gt_voxel_bbox_zyx": [
+          [
+            133,
+            165,
+            94
+          ],
+          [
+            143,
+            171,
+            102
+          ]
+        ],
+        "gt_centroid_zyx": [
+          136.97368421052633,
+          168.85087719298247,
+          97.20175438596492
+        ],
+        "hit": true,
+        "intersection_voxels": 70,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            134,
+            165,
+            94
+          ],
+          [
+            141,
+            171,
+            101
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.6719344160867085,
+        "gt_voxel_bbox_zyx": [
+          [
+            141,
+            130,
+            75
+          ],
+          [
+            143,
+            132,
+            76
+          ]
+        ],
+        "gt_centroid_zyx": [
+          142.0,
+          131.0,
+          75.5
+        ],
+        "hit": true,
+        "intersection_voxels": 2,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            142,
+            131,
+            75
+          ],
+          [
+            142,
+            132,
+            75
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.380955754253744,
+        "gt_voxel_bbox_zyx": [
+          [
+            141,
+            147,
+            71
+          ],
+          [
+            151,
+            155,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          146.07164179104478,
+          151.8089552238806,
+          74.45074626865672
+        ],
+        "hit": true,
+        "intersection_voxels": 238,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            143,
+            148,
+            71
+          ],
+          [
+            151,
+            155,
+            77
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.63736405369838,
+        "gt_voxel_bbox_zyx": [
+          [
+            141,
+            152,
+            97
+          ],
+          [
+            151,
+            157,
+            102
+          ]
+        ],
+        "gt_centroid_zyx": [
+          146.41772151898735,
+          154.44303797468353,
+          99.67721518987342
+        ],
+        "hit": true,
+        "intersection_voxels": 82,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            146,
+            153,
+            98
+          ],
+          [
+            150,
+            157,
+            102
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.99100921675835,
+        "gt_voxel_bbox_zyx": [
+          [
+            144,
+            133,
+            76
+          ],
+          [
+            156,
+            140,
+            84
+          ]
+        ],
+        "gt_centroid_zyx": [
+          150.48320413436693,
+          136.65374677002583,
+          79.96899224806202
+        ],
+        "hit": true,
+        "intersection_voxels": 236,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            147,
+            134,
+            76
+          ],
+          [
+            155,
+            140,
+            83
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.600065850208199,
+        "gt_voxel_bbox_zyx": [
+          [
+            144,
+            139,
+            51
+          ],
+          [
+            148,
+            142,
+            53
+          ]
+        ],
+        "gt_centroid_zyx": [
+          146.29032258064515,
+          140.8709677419355,
+          51.87096774193548
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.027959469686836,
+        "gt_voxel_bbox_zyx": [
+          [
+            147,
+            84,
+            107
+          ],
+          [
+            151,
+            96,
+            112
+          ]
+        ],
+        "gt_centroid_zyx": [
+          149.01685393258427,
+          89.61235955056179,
+          109.43820224719101
+        ],
+        "hit": true,
+        "intersection_voxels": 103,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            147,
+            84,
+            108
+          ],
+          [
+            151,
+            94,
+            112
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.196631437716346,
+        "gt_voxel_bbox_zyx": [
+          [
+            149,
+            103,
+            77
+          ],
+          [
+            154,
+            105,
+            79
+          ]
+        ],
+        "gt_centroid_zyx": [
+          151.5,
+          104.14285714285714,
+          78.0
+        ],
+        "hit": true,
+        "intersection_voxels": 5,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            151,
+            103,
+            78
+          ],
+          [
+            152,
+            104,
+            79
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.293469445337256,
+        "gt_voxel_bbox_zyx": [
+          [
+            152,
+            131,
+            72
+          ],
+          [
+            156,
+            134,
+            75
+          ]
+        ],
+        "gt_centroid_zyx": [
+          154.13636363636363,
+          132.5909090909091,
+          73.31818181818181
+        ],
+        "hit": true,
+        "intersection_voxels": 15,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            153,
+            132,
+            72
+          ],
+          [
+            156,
+            134,
+            74
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.145002433600501,
+        "gt_voxel_bbox_zyx": [
+          [
+            152,
+            143,
+            84
+          ],
+          [
+            159,
+            148,
+            89
+          ]
+        ],
+        "gt_centroid_zyx": [
+          155.55555555555554,
+          145.53333333333333,
+          86.24444444444444
+        ],
+        "hit": true,
+        "intersection_voxels": 85,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            153,
+            144,
+            84
+          ],
+          [
+            158,
+            148,
+            88
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.096668289067001,
+        "gt_voxel_bbox_zyx": [
+          [
+            155,
+            152,
+            73
+          ],
+          [
+            159,
+            155,
+            77
+          ]
+        ],
+        "gt_centroid_zyx": [
+          156.25,
+          153.75,
+          74.65
+        ],
+        "hit": true,
+        "intersection_voxels": 41,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            155,
+            153,
+            73
+          ],
+          [
+            158,
+            155,
+            76
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.886268514555956,
+        "gt_voxel_bbox_zyx": [
+          [
+            155,
+            170,
+            94
+          ],
+          [
+            156,
+            174,
+            98
+          ]
+        ],
+        "gt_centroid_zyx": [
+          155.5,
+          172.11111111111111,
+          95.72222222222223
+        ],
+        "hit": true,
+        "intersection_voxels": 25,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            155,
+            171,
+            94
+          ],
+          [
+            156,
+            174,
+            97
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.985281451301098,
+        "gt_voxel_bbox_zyx": [
+          [
+            157,
+            101,
+            164
+          ],
+          [
+            162,
+            107,
+            170
+          ]
+        ],
+        "gt_centroid_zyx": [
+          159.42307692307693,
+          103.51282051282051,
+          166.96153846153845
+        ],
+        "hit": true,
+        "intersection_voxels": 54,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            158,
+            102,
+            165
+          ],
+          [
+            161,
+            106,
+            168
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.909320747332483,
+        "gt_voxel_bbox_zyx": [
+          [
+            157,
+            157,
+            69
+          ],
+          [
+            167,
+            168,
+            79
+          ]
+        ],
+        "gt_centroid_zyx": [
+          163.1076923076923,
+          161.9059829059829,
+          74.32649572649572
+        ],
+        "hit": true,
+        "intersection_voxels": 414,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            159,
+            158,
+            70
+          ],
+          [
+            167,
+            167,
+            78
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.410122769041536,
+        "gt_voxel_bbox_zyx": [
+          [
+            157,
+            169,
+            87
+          ],
+          [
+            162,
+            174,
+            92
+          ]
+        ],
+        "gt_centroid_zyx": [
+          158.68571428571428,
+          171.65714285714284,
+          89.74285714285715
+        ],
+        "hit": true,
+        "intersection_voxels": 12,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            157,
+            170,
+            88
+          ],
+          [
+            159,
+            172,
+            90
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.311765696977299,
+        "gt_voxel_bbox_zyx": [
+          [
+            160,
+            110,
+            148
+          ],
+          [
+            162,
+            115,
+            152
+          ]
+        ],
+        "gt_centroid_zyx": [
+          161.0,
+          112.6086956521739,
+          149.91304347826087
+        ],
+        "hit": true,
+        "intersection_voxels": 44,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            160,
+            110,
+            148
+          ],
+          [
+            162,
+            114,
+            152
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 6.779434446845151,
+        "gt_voxel_bbox_zyx": [
+          [
+            160,
+            116,
+            65
+          ],
+          [
+            164,
+            120,
+            69
+          ]
+        ],
+        "gt_centroid_zyx": [
+          162.54545454545453,
+          118.10909090909091,
+          67.21818181818182
+        ],
+        "hit": true,
+        "intersection_voxels": 62,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            160,
+            116,
+            66
+          ],
+          [
+            164,
+            120,
+            69
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.300408348874797,
+        "gt_voxel_bbox_zyx": [
+          [
+            163,
+            96,
+            133
+          ],
+          [
+            167,
+            102,
+            140
+          ]
+        ],
+        "gt_centroid_zyx": [
+          164.9788732394366,
+          99.14788732394366,
+          136.66197183098592
+        ],
+        "hit": true,
+        "intersection_voxels": 113,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            163,
+            97,
+            134
+          ],
+          [
+            167,
+            101,
+            139
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.162621276845071,
+        "gt_voxel_bbox_zyx": [
+          [
+            165,
+            107,
+            154
+          ],
+          [
+            167,
+            113,
+            159
+          ]
+        ],
+        "gt_centroid_zyx": [
+          166.0,
+          110.15625,
+          156.625
+        ],
+        "hit": true,
+        "intersection_voxels": 9,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            165,
+            109,
+            157
+          ],
+          [
+            166,
+            111,
+            158
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 8.076692566155966,
+        "gt_voxel_bbox_zyx": [
+          [
+            165,
+            121,
+            158
+          ],
+          [
+            167,
+            127,
+            163
+          ]
+        ],
+        "gt_centroid_zyx": [
+          166.0,
+          123.74193548387096,
+          160.61290322580646
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.423997447122717,
+        "gt_voxel_bbox_zyx": [
+          [
+            168,
+            108,
+            103
+          ],
+          [
+            175,
+            117,
+            111
+          ]
+        ],
+        "gt_centroid_zyx": [
+          171.54566744730678,
+          112.48243559718969,
+          107.27166276346604
+        ],
+        "hit": true,
+        "intersection_voxels": 432,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            168,
+            108,
+            103
+          ],
+          [
+            175,
+            117,
+            111
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 5.886268514555956,
+        "gt_voxel_bbox_zyx": [
+          [
+            171,
+            114,
+            132
+          ],
+          [
+            175,
+            116,
+            135
+          ]
+        ],
+        "gt_centroid_zyx": [
+          172.41666666666666,
+          114.94444444444444,
+          133.22222222222223
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 7.8687434564812415,
+        "gt_voxel_bbox_zyx": [
+          [
+            171,
+            120,
+            120
+          ],
+          [
+            175,
+            125,
+            125
+          ]
+        ],
+        "gt_centroid_zyx": [
+          172.58139534883722,
+          122.6046511627907,
+          122.55813953488372
+        ],
+        "hit": true,
+        "intersection_voxels": 50,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            171,
+            120,
+            121
+          ],
+          [
+            174,
+            124,
+            124
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.995130009029041,
+        "gt_voxel_bbox_zyx": [
+          [
+            174,
+            118,
+            89
+          ],
+          [
+            175,
+            121,
+            92
+          ]
+        ],
+        "gt_centroid_zyx": [
+          174.5,
+          119.45454545454545,
+          90.36363636363636
+        ],
+        "hit": true,
+        "intersection_voxels": 10,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            174,
+            119,
+            89
+          ],
+          [
+            175,
+            120,
+            91
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 25.956817623878663,
+        "gt_voxel_bbox_zyx": [
+          [
+            101,
+            123,
+            68
+          ],
+          [
+            116,
+            149,
+            86
+          ]
+        ],
+        "gt_centroid_zyx": [
+          108.19144800777454,
+          137.03239390994494,
+          76.21703919663103
+        ],
+        "hit": true,
+        "intersection_voxels": 2313,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            101,
+            123,
+            70
+          ],
+          [
+            116,
+            148,
+            86
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.96582531859606,
+        "gt_voxel_bbox_zyx": [
+          [
+            112,
+            113,
+            54
+          ],
+          [
+            124,
+            124,
+            66
+          ]
+        ],
+        "gt_centroid_zyx": [
+          119.37703016241299,
+          118.83410672853829,
+          60.2877030162413
+        ],
+        "hit": true,
+        "intersection_voxels": 791,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            112,
+            114,
+            56
+          ],
+          [
+            124,
+            124,
+            65
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.790680175163434,
+        "gt_voxel_bbox_zyx": [
+          [
+            115,
+            113,
+            80
+          ],
+          [
+            122,
+            124,
+            91
+          ]
+        ],
+        "gt_centroid_zyx": [
+          118.22158273381295,
+          119.01870503597122,
+          85.43309352517986
+        ],
+        "hit": true,
+        "intersection_voxels": 747,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            115,
+            113,
+            80
+          ],
+          [
+            122,
+            124,
+            91
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 34.28710920656896,
+        "gt_voxel_bbox_zyx": [
+          [
+            123,
+            123,
+            79
+          ],
+          [
+            146,
+            147,
+            106
+          ]
+        ],
+        "gt_centroid_zyx": [
+          132.356148981026,
+          135.24399156711175,
+          91.19775122979621
+        ],
+        "hit": true,
+        "intersection_voxels": 5859,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            123,
+            125,
+            79
+          ],
+          [
+            143,
+            146,
+            104
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 21.48661248134608,
+        "gt_voxel_bbox_zyx": [
+          [
+            128,
+            82,
+            91
+          ],
+          [
+            146,
+            97,
+            105
+          ]
+        ],
+        "gt_centroid_zyx": [
+          138.16504854368932,
+          89.40319817247287,
+          98.05139920045688
+        ],
+        "hit": true,
+        "intersection_voxels": 1357,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            128,
+            83,
+            92
+          ],
+          [
+            146,
+            97,
+            103
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.881043688368441,
+        "gt_voxel_bbox_zyx": [
+          [
+            133,
+            164,
+            75
+          ],
+          [
+            143,
+            176,
+            84
+          ]
+        ],
+        "gt_centroid_zyx": [
+          137.81329561527582,
+          169.93635077793493,
+          79.79066478076379
+        ],
+        "hit": true,
+        "intersection_voxels": 521,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            133,
+            165,
+            76
+          ],
+          [
+            143,
+            175,
+            84
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 16.367645971572156,
+        "gt_voxel_bbox_zyx": [
+          [
+            152,
+            136,
+            98
+          ],
+          [
+            164,
+            146,
+            108
+          ]
+        ],
+        "gt_centroid_zyx": [
+          158.4031007751938,
+          141.0064599483204,
+          103.2751937984496
+        ],
+        "hit": true,
+        "intersection_voxels": 608,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            153,
+            137,
+            99
+          ],
+          [
+            164,
+            146,
+            107
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.599026772601349,
+        "gt_voxel_bbox_zyx": [
+          [
+            157,
+            115,
+            90
+          ],
+          [
+            167,
+            126,
+            106
+          ]
+        ],
+        "gt_centroid_zyx": [
+          161.4179104477612,
+          120.24925373134329,
+          97.01044776119403
+        ],
+        "hit": true,
+        "intersection_voxels": 733,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            157,
+            115,
+            90
+          ],
+          [
+            166,
+            126,
+            105
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 22.43408367876447,
+        "gt_voxel_bbox_zyx": [
+          [
+            160,
+            92,
+            79
+          ],
+          [
+            178,
+            107,
+            95
+          ]
+        ],
+        "gt_centroid_zyx": [
+          170.3838434520823,
+          99.33015554440541,
+          86.57300551931762
+        ],
+        "hit": true,
+        "intersection_voxels": 1563,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            163,
+            93,
+            80
+          ],
+          [
+            178,
+            106,
+            94
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.19",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 25.813079856618018,
+        "gt_voxel_bbox_zyx": [
+          [
+            163,
+            130,
+            76
+          ],
+          [
+            181,
+            147,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          171.58893280632412,
+          138.0306324110672,
+          85.58596837944664
+        ],
+        "hit": true,
+        "intersection_voxels": 2338,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            163,
+            131,
+            77
+          ],
+          [
+            179,
+            146,
+            96
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 256.1839760599996,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.2",
+    "metrics": {
+      "liver": {
+        "dice": 0.9614327084217315,
+        "iou": 0.9257298166599116,
+        "precision": 0.9336072919626659,
+        "recall": 0.9909677060107793,
+        "specificity": 0.9973729638069416,
+        "asd_mm": 3.120145282536457,
+        "hd95_mm": 4.334095537855171,
+        "rvd": 0.06143955230633235,
+        "rvd_percent": 6.143955230633235,
+        "tp": 427116,
+        "fp": 30374,
+        "fn": 3893,
+        "tn": 11531705,
+        "prediction_voxels": 457490,
+        "reference_voxels": 431009,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.3840947546531303,
+        "iou": 0.23769633507853402,
+        "precision": 1.0,
+        "recall": 0.23769633507853402,
+        "specificity": 1.0,
+        "asd_mm": 5.173346016125657,
+        "hd95_mm": 9.655593206223537,
+        "rvd": -0.762303664921466,
+        "rvd_percent": -76.2303664921466,
+        "tp": 908,
+        "fp": 0,
+        "fn": 2912,
+        "tn": 11989268,
+        "prediction_voxels": 908,
+        "reference_voxels": 3820,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 427116,
+        "predicted": 457490,
+        "target": 431009,
+        "false_positive": 30374,
+        "false_negative": 3893
+      },
+      "tumor": {
+        "intersection": 908,
+        "predicted": 908,
+        "target": 3820,
+        "false_positive": 0,
+        "false_negative": 2912
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.3840947546531303
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.2",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 29.914138562339147,
+        "gt_voxel_bbox_zyx": [
+          [
+            60,
+            95,
+            73
+          ],
+          [
+            82,
+            116,
+            92
+          ]
+        ],
+        "gt_centroid_zyx": [
+          71.92905759162304,
+          104.80811518324607,
+          83.25471204188482
+        ],
+        "hit": true,
+        "intersection_voxels": 908,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            66,
+            98,
+            78
+          ],
+          [
+            79,
+            110,
+            89
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 135.37970072200005,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.20",
+    "metrics": {
+      "liver": {
+        "dice": 0.9513039474413468,
+        "iou": 0.907130283479484,
+        "precision": 0.9125074888714858,
+        "recall": 0.9935458591309729,
+        "specificity": 0.9977727554729736,
+        "asd_mm": 1.9169785061284688,
+        "hd95_mm": 5.047830613724407,
+        "rvd": 0.08880844403776753,
+        "rvd_percent": 8.880844403776752,
+        "tp": 446270,
+        "fp": 42789,
+        "fn": 2899,
+        "tn": 19168842,
+        "prediction_voxels": 489059,
+        "reference_voxels": 449169,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": null,
+        "iou": null,
+        "precision": null,
+        "recall": null,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 19660800,
+        "prediction_voxels": 0,
+        "reference_voxels": 0,
+        "surface_status": "both_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 446270,
+        "predicted": 489059,
+        "target": 449169,
+        "false_positive": 42789,
+        "false_negative": 2899
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 0,
+        "false_positive": 0,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 216.7879811290004,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.3",
+    "metrics": {
+      "liver": {
+        "dice": 0.9317363591506539,
+        "iou": 0.872197015345254,
+        "precision": 0.9257286616673627,
+        "recall": 0.9378225422408983,
+        "specificity": 0.9964788931095284,
+        "asd_mm": 7.160973534134738,
+        "hd95_mm": 85.610746982565,
+        "rvd": 0.01306417428164414,
+        "rvd_percent": 1.306417428164414,
+        "tp": 458855,
+        "fp": 36814,
+        "fn": 30422,
+        "tn": 10418421,
+        "prediction_voxels": 495669,
+        "reference_voxels": 489277,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.29590766002098634,
+        "iou": 0.17364532019704434,
+        "precision": 0.22464152947424323,
+        "recall": 0.4334016393442623,
+        "specificity": 0.9995996923297394,
+        "asd_mm": 25.90981371019626,
+        "hd95_mm": 97.4387628205531,
+        "rvd": 0.9293032786885246,
+        "rvd_percent": 92.93032786885246,
+        "tp": 1269,
+        "fp": 4380,
+        "fn": 1659,
+        "tn": 10937204,
+        "prediction_voxels": 5649,
+        "reference_voxels": 2928,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 458855,
+        "predicted": 495669,
+        "target": 489277,
+        "false_positive": 36814,
+        "false_negative": 30422
+      },
+      "tumor": {
+        "intersection": 1269,
+        "predicted": 5649,
+        "target": 2928,
+        "false_positive": 4380,
+        "false_negative": 1659
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.5827784156142365
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.3",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 23.577327624653147,
+        "gt_voxel_bbox_zyx": [
+          [
+            106,
+            73,
+            84
+          ],
+          [
+            120,
+            101,
+            99
+          ]
+        ],
+        "gt_centroid_zyx": [
+          114.30464480874316,
+          88.24863387978142,
+          91.15812841530055
+        ],
+        "hit": true,
+        "intersection_voxels": 1427,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            107,
+            80,
+            84
+          ],
+          [
+            120,
+            101,
+            99
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 123.75272922699878,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.4",
+    "metrics": {
+      "liver": {
+        "dice": 0.9359542568449245,
+        "iou": 0.8796184401524523,
+        "precision": 0.8875025852905386,
+        "recall": 0.9900016900819019,
+        "specificity": 0.9938100536806944,
+        "asd_mm": 6.64403913036024,
+        "hd95_mm": 14.030187238408372,
+        "rvd": 0.11549161263322809,
+        "rvd_percent": 11.549161263322809,
+        "tp": 369036,
+        "fp": 46778,
+        "fn": 3727,
+        "tn": 7510315,
+        "prediction_voxels": 415814,
+        "reference_voxels": 372763,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.8131526327482782,
+        "iou": 0.6851366529389742,
+        "precision": 0.8198924731182796,
+        "recall": 0.8065226972234465,
+        "specificity": 0.9999492910011584,
+        "asd_mm": 1.0636666453729349,
+        "hd95_mm": 2.1103013936038937,
+        "rvd": -0.01630674305861613,
+        "rvd_percent": -1.630674305861613,
+        "tp": 1830,
+        "fp": 402,
+        "fn": 439,
+        "tn": 7927185,
+        "prediction_voxels": 2232,
+        "reference_voxels": 2269,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 369036,
+        "predicted": 415814,
+        "target": 372763,
+        "false_positive": 46778,
+        "false_negative": 3727
+      },
+      "tumor": {
+        "intersection": 1830,
+        "predicted": 2232,
+        "target": 2269,
+        "false_positive": 402,
+        "false_negative": 439
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 7,
+        "detection_recall": 0.8571428571428571,
+        "local_dice": 0.66896631560082
+      },
+      "medium_15_to_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.8481166464155528
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 3.8442148816732153,
+        "gt_voxel_bbox_zyx": [
+          [
+            39,
+            112,
+            61
+          ],
+          [
+            41,
+            113,
+            62
+          ]
+        ],
+        "gt_centroid_zyx": [
+          39.666666666666664,
+          112.44444444444444,
+          61.55555555555556
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.386072785593797,
+        "gt_voxel_bbox_zyx": [
+          [
+            50,
+            78,
+            74
+          ],
+          [
+            60,
+            83,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          55.70992366412214,
+          80.3206106870229,
+          76.09160305343511
+        ],
+        "hit": true,
+        "intersection_voxels": 156,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            52,
+            78,
+            74
+          ],
+          [
+            59,
+            83,
+            78
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.01173754751832,
+        "gt_voxel_bbox_zyx": [
+          [
+            57,
+            113,
+            68
+          ],
+          [
+            68,
+            121,
+            74
+          ]
+        ],
+        "gt_centroid_zyx": [
+          62.95702005730659,
+          116.63610315186246,
+          71.07736389684814
+        ],
+        "hit": true,
+        "intersection_voxels": 387,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            58,
+            113,
+            68
+          ],
+          [
+            68,
+            121,
+            74
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 12.330451204847682,
+        "gt_voxel_bbox_zyx": [
+          [
+            61,
+            148,
+            59
+          ],
+          [
+            71,
+            154,
+            67
+          ]
+        ],
+        "gt_centroid_zyx": [
+          65.48484848484848,
+          151.2794612794613,
+          62.88552188552188
+        ],
+        "hit": true,
+        "intersection_voxels": 281,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            61,
+            149,
+            59
+          ],
+          [
+            70,
+            154,
+            67
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.214468257883274,
+        "gt_voxel_bbox_zyx": [
+          [
+            79,
+            94,
+            105
+          ],
+          [
+            89,
+            103,
+            114
+          ]
+        ],
+        "gt_centroid_zyx": [
+          84.08571428571429,
+          98.84615384615384,
+          108.8945054945055
+        ],
+        "hit": true,
+        "intersection_voxels": 310,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            79,
+            95,
+            105
+          ],
+          [
+            87,
+            103,
+            113
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.105720273002563,
+        "gt_voxel_bbox_zyx": [
+          [
+            80,
+            162,
+            47
+          ],
+          [
+            86,
+            172,
+            54
+          ]
+        ],
+        "gt_centroid_zyx": [
+          82.88479262672811,
+          166.889400921659,
+          50.33179723502304
+        ],
+        "hit": true,
+        "intersection_voxels": 176,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            80,
+            162,
+            47
+          ],
+          [
+            85,
+            171,
+            53
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 4.557820724548173,
+        "gt_voxel_bbox_zyx": [
+          [
+            90,
+            62,
+            111
+          ],
+          [
+            95,
+            63,
+            112
+          ]
+        ],
+        "gt_centroid_zyx": [
+          92.8,
+          62.53333333333333,
+          111.6
+        ],
+        "hit": true,
+        "intersection_voxels": 7,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            92,
+            62,
+            111
+          ],
+          [
+            93,
+            63,
+            112
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.4",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 17.127652447294565,
+        "gt_voxel_bbox_zyx": [
+          [
+            66,
+            132,
+            71
+          ],
+          [
+            79,
+            142,
+            81
+          ]
+        ],
+        "gt_centroid_zyx": [
+          73.23492462311557,
+          137.10301507537687,
+          76.26884422110552
+        ],
+        "hit": true,
+        "intersection_voxels": 850,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            67,
+            132,
+            71
+          ],
+          [
+            79,
+            142,
+            81
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 87.47432391999973,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.5",
+    "metrics": {
+      "liver": {
+        "dice": 0.9754080306698594,
+        "iou": 0.9519965604528047,
+        "precision": 0.969783157791052,
+        "recall": 0.9810985342555701,
+        "specificity": 0.9981199166805382,
+        "asd_mm": 1.7392508338859585,
+        "hd95_mm": 3.383207949980909,
+        "rvd": 0.011667944914914933,
+        "rvd_percent": 1.1667944914914934,
+        "tp": 551345,
+        "fp": 17179,
+        "fn": 10622,
+        "tn": 9120182,
+        "prediction_voxels": 568524,
+        "reference_voxels": 561967,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": null,
+        "iou": null,
+        "precision": null,
+        "recall": null,
+        "specificity": 1.0,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 9699328,
+        "prediction_voxels": 0,
+        "reference_voxels": 0,
+        "surface_status": "both_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 551345,
+        "predicted": 568524,
+        "target": 561967,
+        "false_positive": 17179,
+        "false_negative": 10622
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 0,
+        "target": 0,
+        "false_positive": 0,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 108.3503885579994,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.6",
+    "metrics": {
+      "liver": {
+        "dice": 0.9126474217393155,
+        "iou": 0.8393297997225285,
+        "precision": 0.873558225120513,
+        "recall": 0.955398744189311,
+        "specificity": 0.9943500126726832,
+        "asd_mm": 3.258529770821462,
+        "hd95_mm": 4.925937910218341,
+        "rvd": 0.09368639286466292,
+        "rvd_percent": 9.368639286466292,
+        "tp": 353916,
+        "fp": 51227,
+        "fn": 16522,
+        "tn": 9015519,
+        "prediction_voxels": 405143,
+        "reference_voxels": 370438,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.7834317416702499,
+        "iou": 0.6439685864777028,
+        "precision": 0.9858394700029034,
+        "recall": 0.6499808575803981,
+        "specificity": 0.9998848991059675,
+        "asd_mm": 2.5607405090921715,
+        "hd95_mm": 5.5690990559808,
+        "rvd": -0.34068286231379646,
+        "rvd_percent": -34.068286231379645,
+        "tp": 74701,
+        "fp": 1073,
+        "fn": 40227,
+        "tn": 9321183,
+        "prediction_voxels": 75774,
+        "reference_voxels": 114928,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 353916,
+        "predicted": 405143,
+        "target": 370438,
+        "false_positive": 51227,
+        "false_negative": 16522
+      },
+      "tumor": {
+        "intersection": 74701,
+        "predicted": 75774,
+        "target": 114928,
+        "false_positive": 1073,
+        "false_negative": 40227
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 8,
+        "detection_recall": 0.75,
+        "local_dice": 0.22056394530734044
+      },
+      "medium_15_to_40mm": {
+        "lesions": 7,
+        "detection_recall": 1.0,
+        "local_dice": 0.6693244783155363
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.759008513713047
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 14.930920505322867,
+        "gt_voxel_bbox_zyx": [
+          [
+            79,
+            84,
+            69
+          ],
+          [
+            89,
+            94,
+            78
+          ]
+        ],
+        "gt_centroid_zyx": [
+          83.56210526315789,
+          88.81473684210526,
+          73.54105263157895
+        ],
+        "hit": true,
+        "intersection_voxels": 146,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            80,
+            85,
+            71
+          ],
+          [
+            86,
+            92,
+            77
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.844574318202858,
+        "gt_voxel_bbox_zyx": [
+          [
+            93,
+            155,
+            82
+          ],
+          [
+            98,
+            161,
+            88
+          ]
+        ],
+        "gt_centroid_zyx": [
+          95.4065934065934,
+          158.15934065934067,
+          84.64285714285714
+        ],
+        "hit": true,
+        "intersection_voxels": 31,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            94,
+            157,
+            83
+          ],
+          [
+            96,
+            160,
+            86
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 9.912738436145949,
+        "gt_voxel_bbox_zyx": [
+          [
+            101,
+            97,
+            47
+          ],
+          [
+            106,
+            102,
+            51
+          ]
+        ],
+        "gt_centroid_zyx": [
+          103.59712230215827,
+          99.36690647482014,
+          49.0
+        ],
+        "hit": true,
+        "intersection_voxels": 13,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            103,
+            98,
+            48
+          ],
+          [
+            104,
+            100,
+            50
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.020437121861688,
+        "gt_voxel_bbox_zyx": [
+          [
+            115,
+            128,
+            65
+          ],
+          [
+            122,
+            134,
+            75
+          ]
+        ],
+        "gt_centroid_zyx": [
+          118.96190476190476,
+          130.64444444444445,
+          69.75873015873016
+        ],
+        "hit": true,
+        "intersection_voxels": 60,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            117,
+            129,
+            68
+          ],
+          [
+            120,
+            132,
+            72
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.844574318202858,
+        "gt_voxel_bbox_zyx": [
+          [
+            123,
+            64,
+            116
+          ],
+          [
+            128,
+            73,
+            123
+          ]
+        ],
+        "gt_centroid_zyx": [
+          125.11538461538461,
+          68.26923076923077,
+          119.46153846153847
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 13.14327868905707,
+        "gt_voxel_bbox_zyx": [
+          [
+            123,
+            91,
+            122
+          ],
+          [
+            128,
+            99,
+            136
+          ]
+        ],
+        "gt_centroid_zyx": [
+          125.44135802469135,
+          94.75,
+          128.43827160493828
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.09937484411118,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            92,
+            57
+          ],
+          [
+            129,
+            98,
+            63
+          ]
+        ],
+        "gt_centroid_zyx": [
+          127.14965986394557,
+          94.59863945578232,
+          59.625850340136054
+        ],
+        "hit": true,
+        "intersection_voxels": 18,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            126,
+            93,
+            59
+          ],
+          [
+            128,
+            95,
+            61
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 11.153481298787382,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            114,
+            84
+          ],
+          [
+            129,
+            120,
+            91
+          ]
+        ],
+        "gt_centroid_zyx": [
+          127.0050505050505,
+          116.95959595959596,
+          87.5
+        ],
+        "hit": true,
+        "intersection_voxels": 35,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            126,
+            115,
+            86
+          ],
+          [
+            128,
+            119,
+            90
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 34.65062424282335,
+        "gt_voxel_bbox_zyx": [
+          [
+            58,
+            113,
+            69
+          ],
+          [
+            81,
+            139,
+            92
+          ]
+        ],
+        "gt_centroid_zyx": [
+          70.45831227892876,
+          125.43911066195048,
+          79.71298635674583
+        ],
+        "hit": true,
+        "intersection_voxels": 3466,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            60,
+            115,
+            70
+          ],
+          [
+            81,
+            136,
+            89
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 28.446827417256124,
+        "gt_voxel_bbox_zyx": [
+          [
+            95,
+            155,
+            58
+          ],
+          [
+            114,
+            178,
+            77
+          ]
+        ],
+        "gt_centroid_zyx": [
+          103.64809741248098,
+          166.51993911719939,
+          66.37869101978691
+        ],
+        "hit": true,
+        "intersection_voxels": 1923,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            96,
+            156,
+            60
+          ],
+          [
+            113,
+            176,
+            74
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 23.056071830273062,
+        "gt_voxel_bbox_zyx": [
+          [
+            97,
+            75,
+            34
+          ],
+          [
+            111,
+            98,
+            46
+          ]
+        ],
+        "gt_centroid_zyx": [
+          103.93081761006289,
+          89.3390508862207,
+          39.78044596912522
+        ],
+        "hit": true,
+        "intersection_voxels": 849,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            98,
+            84,
+            34
+          ],
+          [
+            109,
+            97,
+            44
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 35.962177965176195,
+        "gt_voxel_bbox_zyx": [
+          [
+            99,
+            55,
+            63
+          ],
+          [
+            121,
+            88,
+            85
+          ]
+        ],
+        "gt_centroid_zyx": [
+          110.13937019737833,
+          71.18577670634323,
+          73.81557932800965
+        ],
+        "hit": true,
+        "intersection_voxels": 4539,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            101,
+            56,
+            65
+          ],
+          [
+            120,
+            87,
+            84
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 27.070856899805158,
+        "gt_voxel_bbox_zyx": [
+          [
+            100,
+            134,
+            71
+          ],
+          [
+            117,
+            150,
+            88
+          ]
+        ],
+        "gt_centroid_zyx": [
+          109.05121865065348,
+          142.46520664076297,
+          80.06570116566584
+        ],
+        "hit": true,
+        "intersection_voxels": 1765,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            101,
+            135,
+            74
+          ],
+          [
+            117,
+            149,
+            86
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 29.695894567726803,
+        "gt_voxel_bbox_zyx": [
+          [
+            116,
+            46,
+            87
+          ],
+          [
+            132,
+            61,
+            117
+          ]
+        ],
+        "gt_centroid_zyx": [
+          124.24003211131924,
+          53.41022210329141,
+          102.93176344661494
+        ],
+        "hit": true,
+        "intersection_voxels": 1613,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            119,
+            46,
+            90
+          ],
+          [
+            131,
+            61,
+            116
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 15.00390800845535,
+        "gt_voxel_bbox_zyx": [
+          [
+            125,
+            110,
+            65
+          ],
+          [
+            131,
+            122,
+            75
+          ]
+        ],
+        "gt_centroid_zyx": [
+          128.04149377593362,
+          116.02074688796681,
+          70.05809128630706
+        ],
+        "hit": true,
+        "intersection_voxels": 137,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            126,
+            113,
+            66
+          ],
+          [
+            130,
+            120,
+            72
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.6",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 85.21618017430934,
+        "gt_voxel_bbox_zyx": [
+          [
+            50,
+            68,
+            25
+          ],
+          [
+            132,
+            161,
+            120
+          ]
+        ],
+        "gt_centroid_zyx": [
+          93.76726910359197,
+          118.70691217103773,
+          62.572360375050955
+        ],
+        "hit": true,
+        "intersection_voxels": 70847,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            53,
+            68,
+            26
+          ],
+          [
+            131,
+            161,
+            118
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 101.49491546699937,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.7",
+    "metrics": {
+      "liver": {
+        "dice": 0.9207247728228475,
+        "iou": 0.8530954381590004,
+        "precision": 0.8687548305178315,
+        "recall": 0.979308145278601,
+        "specificity": 0.9943872676153989,
+        "asd_mm": 3.816555510007387,
+        "hd95_mm": 12.484338412903075,
+        "rvd": 0.12725490653660357,
+        "rvd_percent": 12.725490653660357,
+        "tp": 377679,
+        "fp": 57057,
+        "fn": 7980,
+        "tn": 10108580,
+        "prediction_voxels": 434736,
+        "reference_voxels": 385659,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9999147971964771,
+        "asd_mm": null,
+        "hd95_mm": null,
+        "rvd": null,
+        "rvd_percent": null,
+        "tp": 0,
+        "fp": 899,
+        "fn": 0,
+        "tn": 10550397,
+        "prediction_voxels": 899,
+        "reference_voxels": 0,
+        "surface_status": "reference_empty"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 377679,
+        "predicted": 434736,
+        "target": 385659,
+        "false_positive": 57057,
+        "false_negative": 7980
+      },
+      "tumor": {
+        "intersection": 0,
+        "predicted": 899,
+        "target": 0,
+        "false_positive": 899,
+        "false_negative": 0
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [],
+    "inference_seconds": 120.39651109599981,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.8",
+    "metrics": {
+      "liver": {
+        "dice": 0.9690032688939575,
+        "iou": 0.9398703600683785,
+        "precision": 0.9507461496400255,
+        "recall": 0.9879752971550533,
+        "specificity": 0.9944610492120731,
+        "asd_mm": 1.5261990726877106,
+        "hd95_mm": 3.2029492585613974,
+        "rvd": 0.03915782096948131,
+        "rvd_percent": 3.915782096948131,
+        "tp": 834603,
+        "fp": 43237,
+        "fn": 10158,
+        "tn": 7762754,
+        "prediction_voxels": 877840,
+        "reference_voxels": 844761,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.259597564204395,
+        "iou": 0.14915950406936943,
+        "precision": 0.19983695098338938,
+        "recall": 0.37034938621340885,
+        "specificity": 0.9990917773346163,
+        "asd_mm": 26.62924122113739,
+        "hd95_mm": 58.1524284741401,
+        "rvd": 0.853257790368272,
+        "rvd_percent": 85.3257790368272,
+        "tp": 1961,
+        "fp": 7852,
+        "fn": 3334,
+        "tn": 8637605,
+        "prediction_voxels": 9813,
+        "reference_voxels": 5295,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 834603,
+        "predicted": 877840,
+        "target": 844761,
+        "false_positive": 43237,
+        "false_negative": 10158
+      },
+      "tumor": {
+        "intersection": 1961,
+        "predicted": 9813,
+        "target": 5295,
+        "false_positive": 7852,
+        "false_negative": 3334
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.7833333333333333
+      },
+      "medium_15_to_40mm": {
+        "lesions": 2,
+        "detection_recall": 0.5,
+        "local_dice": 0.3750543242068666
+      },
+      "large_gt_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.8",
+        "size_group": "small_lt_15mm",
+        "diameter_mm": 10.056398645718605,
+        "gt_voxel_bbox_zyx": [
+          [
+            114,
+            110,
+            164
+          ],
+          [
+            119,
+            119,
+            175
+          ]
+        ],
+        "gt_centroid_zyx": [
+          116.42553191489361,
+          114.1418439716312,
+          169.71985815602838
+        ],
+        "hit": true,
+        "intersection_voxels": 318,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            114,
+            111,
+            164
+          ],
+          [
+            119,
+            118,
+            175
+          ]
+        ]
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.8",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 19.89955013657859,
+        "gt_voxel_bbox_zyx": [
+          [
+            47,
+            60,
+            135
+          ],
+          [
+            69,
+            77,
+            156
+          ]
+        ],
+        "gt_centroid_zyx": [
+          60.56064073226545,
+          65.86636155606408,
+          144.22608695652173
+        ],
+        "hit": false,
+        "intersection_voxels": 0,
+        "predicted_inside_gt_bbox_zyx": null
+      },
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.8",
+        "size_group": "medium_15_to_40mm",
+        "diameter_mm": 21.6863225610857,
+        "gt_voxel_bbox_zyx": [
+          [
+            56,
+            100,
+            96
+          ],
+          [
+            70,
+            120,
+            116
+          ]
+        ],
+        "gt_centroid_zyx": [
+          62.80091937765205,
+          109.50742574257426,
+          106.61421499292787
+        ],
+        "hit": true,
+        "intersection_voxels": 1774,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            56,
+            103,
+            100
+          ],
+          [
+            69,
+            119,
+            116
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 99.39388800100096,
+    "volumes": 1,
+    "tta": true
+  },
+  {
+    "patient_id": "3DIRCADb-3Dircadb1.9",
+    "metrics": {
+      "liver": {
+        "dice": 0.9247367057265424,
+        "iou": 0.8600095536148437,
+        "precision": 0.8678282785707029,
+        "recall": 0.989632529110754,
+        "specificity": 0.9934205514397164,
+        "asd_mm": 8.319529743470312,
+        "hd95_mm": 89.89641206918839,
+        "rvd": 0.14035524486556303,
+        "rvd_percent": 14.035524486556303,
+        "tp": 401486,
+        "fp": 61147,
+        "fn": 4206,
+        "tn": 9232489,
+        "prediction_voxels": 462633,
+        "reference_voxels": 405692,
+        "surface_status": "defined"
+      },
+      "tumor": {
+        "dice": 0.7479530869661429,
+        "iou": 0.5973842347119124,
+        "precision": 0.8944638509579761,
+        "recall": 0.6426832978399757,
+        "specificity": 0.9998970698459042,
+        "asd_mm": 10.009954050914217,
+        "hd95_mm": 96.9449947179353,
+        "rvd": -0.2814876787344083,
+        "rvd_percent": -28.14876787344083,
+        "tp": 8450,
+        "fp": 997,
+        "fn": 4698,
+        "tn": 9685183,
+        "prediction_voxels": 9447,
+        "reference_voxels": 13148,
+        "surface_status": "defined"
+      }
+    },
+    "metric_counts": {
+      "liver": {
+        "intersection": 401486,
+        "predicted": 462633,
+        "target": 405692,
+        "false_positive": 61147,
+        "false_negative": 4206
+      },
+      "tumor": {
+        "intersection": 8450,
+        "predicted": 9447,
+        "target": 13148,
+        "false_positive": 997,
+        "false_negative": 4698
+      }
+    },
+    "lesion_size_metrics": {
+      "small_lt_15mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "medium_15_to_40mm": {
+        "lesions": 0,
+        "detection_recall": null,
+        "local_dice": null
+      },
+      "large_gt_40mm": {
+        "lesions": 1,
+        "detection_recall": 1.0,
+        "local_dice": 0.7787300709612017
+      }
+    },
+    "lesion_details": [
+      {
+        "patient_id": "3DIRCADb-3Dircadb1.9",
+        "size_group": "large_gt_40mm",
+        "diameter_mm": 48.60666848935751,
+        "gt_voxel_bbox_zyx": [
+          [
+            24,
+            94,
+            37
+          ],
+          [
+            63,
+            127,
+            64
+          ]
+        ],
+        "gt_centroid_zyx": [
+          43.77053544265287,
+          112.46539397627015,
+          48.52669607544874
+        ],
+        "hit": true,
+        "intersection_voxels": 8554,
+        "predicted_inside_gt_bbox_zyx": [
+          [
+            25,
+            100,
+            38
+          ],
+          [
+            60,
+            124,
+            63
+          ]
+        ]
+      }
+    ],
+    "inference_seconds": 111.24047515200073,
+    "volumes": 1,
+    "tta": true
+  }
+]
