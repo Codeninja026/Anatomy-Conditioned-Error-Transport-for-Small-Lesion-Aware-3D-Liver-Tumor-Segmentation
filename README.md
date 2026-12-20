@@ -14,8 +14,8 @@ configuration and a checksum. The original training checkpoints remain separate
 from these inference exports.
 
 The web demo uses the Stage 1 3D U-Net localizer and one main ACET-Net model,
-full seed 44. The main model is tracked as verified Git LFS parts. The Stage 1 localizer is fetched from Hugging Face during setup. The main model
-can also be fetched from Hugging Face.
+full seed 44. The main model is tracked as verified Git LFS parts. The Stage 1 localizer is fetched from Hugging Face during setup. The main model can also be reconstructed from the verified
+parts on Hugging Face.
 The [weight downloader](web_app_full_model/scripts/download_weights.py) verifies
 the published file checksums.
 
