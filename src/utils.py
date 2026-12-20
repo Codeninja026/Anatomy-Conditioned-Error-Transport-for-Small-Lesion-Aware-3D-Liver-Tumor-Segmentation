@@ -49,7 +49,7 @@ def summarize_metric_counts(counts):
     out={}
     for n in ("liver","tumor"):
         den=counts[n+"_predicted"]+counts[n+"_target"]
-        out[n+"_dice"] = 2*counts[n+"_intersection"]/den if den else 1.0
+        out[n+"_dice"] = 2*counts[n+"_intersection"]/den if den else 1.0   ## dice
         tp=counts[n+"_intersection"]; fp=counts[n+"_false_positive"]; fn=counts[n+"_false_negative"]
         out[n+"_precision"] = tp/max(tp+fp,1)
         out[n+"_recall"] = tp/max(tp+fn,1)

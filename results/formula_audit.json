@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "scalar_or_array_checks": 710,
+  "archived_validation_epochs": 300,
+  "methods": [
+    "ACET forward with NumPy test doubles and identity-size interpolation",
+    "soft Dice and focal Tversky source functions",
+    "volume metrics and lesion aggregates on synthetic arrays",
+    "validation scores and smoothing against archived histories",
+    "readout source constants and correction scaling"
+  ],
+  "limitations": "No PyTorch or SciPy runtime, nontrivial interpolation, training or GPU verification.",
+  "source_sha256": {
+    "model.py": "f482c94b9515571b25e4c3e9d3ac3ac5bfa0789e749ea6104e8dac11c728cf0e",
+    "losses.py": "e12449b6193ea94c34a70a5876abad59eec7cd7c21d800c7ac1afe6564a3a2bf",
+    "paper_metrics.py": "951b8e1599870e96a285ecbfb40091b453e0dbbfe91fc5003786343ffcdb7142",
+    "volume_eval.py": "d374ffcc5df8127722bf96445bca43ee743d7bdf79db14a6025724883a9fce8c",
+    "train.py": "90903fd1cf9fe36f2124ad1692da0011cd5081575aa5fc4b18399d16f7fc1e08"
+  }
+}

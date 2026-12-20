@@ -26,7 +26,7 @@ def main():
     # evaluate one patient at a time and remove only this temporary cache.
     eval_cache = Path(cfg.cache_root) if a.split == "val" else Path("cache/eval_lits_cache")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = get_model(1, cfg.base_channels, cfg.architecture, cfg.cerc_mode, cfg.dropout, cfg.cerc_dropout).to(device)
+    model = get_model(1, cfg.base_channels, cfg.architecture, cfg.cerc_mode, cfg.dropout, cfg.cerc_dropout, cfg.ablation).to(device)
     model.set_correction_scale(1.0)
     load_checkpoint(run / "checkpoints" / a.checkpoint, model, device=device)
     model.eval()

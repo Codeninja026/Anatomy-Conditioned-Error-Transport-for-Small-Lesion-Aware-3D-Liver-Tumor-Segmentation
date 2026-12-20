@@ -1,0 +1,19 @@
+{
+  "lits_labels": 131,
+  "external_labels": 20,
+  "method": "Exact class counts followed by array equality under axis swap and flips after project resampling",
+  "matches": [
+    {
+      "external": "3Dircadb1.12",
+      "lits": "LiTS-039",
+      "transpose": true,
+      "flips": [
+        1,
+        -1,
+        1
+      ],
+      "normalized_image_correlation": 1.0,
+      "normalized_image_mean_absolute_error": 2.284259004170508e-09
+    }
+  ]
+}

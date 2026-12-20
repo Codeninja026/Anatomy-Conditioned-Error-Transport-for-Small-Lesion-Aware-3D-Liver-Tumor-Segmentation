@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 import numpy as np
 import torch
+import torch.nn.functional as F
 from scipy import ndimage
 from tqdm.auto import tqdm
 
@@ -80,7 +81,7 @@ def lesion_size_metrics(prediction, target, spacing, patient_id=None):
 
 
 @torch.no_grad()
-def evaluate_volume_loader(model, loader, patients, patch_size, target_z_spacing, cache_root, device, criterion=None, tta=False, roi_boxes=None, target_transform=None, tumor_threshold=None):
+def evaluate_volume_loader(model, loader, patients, patch_size, target_z_spacing, cache_root, device, criterion=None, tta=False, roi_boxes=None, target_transform=None, tumor_threshold=None, volume_callback=None, volume_image_patient_ids=None):
     """Reconstruct complete volumes from overlapping patches before scoring."""
     by_id = {patient.patient_id: patient for patient in patients}
     buffers = {}; loss_total = 0.0; loss_samples = 0
@@ -94,6 +95,7 @@ def evaluate_volume_loader(model, loader, patients, patch_size, target_z_spacing
             expected_patches[pid] = expected_patches.get(pid, 0) + 1
 
     totals = empty_metric_counts()
+    boundary_tp = boundary_predicted = boundary_target_count = 0
     size_totals = {name: {"lesions": 0, "hits": 0, "dice_sum": 0.0} for name in ("small_lt_15mm", "medium_15_to_40mm", "large_gt_40mm")}
     lesion_details = []
     volumes_processed = 0
@@ -139,21 +141,54 @@ def evaluate_volume_loader(model, loader, patients, patch_size, target_z_spacing
                 size_totals[name]["lesions"] += metrics["lesions"]
                 size_totals[name]["hits"] += int(round(metrics["detection_recall"] * metrics["lesions"]))
                 size_totals[name]["dice_sum"] += metrics["local_dice"] * metrics["lesions"]
+        if volume_callback is not None:
+            need_image = volume_image_patient_ids is None or pid in volume_image_patient_ids
+            if need_image:
+                image, _, _ = load_volume(by_id[pid], target_z_spacing, cache_root, 256)
+                image = np.asarray(image).transpose(2, 0, 1)
+            else:
+                image = None
+            volume_callback(
+                patient_id=pid,
+                prediction=pred_np,
+                target=item["target"],
+                image=image,
+                spacing_xyz=tuple(float(v) for v in item["spacing"]),
+            )
         volumes_processed += 1
 
     for batch in tqdm(loader, desc="Val volume reconstruction", dynamic_ncols=True, leave=False):
         images = batch["image"].to(device, non_blocking=True)
         targets = batch["mask"].to(device, non_blocking=True)
+        boundary_probability = None
         if tta:
             predictions = []
+            boundary_predictions = []
             for dims in ((), (3,), (4,), (3, 4)):
                 augmented = torch.flip(images, dims=list(dims)) if dims else images
-                logits = model(augmented)["logits"]
+                augmented_output = model(augmented)
+                logits = augmented_output["logits"]
                 predictions.append(torch.flip(logits, dims=list(dims)) if dims else logits)
+                if "boundary_logits" in augmented_output:
+                    boundary_logits = torch.sigmoid(augmented_output["boundary_logits"].float())
+                    boundary_predictions.append(torch.flip(boundary_logits, dims=list(dims)) if dims else boundary_logits)
             probabilities = torch.stack([p.softmax(1) for p in predictions]).mean(0).cpu().numpy()
+            if boundary_predictions:
+                boundary_probability = torch.stack(boundary_predictions).mean(0)
         else:
             outputs = model(images)
             probabilities = outputs["logits"].softmax(1).cpu().numpy()
+            if "boundary_logits" in outputs:
+                boundary_probability = torch.sigmoid(outputs["boundary_logits"].float())
+        if boundary_probability is not None:
+            tumor_target = (targets == 2).float().unsqueeze(1)
+            dilation = F.max_pool3d(tumor_target, 3, stride=1, padding=1)
+            erosion = -F.max_pool3d(-tumor_target, 3, stride=1, padding=1)
+            boundary_target = (dilation - erosion) > 0
+            boundary_prediction = boundary_probability >= 0.5
+            boundary_tp += int((boundary_prediction & boundary_target).sum().item())
+            boundary_predicted += int(boundary_prediction.sum().item())
+            boundary_target_count += int(boundary_target.sum().item())
         if criterion is not None and not tta:
             loss_total += float(criterion(outputs, targets).detach()) * images.shape[0]
             loss_samples += images.shape[0]
@@ -201,4 +236,12 @@ def evaluate_volume_loader(model, loader, patients, patch_size, target_z_spacing
         for name, value in size_totals.items()
     }
     result["lesion_details"] = lesion_details
+    if boundary_predicted or boundary_target_count:
+        boundary_fp = boundary_predicted - boundary_tp
+        boundary_fn = boundary_target_count - boundary_tp
+        result["boundary_aux_dice"] = (2 * boundary_tp / (2 * boundary_tp + boundary_fp + boundary_fn)
+                                       if boundary_tp + boundary_fp + boundary_fn else 1.0)
+        result["boundary_aux_precision"] = boundary_tp / boundary_predicted if boundary_predicted else 0.0
+        result["boundary_aux_recall"] = boundary_tp / boundary_target_count if boundary_target_count else 0.0
+        result["boundary_aux_voxels"] = boundary_target_count
     return result

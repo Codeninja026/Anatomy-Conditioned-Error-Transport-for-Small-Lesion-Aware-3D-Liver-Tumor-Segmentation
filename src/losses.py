@@ -130,7 +130,7 @@ def total_loss(out, mask, mode="standard", tail_weight=0.25, tail_rho=0.25,
                deep_weight=0.1, anatomy_weight=0.1, tversky_weight=0.5,
                tversky_fp_weight=0.7, tversky_fn_weight=0.3,
                tversky_gamma=0.75, boundary_focus_weight=0.20,
-               stage1=False):
+               stage1=False, boundary_aux_weight=0.05):
     """Combined loss supporting all architecture variants.
 
     • Dice + weighted CE on main logits (always).
@@ -176,6 +176,20 @@ def total_loss(out, mask, mode="standard", tail_weight=0.25, tail_rho=0.25,
     apf = out.get("apf_preds")
     if apf:
         loss = loss + anatomy_consistency_loss(apf, mask, weight=anatomy_weight)
+
+    boundary_logits = out.get("boundary_logits")
+    if boundary_logits is not None and boundary_aux_weight > 0:
+        tumor = (mask == 2).float().unsqueeze(1)
+        dilation = F.max_pool3d(tumor, 3, stride=1, padding=1)
+        erosion = -F.max_pool3d(-tumor, 3, stride=1, padding=1)
+        boundary_target = (dilation - erosion).clamp(0.0, 1.0)
+        boundary_logits = boundary_logits.float()
+        boundary_bce = F.binary_cross_entropy_with_logits(boundary_logits, boundary_target)
+        boundary_prob = torch.sigmoid(boundary_logits)
+        boundary_dice = 1.0 - (2.0 * (boundary_prob * boundary_target).sum() + 1.0) / (
+            boundary_prob.sum() + boundary_target.sum() + 1.0
+        )
+        loss = loss + boundary_aux_weight * (boundary_bce + boundary_dice)
 
     if mode == "litra":
         loss = loss + tail_weight * lesion_tail_risk(main_logits, mask, tail_rho)

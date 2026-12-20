@@ -388,11 +388,12 @@ class ACETNet3D(nn.Module):
     def __init__(self, in_channels: int = 1, base: int = 32,
                  cerc_mode: str = "signed", dropout: float = 0.0,
                  cerc_dropout: float = 0.0, transformer_heads: int = 8,
-                 transformer_layers: int = 1, ablation: str = "full"):
+                 transformer_layers: int = 1, ablation: str = "full",
+                 boundary_decoder: bool = False):
         super().__init__()
         if ablation not in {"full", "anatomy_off", "transformer_off", "verification_off"}:
             raise ValueError(f"Unknown ACET ablation: {ablation}")
-        self.architecture = "acet"
+        self.architecture = "acet_v2" if boundary_decoder else "acet"
         self.cerc_mode = cerc_mode
         self.ablation = ablation
         self.use_anatomy_gate = ablation != "anatomy_off"
@@ -450,6 +451,9 @@ class ACETNet3D(nn.Module):
         self.fine_refinement = ResConvBlock3D(channels[0] * 2, channels[0], dropout)
         self.segmentation = nn.Conv3d(channels[0], 3, 1)
         self.deep_heads = nn.ModuleList([nn.Conv3d(c, 3, 1) for c in channels])
+        self.boundary_decoder = None
+        if boundary_decoder:
+            self.boundary_decoder = BoundaryDecoder3D(channels)
         # Reuse the finest supervised anatomy field as a soft prior on the
         # tumor output. This suppresses implausible out-of-liver predictions
         # without introducing another prediction branch.
@@ -481,6 +485,7 @@ class ACETNet3D(nn.Module):
 
         # ── decode with ACET ──
         deep_logits: list[torch.Tensor] = []
+        decoder_features: list[torch.Tensor] = []
         deltas: list[torch.Tensor] = []
         apf_preds: list[torch.Tensor] = []
         prior_delta = None
@@ -503,6 +508,7 @@ class ACETNet3D(nn.Module):
 
             # decode
             current = self.decoders[level](torch.cat((current, skip), dim=1))
+            decoder_features.append(current)
             deep_logits.append(self.deep_heads[3 - level](current))
 
         # ── error readout from the finest level ──
@@ -524,12 +530,37 @@ class ACETNet3D(nn.Module):
                       if self.use_anatomy_gate else torch.ones_like(apf_preds[-1]))
         logits[:, 2:3] = logits[:, 2:3] + 0.35 * torch.log(liver_gate)
 
-        return {
+        output = {
             "logits": logits,
             "deep_logits": deep_logits,
             "cerc_deltas": deltas,
             "apf_preds": apf_preds,
         }
+        if self.boundary_decoder is not None:
+            output["boundary_logits"] = self.boundary_decoder(decoder_features)
+        return output
+
+
+class BoundaryDecoder3D(nn.Module):
+    """Multi-scale auxiliary decoder for a one-channel tumor-boundary map."""
+
+    def __init__(self, channels):
+        super().__init__()
+        width = max(channels[0] // 2, 8)
+        self.projections = nn.ModuleList([nn.Conv3d(c, width, 1) for c in reversed(channels)])
+        self.fuse = nn.Sequential(
+            ConvBlock3D(width * 4, width, dropout=0.0),
+            nn.Conv3d(width, width, 3, padding=1, bias=False),
+            nn.InstanceNorm3d(width, affine=True),
+            nn.LeakyReLU(0.1, inplace=True),
+            nn.Conv3d(width, 1, 1),
+        )
+
+    def forward(self, decoder_features):
+        target_size = decoder_features[-1].shape[2:]
+        pyramid = [F.interpolate(project(feature), size=target_size, mode="trilinear", align_corners=False)
+                   for project, feature in zip(self.projections, decoder_features)]
+        return self.fuse(torch.cat(pyramid, dim=1))
 
 
 # ══════════════════════════ Factory ══════════════════════════
@@ -542,6 +573,7 @@ def get_model(in_channels: int = 1, base: int = 16,
               dropout: float = 0.0, cerc_dropout: float = 0.0,
               ablation: str = "full") -> nn.Module:
     """Create the appropriate model for the requested architecture."""
-    if architecture == "acet":
-        return ACETNet3D(in_channels, base, cerc_mode, dropout, cerc_dropout, ablation=ablation)
+    if architecture in {"acet", "acet_v2"}:
+        return ACETNet3D(in_channels, base, cerc_mode, dropout, cerc_dropout,
+                         ablation=ablation, boundary_decoder=architecture == "acet_v2")
     return CERSUNet3D(in_channels, base, architecture, cerc_mode, dropout, cerc_dropout)

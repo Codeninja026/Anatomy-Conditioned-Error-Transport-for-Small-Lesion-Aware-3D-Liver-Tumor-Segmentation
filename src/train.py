@@ -12,7 +12,7 @@ from .losses import total_loss
 from .utils import seed_everything, save_checkpoint, load_checkpoint, empty_metric_counts, metric_counts, metric_counts_from_prediction, summarize_metric_counts
 from .volume_eval import evaluate_volume_loader
 
-ARCHITECTURES = {"unet": "Plain 3D U-Net", "cers": "CERS-U-Net", "acet": "ACET-Net"}
+ARCHITECTURES = {"unet": "Plain 3D U-Net", "cers": "CERS-U-Net", "acet": "ACET-Net", "acet_v2": "ACET-Net v2 (boundary decoder)"}
 ABLATIONS = {"full": ("cers", "signed"), "no_signed_direction": ("cers", "absolute"), "no_correction": ("cers", "no_correction"), "unet": ("unet", "signed")}
 ACET_ABLATIONS = {
     "full": "Full ACET-Net",
@@ -49,7 +49,7 @@ def parse_args():
     p.add_argument("--loss", dest="loss_mode", choices=("standard", "litra"), default="standard"); p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--batch-size", type=int, default=1); p.add_argument("--workers", type=int, default=0); p.add_argument("--resume", default=""); p.add_argument("--seed", type=int, default=42)
     p.add_argument("--max-train-patches", type=int, default=64); p.add_argument("--max-val-patients", type=int, default=0); p.add_argument("--val-batch-size", type=int, default=2); p.add_argument("--patch-depth", type=int, default=32); p.add_argument("--patch-height", type=int, default=128); p.add_argument("--patch-width", type=int, default=128)
-    p.add_argument("--base-channels", type=int, default=32); p.add_argument("--cerc-dropout", type=float, default=0.20); p.add_argument("--cerc-warmup-epochs", type=int, default=5); p.add_argument("--checkpoint-every-batches", type=int, default=25); p.add_argument("--no-amp", action="store_true"); p.add_argument("--no-instance-balanced", action="store_true"); p.add_argument("--boundary-focus-weight", type=float, default=0.20); p.add_argument("--stage1", action="store_true", help="train the union-target liver ROI localizer"); p.add_argument("--roi-manifest", default="", help="JSON mapping patient IDs to z0,y0,x0,z1,y1,x1 ROI boxes"); p.add_argument("--ablation", choices=tuple(ACET_ABLATIONS), default="full", help="controlled ACET ablation; use with --architecture acet"); p.add_argument("--patience", type=int, default=10); p.add_argument("--reset-optimizer", action="store_true", help="resume weights/history with fresh AdamW moments"); p.add_argument("--allow-schedule-change", action="store_true", help="explicitly allow changing total epochs when resuming; this changes the LR schedule"); p.add_argument("--deterministic", action="store_true")
+    p.add_argument("--base-channels", type=int, default=32); p.add_argument("--cerc-dropout", type=float, default=0.20); p.add_argument("--cerc-warmup-epochs", type=int, default=5); p.add_argument("--checkpoint-every-batches", type=int, default=25); p.add_argument("--no-amp", action="store_true"); p.add_argument("--no-instance-balanced", action="store_true"); p.add_argument("--boundary-focus-weight", type=float, default=0.20); p.add_argument("--boundary-aux-weight", type=float, default=0.05, help="small auxiliary ACET v2 tumor-boundary loss weight"); p.add_argument("--stage1", action="store_true", help="train the union-target liver ROI localizer"); p.add_argument("--roi-manifest", default="", help="JSON mapping patient IDs to z0,y0,x0,z1,y1,x1 ROI boxes"); p.add_argument("--ablation", choices=tuple(ACET_ABLATIONS), default="full", help="controlled ACET ablation; use with --architecture acet"); p.add_argument("--patience", type=int, default=10); p.add_argument("--reset-optimizer", action="store_true", help="resume weights/history with fresh AdamW moments"); p.add_argument("--allow-schedule-change", action="store_true", help="explicitly allow changing total epochs when resuming; this changes the LR schedule"); p.add_argument("--deterministic", action="store_true")
     return p.parse_args()
 
 
@@ -64,7 +64,7 @@ def run_epoch(model, loader, optimizer, scaler, device, cfg, train=True, epoch=0
             optimizer.zero_grad(set_to_none=True)
         with torch.set_grad_enabled(train):
             with torch.amp.autocast("cuda", enabled=scaler.is_enabled()):
-                out = model(image); loss = total_loss(out, mask, mode=cfg.loss_mode, tail_weight=cfg.litra_tail_weight, tail_rho=cfg.litra_rho, anatomy_weight=cfg.anatomy_loss_weight, tversky_weight=cfg.tversky_weight, tversky_fp_weight=cfg.tversky_fp_weight, tversky_fn_weight=cfg.tversky_fn_weight, tversky_gamma=cfg.tversky_gamma, boundary_focus_weight=cfg.boundary_focus_weight, stage1=cfg.stage1)
+                out = model(image); loss = total_loss(out, mask, mode=cfg.loss_mode, tail_weight=cfg.litra_tail_weight, tail_rho=cfg.litra_rho, anatomy_weight=cfg.anatomy_loss_weight, tversky_weight=cfg.tversky_weight, tversky_fp_weight=cfg.tversky_fp_weight, tversky_fn_weight=cfg.tversky_fn_weight, tversky_gamma=cfg.tversky_gamma, boundary_focus_weight=cfg.boundary_focus_weight, stage1=cfg.stage1, boundary_aux_weight=cfg.boundary_aux_weight)
             if train:
                 if torch.isfinite(loss):
                     scaler.scale(loss).backward()
@@ -161,6 +161,14 @@ def main():
                 "Restart from epoch 0 with the intended total, or pass --allow-schedule-change knowingly; changing it alters the LR schedule."
             )
         cfg.epochs = a.epochs
+        # Kaggle mounts can differ between accounts and notebook sessions. Use
+        # the paths supplied on this invocation instead of stale absolute paths
+        # embedded in a portable checkpoint's original config.
+        cfg.data_root = str(a.data_root)
+        cfg.output_root = str(a.output_root)
+        cfg.cache_root = str(a.cache_root)
+        if a.roi_manifest:
+            cfg.roi_manifest = a.roi_manifest
         cfg.early_stopping_patience = a.patience
         cfg.workers = a.workers
         # Resume-time CLI safety: the explicit --no-amp choice must override
@@ -171,7 +179,7 @@ def main():
         cfg = Config(data_root=a.data_root, output_root=str(a.output_root), cache_root=a.cache_root, seed=a.seed, epochs=a.epochs, batch_size=a.batch_size, workers=a.workers,
                      patch_depth=a.patch_depth, patch_height=a.patch_height, patch_width=a.patch_width, base_channels=a.base_channels, cerc_dropout=a.cerc_dropout,
                      cerc_warmup_epochs=a.cerc_warmup_epochs,
-                     architecture=a.architecture, cerc_mode=a.cerc_mode, loss_mode=a.loss_mode, max_train_patches_per_patient=a.max_train_patches, instance_balanced=not a.no_instance_balanced, boundary_focus_weight=a.boundary_focus_weight, stage1=a.stage1, roi_manifest=a.roi_manifest, ablation=a.ablation, drive_folder_id=a.drive_folder_id, drive_path=a.drive_path or a.run, drive_sync_every=1,
+                     architecture=a.architecture, cerc_mode=a.cerc_mode, loss_mode=a.loss_mode, max_train_patches_per_patient=a.max_train_patches, instance_balanced=not a.no_instance_balanced, boundary_focus_weight=a.boundary_focus_weight, boundary_aux_weight=a.boundary_aux_weight, stage1=a.stage1, roi_manifest=a.roi_manifest, ablation=a.ablation, drive_folder_id=a.drive_folder_id, drive_path=a.drive_path or a.run, drive_sync_every=1,
                      amp=not a.no_amp, deterministic=a.deterministic, early_stopping_patience=a.patience, save_every=5)
     cfg.save(run / "config.json")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu"); patients = discover_lits(Path(a.data_root)); assert_training_cohort(patients)
@@ -236,7 +244,7 @@ def main():
         epoch_started = time.perf_counter()
         train_metrics = run_epoch(model, train_loader, optimizer, scaler, device, cfg, True, epoch)
         target_transform = (lambda target: (target > 0).long()) if cfg.stage1 else None
-        val_metrics = evaluate_volume_loader(model, val_loader, validation_patients, patch_size, cfg.target_z_spacing, cache, device, lambda out, mask: total_loss(out, target_transform(mask) if target_transform else mask, mode=cfg.loss_mode, tail_weight=cfg.litra_tail_weight, tail_rho=cfg.litra_rho, anatomy_weight=cfg.anatomy_loss_weight, tversky_weight=cfg.tversky_weight, tversky_fp_weight=cfg.tversky_fp_weight, tversky_fn_weight=cfg.tversky_fn_weight, tversky_gamma=cfg.tversky_gamma, boundary_focus_weight=cfg.boundary_focus_weight, stage1=cfg.stage1), roi_boxes=roi_boxes, target_transform=target_transform)
+        val_metrics = evaluate_volume_loader(model, val_loader, validation_patients, patch_size, cfg.target_z_spacing, cache, device, lambda out, mask: total_loss(out, target_transform(mask) if target_transform else mask, mode=cfg.loss_mode, tail_weight=cfg.litra_tail_weight, tail_rho=cfg.litra_rho, anatomy_weight=cfg.anatomy_loss_weight, tversky_weight=cfg.tversky_weight, tversky_fp_weight=cfg.tversky_fp_weight, tversky_fn_weight=cfg.tversky_fn_weight, tversky_gamma=cfg.tversky_gamma, boundary_focus_weight=cfg.boundary_focus_weight, stage1=cfg.stage1, boundary_aux_weight=cfg.boundary_aux_weight), roi_boxes=roi_boxes, target_transform=target_transform)
         val_metrics["epoch_seconds"] = time.perf_counter() - epoch_started
         if device.type == "cuda": val_metrics["peak_gpu_memory_gb"] = torch.cuda.max_memory_allocated(device) / (1024 ** 3)
         scheduler.step()

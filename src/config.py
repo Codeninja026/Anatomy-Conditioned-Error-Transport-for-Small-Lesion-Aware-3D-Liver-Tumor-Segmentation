@@ -10,6 +10,7 @@ class Config:
     seed: int = 42
     epochs: int = 100
     batch_size: int = 2
+    val_batch_size: int = 2
     workers: int = 0
     lr: float = 2e-4
     weight_decay: float = 1e-4
@@ -42,6 +43,7 @@ class Config:
     max_train_patches_per_patient: int = 64
     instance_balanced: bool = True
     boundary_focus_weight: float = 0.20
+    boundary_aux_weight: float = 0.05
     amp: bool = True
     deterministic: bool = False
     grad_accum: int = 1

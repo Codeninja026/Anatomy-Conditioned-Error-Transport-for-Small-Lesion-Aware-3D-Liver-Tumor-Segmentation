@@ -1,13 +1,16 @@
-# Python environments, caches, datasets, generated predictions, and local run output
 .venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 cache/
 dataset/
 prepared/
 runs/
-*.npz
+web_app_full_model/jobs/
+web_app_full_model/sample/
 *.nii
 *.nii.gz
 *.dcm
+
+web_app_full_model/weights/stage2_acet_seed44.pt
+*.assemble.tmp
+web_app_full_model/weights/stage1_unet16.pt

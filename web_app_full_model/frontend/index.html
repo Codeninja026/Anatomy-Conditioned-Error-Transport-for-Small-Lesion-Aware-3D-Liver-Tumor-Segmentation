@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f5f5f3" />
+<meta name="description" content="ACET-Net liver and tumor segmentation research workstation." />
+<title>ACET-Net — Imaging Workstation</title>
+<link rel="stylesheet" href="/assets/styles.css?v=2026-12-14-review3" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span class="logo-mark">A</span></div>
+    <div>
+      <p class="brand-kicker">RESEARCH WORKSTATION</p>
+      <h1>ACET-Net <span>·</span> Liver imaging</h1>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="deviceChip" class="chip device-chip">Connecting to inference…</span>
+    <span class="chip warn">Research use only</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ======================= LEFT: controls ======================= -->
+  <aside class="panel controls">
+    <div class="section-heading"><span class="section-index">01</span><h2>Upload a scan</h2></div>
+    <p class="hint upload-guidance">Select a 3D CT volume in NIfTI format. A reference label is optional.</p>
+    <input id="manualCt" class="file-input" type="file" accept=".nii,.nii.gz,application/gzip" />
+    <label for="manualCt" class="file-picker" id="ctPicker">
+      <span class="picker-icon" aria-hidden="true">↑</span>
+      <span class="picker-copy"><b>Choose CT volume</b><small>.nii or .nii.gz · up to <span id="uploadLimit">500</span> MB</small></span>
+      <span class="picker-action">Browse</span>
+    </label>
+    <p id="ctFileName" class="file-name">No CT file selected</p>
+    <div class="optional-upload">
+      <input id="manualGt" class="file-input" type="file" accept=".nii,.nii.gz,application/gzip" />
+      <label for="manualGt" class="optional-picker"><span>＋</span> Add reference mask <small>optional</small></label>
+      <p id="gtFileName" class="file-name hidden">No reference mask selected</p>
+    </div>
+    <div class="format-note">
+      <b>File requirements</b>
+      <ul>
+        <li>CT: one 3D NIfTI volume (.nii or .nii.gz)</li>
+        <li>Mask: optional NIfTI label map, aligned to the CT</li>
+        <li>Mask labels: 0 background, 1 liver, 2 tumor</li>
+      </ul>
+      <span>Without a mask, overlap metrics such as Dice and IoU are unavailable.</span>
+    </div>
+
+    <div class="section-heading sample-heading"><span class="section-index">02</span><h2>Or use a demo case</h2></div>
+    <p class="hint sample-hint">Local demo scans can be added from an authorized LiTS cache. No patient scans are bundled.</p>
+    <div id="sampleList" class="sample-list">
+      <p class="hint">Loading demo patients…</p>
+    </div>
+
+    <div class="section-heading settings-heading"><span class="section-index">03</span><h2>Inference settings</h2></div>
+    <label class="slider-row">
+      <span>Stage-1 ROI threshold <b id="roiThrVal">0.05</b></span>
+      <input type="range" id="roiThreshold" min="0.01" max="0.50" step="0.01" value="0.05" />
+    </label>
+    <label class="slider-row">
+      <span>ROI padding <b id="padVal">50 mm</b></span>
+      <input type="range" id="padMm" min="0" max="80" step="5" value="50" />
+    </label>
+    <label class="checkrow">
+      <input type="checkbox" id="ttaToggle" />
+      4-view flip TTA <span class="hint">(slower, Stage 2 only)</span>
+    </label>
+
+    <button type="button" id="runBtn" class="btn primary" disabled>Run segmentation</button>
+    <p id="jobStatus" class="status" aria-live="polite">Choose a CT volume or a demo case to begin.</p>
+    <div id="errorBox" class="error hidden"></div>
+
+  </aside>
+
+  <!-- ======================= RIGHT: main ======================= -->
+  <section class="main">
+    <div class="workspace-intro">
+      <div>
+        <p class="eyebrow">ACET-NET · TWO-STAGE SEGMENTATION</p>
+        <h2>Case review</h2>
+        <p>Explore a locally available case, follow the localization cascade, then review the reconstructed volume and any reference metrics.</p>
+      </div>
+      <div class="intro-note"><span class="intro-dot"></span><span>Local inference<br><b>Reference mask optional</b></span></div>
+    </div>
+    <div class="panel welcome-panel" id="welcomePanel">
+      <div class="welcome-copy">
+        <span class="welcome-label">CASE WORKSPACE</span>
+        <h2>Start with a scan</h2>
+        <p>Upload a CT volume or select a locally available case. The two-stage pipeline localizes the liver, transfers a padded region of interest, then segments liver and tumor.</p>
+        <button type="button" class="btn secondary welcome-upload" id="welcomeUpload">Choose a CT volume</button>
+      </div>
+      <div class="workflow-cards" aria-label="Segmentation workflow">
+        <article><span>01</span><b>Localize</b><p>3D U-Net identifies the liver region.</p></article>
+        <article><span>02</span><b>Transfer ROI</b><p>A padded crop carries context into the specialist model.</p></article>
+        <article><span>03</span><b>Segment</b><p>ACET-Net predicts liver and tumor labels.</p></article>
+      </div>
+      <div class="welcome-foot"><span>INPUT</span> NIfTI CT volume <i>·</i> Optional aligned label map <i>·</i> Max file size <b id="welcomeLimit">500 MB</b></div>
+    </div>
+    <div class="panel">
+      <ol id="stepper" class="stepper">
+        <li data-step="upload"><span class="dot"></span>Patient</li>
+        <li data-step="preprocess"><span class="dot"></span>Preprocess</li>
+        <li data-step="stage1"><span class="dot"></span>Stage 1 · Liver localizer</li>
+        <li data-step="roi"><span class="dot"></span>ROI transfer</li>
+        <li data-step="stage2"><span class="dot"></span>Stage 2 · ACET-Net</li>
+        <li data-step="report"><span class="dot"></span>Report</li>
+      </ol>
+    </div>
+
+    <!-- live viewer -->
+    <div class="panel hidden" id="livePanel">
+      <div class="panel-head">
+        <h2 id="livePanelTitle">Live inference · patch by patch</h2>
+        <span id="liveStageBadge" class="badge idle">waiting</span>
+      </div>
+      <div class="patch-browser">
+        <div class="patch-browser-head">
+          <b>Patch preview</b>
+          <span id="patchViewLabel">Waiting for the first patch</span>
+        </div>
+        <label class="patch-range-label" for="patchHistoryRange">Browse processed patches</label>
+        <input id="patchHistoryRange" type="range" min="0" max="0" value="0" disabled aria-label="Browse processed inference patches" />
+        <p id="patchDetail" class="patch-detail">Each preview shows the centre slice of the selected 3D patch.</p>
+      </div>
+      <div class="live-grid hidden" id="liveGrid">
+        <figure>
+          <img id="liveCt" alt="CT patch slice" />
+          <figcaption>CT · patch centre slice</figcaption>
+        </figure>
+        <figure>
+          <img id="liveProb" alt="Probability heatmap" />
+          <figcaption id="liveProbLabel">Probability heatmap</figcaption>
+        </figure>
+        <figure>
+          <img id="livePred" alt="Prediction overlay" />
+          <figcaption>Prediction overlay</figcaption>
+        </figure>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="patchCounter">—</span>
+          <span id="patchCoords"></span>
+          <span id="timeInfo"></span>
+        </div>
+        <div class="progress"><div id="stageBar" class="progress-fill"></div></div>
+        <p id="liveStats" class="live-stats"></p>
+      </div>
+    </div>
+
+    <!-- report -->
+    <div class="panel hidden" id="reportPanel">
+      <div class="panel-head">
+        <h2>Detection report</h2>
+        <div class="dl-row">
+          <a id="dlPred" class="btn small" href="#" download>Prediction mask (.nii.gz)</a>
+          <a id="dlProb" class="btn small" href="#" download>Tumor probability (.nii.gz)</a>
+          <a id="dlGt" class="btn small" href="#" download>Ground-truth mask (.nii.gz)</a>
+          <a id="dlReport" class="btn small" href="#" download>Report (.json)</a>
+        </div>
+      </div>
+
+      <div id="recommendation" class="recommendation"></div>
+      <div id="metricCards" class="cards"></div>
+      <div id="gtCards" class="cards"></div>
+
+      <h3>Quantitative comparison</h3>
+      <div class="charts">
+        <figure class="chart">
+          <figcaption>Precision &amp; recall vs reference</figcaption>
+          <div id="chartMetrics" class="chart-body"></div>
+          <p class="chart-note">Requires a reference mask · shown separately for liver and tumor.</p>
+        </figure>
+        <figure class="chart">
+          <figcaption>Mean softmax probability <span class="hint">(not calibration)</span></figcaption>
+          <div id="chartConfidence" class="chart-body"></div>
+          <p class="chart-note">Mean class probability within predicted regions; peak tumor probability is scan-wide.</p>
+        </figure>
+        <figure class="chart">
+          <figcaption>Tumor voxels by threshold <span id="chartThrNote" class="hint"></span></figcaption>
+          <div id="chartThreshold" class="chart-body"></div>
+        </figure>
+        <figure class="chart wide">
+          <figcaption>Tumor area per slice — prediction vs GT (cm²)</figcaption>
+          <div id="chartTumorArea" class="chart-body"></div>
+        </figure>
+        <figure class="chart wide">
+          <figcaption>Liver area per slice — prediction vs GT (cm²)</figcaption>
+          <div id="chartLiverArea" class="chart-body"></div>
+        </figure>
+      </div>
+
+      <div class="report-grid">
+        <div>
+          <h3>Detected lesions</h3>
+          <div class="table-wrap"><table id="lesionTable">
+            <thead><tr><th>#</th><th>Ø mm</th><th>Volume mL</th><th>Size</th><th>Centre (z,y,x)</th><th>Mean conf.</th><th>Max conf.</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p id="noLesions" class="hint hidden">No tumor lesion detected.</p>
+        </div>
+        <div>
+          <h3>Threshold sensitivity &amp; confidence</h3>
+          <label class="slider-row">
+            <span>Recompute tumor mask at probability ≥ <b id="thrVal">argmax</b></span>
+            <input type="range" id="thrSlider" min="0.10" max="0.90" step="0.05" value="0.50" />
+          </label>
+          <button type="button" id="thrApply" class="btn secondary small">Apply threshold</button>
+          <div id="thrTableWrap" class="table-wrap"></div>
+          <p id="timingsLine" class="hint"></p>
+        </div>
+      </div>
+
+      <h3>Slice explorer — reconstructed volume</h3>
+      <div class="slice-controls">
+        <label>Slice z
+          <input type="range" id="zSlider" min="0" max="10" value="0" />
+          <b id="zVal">0</b>
+        </label>
+        <button type="button" id="jumpLesion" class="btn secondary small">Jump to largest lesion</button>
+        <button type="button" id="gradcamBtn" class="btn secondary small">Compute Grad-CAM</button>
+        <span id="gradcamState" class="hint"></span>
+      </div>
+      <div class="slice-grid" id="sliceGrid">
+        <figure><img id="slCt" alt="CT" /><figcaption>CT</figcaption></figure>
+        <figure><img id="slStage1" alt="Stage 1 liver probability" /><figcaption>Stage-1 liver probability</figcaption></figure>
+        <figure><img id="slLiver" alt="Stage 2 liver probability" /><figcaption>Liver probability (Stage 2)</figcaption></figure>
+        <figure><img id="slProb" alt="Tumor probability heatmap" /><figcaption>Tumor probability heatmap</figcaption></figure>
+        <figure><img id="slPred" alt="Final prediction overlay" /><figcaption>Prediction (liver / tumor)</figcaption></figure>
+        <figure id="gtFigure"><img id="slGt" alt="Ground truth overlay" /><figcaption>Ground truth (liver / tumor)</figcaption></figure>
+        <figure id="diffFigure"><img id="slDiff" alt="Prediction versus ground truth" /><figcaption>Pred vs GT — <span class="lg tp">match</span> <span class="lg fp">FP</span> <span class="lg fn">missed</span></figcaption></figure>
+        <figure><img id="slUnc" alt="Uncertainty map" /><figcaption>Uncertainty (entropy)</figcaption></figure>
+        <figure id="gradcamFig" class="hidden"><img id="slGradcam" alt="Grad-CAM" /><figcaption>Tumor Grad-CAM (best patch)</figcaption></figure>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      Model: Stage-1 3D U-Net (liver localizer) → Stage-2 ACET-Net seed 44.
+      Reference metrics are computed when an aligned mask is supplied. Research demonstration
+      only — not a medical device.
+    </p>
+  </section>
+</main>
+
+<script src="/assets/app.js?v=2026-12-14-review3"></script>
+</body>
+</html>

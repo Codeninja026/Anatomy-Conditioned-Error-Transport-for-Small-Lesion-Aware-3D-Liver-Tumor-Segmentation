@@ -1,0 +1,21 @@
+services:
+  webapp:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+      # CPU-only machines: TORCH_THREADS=4 speeds/slows thread usage as needed.
+      # - TORCH_THREADS=4
+    volumes:
+      - ./jobs:/app/jobs
+    # GPU passthrough (Linux + nvidia-container-toolkit). On Windows Docker
+    # Desktop/WSL2, CUDA works via the WSL2 backend without this block.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
