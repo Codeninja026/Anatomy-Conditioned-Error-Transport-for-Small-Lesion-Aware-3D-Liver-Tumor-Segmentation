@@ -5,7 +5,6 @@
 \usepackage{setspace}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage{cite,url}
-\usepackage{placeins}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
 \providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
@@ -13,11 +12,17 @@
 \setstretch{1.15}
 \setlength{\tabcolsep}{3pt}
 \setlength{\emergencystretch}{2em}
-\renewcommand{\topfraction}{.90}
+\raggedbottom
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.93}
 \renewcommand{\bottomfraction}{.85}
-\renewcommand{\textfraction}{.08}
-\renewcommand{\floatpagefraction}{.80}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \newsavebox{\tablebox}
 \newcommand{\FitTable}[1]{\sbox{\tablebox}{\small #1}\ifdim\wd\tablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi}
 \input{links.tex}
@@ -93,7 +98,6 @@ The residual blocks use $3\times3\times3$ convolutions, instance normalization, 
   \caption{ACET-Net architecture (a) and one anatomy-conditioned error-transport cell (b). The four cells use encoder and decoder features. The final readout also incorporates the multiscale discrepancy feature. The diagram is schematic.}
   \label{fig:architecture}
 \end{figure}
-\FloatBarrier
 
 At level $l$, let $E_l$ be the encoder feature and $D_l$ the matched decoder feature. Learned $1\times1\times1$ projections produce scalar fields
 \begin{equation}
@@ -159,7 +163,6 @@ Figure~\ref{fig:workflow} summarizes Stage 2 inference. Complete volumes were pr
   \caption{CT-to-volume inference workflow. Standardized CT patches are processed by ACET-Net and blended with Gaussian weights before the final label map is scored. Reference labels are used for evaluation and training supervision, not as inputs during held-out inference.}
   \label{fig:workflow}
 \end{figure}
-\FloatBarrier
 
 For the focal term, $TP_s$, $FP_s$, and $FN_s$ are sums formed with the tumor softmax probability and binary tumor target. With $\epsilon=10^{-5}$, the implementation uses
 \begin{align}
@@ -200,7 +203,6 @@ Table~\ref{tab:primary} reports the primary no-TTA results. Full ACET-Net reache
   \label{tab:primary}
   \input{generated/primary.tex}
 \end{table}
-\FloatBarrier
 
 Figure~\ref{fig:dice} displays each seed separately. The anatomy-off variant had higher mean pooled tumor Dice on LiTS and 3DIRCADb, with values of 0.746 and 0.667. Its LiTS seed spread was smaller than that of the full model. Verification-off was close to the full model in mean Dice, at 0.741 on LiTS and 0.639 externally. The external points show appreciable variation for all three variants.
 
@@ -210,7 +212,6 @@ Figure~\ref{fig:dice} displays each seed separately. The anatomy-off variant had
   \caption{Pooled tumor Dice for each seed under no TTA. Dots are individual seeds and bars show the mean and sample SD. The external panel excludes the matching LiTS scan.}
   \label{fig:dice}
 \end{figure}
-\FloatBarrier
 
 The precision--recall view in Figure~\ref{fig:pr} shows the same seeds as paired operating points. On LiTS, full-model recall ranged from about 0.728 to 0.740 while precision ranged from about 0.679 to 0.815. Anatomy-off had higher mean precision with slightly lower mean recall on both cohorts. The plot does not establish that the gate caused a specific type of false positive.
 
@@ -220,7 +221,6 @@ The precision--recall view in Figure~\ref{fig:pr} shows the same seeds as paired
   \caption{Tumor precision and recall for the no-TTA seed-level results. Circles represent seeds and crosses represent variant means. Each panel uses its own axis range to reveal the within-cohort spread.}
   \label{fig:pr}
 \end{figure}
-\FloatBarrier
 
 \subsection{Matched CT examples}
 Figure~\ref{fig:scans} presents three saved seed-44 LiTS slices, with the reference and all three variants aligned in each row. The cases were chosen to show available variation in reference-lesion size. Each slice was selected by maximum reference tumor area. The annotated diameter is the largest reference component's equivalent-sphere diameter in the full 3D volume. The figure metadata uses 6-connected components, while the quantitative size analysis uses 18-connected components. These examples illustrate local predictions and do not form a random patient sample. Volume-level comparisons use all evaluated cases.
@@ -231,7 +231,6 @@ Figure~\ref{fig:scans} presents three saved seed-44 LiTS slices, with the refere
   \caption{Matched seed-44 LiTS slices, arranged in three contiguous rows. Patient IDs and largest 3D reference-lesion equivalent-sphere diameters are shown in the CT column. The scale bars use the saved in-plane spacing and are labelled separately. Teal indicates liver and amber indicates tumor. Thin white circles locate the reference tumor in the first two rows.}
   \label{fig:scans}
 \end{figure}
-\FloatBarrier
 
 \subsection{Component comparisons}
 Table~\ref{tab:bootstrap} gives paired patient-bootstrap intervals for the difference in pooled tumor Dice. The point estimates are the mean of the five seed-paired differences. All four intervals include zero. The results leave the direction and size of a component benefit uncertain under this split. They do not demonstrate equivalence between variants.
@@ -242,7 +241,6 @@ Table~\ref{tab:bootstrap} gives paired patient-bootstrap intervals for the diffe
   \label{tab:bootstrap}
   \FitTable{\input{generated/bootstrap.tex}}
 \end{table}
-\FloatBarrier
 
 The anatomy-off comparison removes both skip modulation and the final tumor-logit prior, so it cannot isolate either route. Verification-off retains the anatomy routes and removes the learned acceptance scale. All variants retain anatomy-head supervision. A future factorial comparison could separate these effects.
 
@@ -255,7 +253,6 @@ The full-model patient-macro tumor Dice was $0.508\pm0.027$ on LiTS and $0.480\p
   \label{tab:macro}
   \FitTable{\input{generated/macro.tex}}
 \end{table}
-\FloatBarrier
 
 Surface summaries in Table~\ref{tab:surface} show a large gap between mean and median ASD. Full-model LiTS ASD averaged $27.54\pm5.60$ mm across case means and $6.54\pm2.12$ mm across case medians. The external values were $15.46\pm1.56$ and $3.57\pm0.68$ mm. The gap in Figure~\ref{fig:surface} indicates sensitivity to large defined distances. Cases with an empty predicted or reference surface are excluded from these distance summaries, and their counts are recorded in the per-seed data.
 
@@ -265,7 +262,6 @@ Surface summaries in Table~\ref{tab:surface} show a large gap between mean and m
   \label{tab:surface}
   \FitTable{\input{generated/surface.tex}}
 \end{table}
-\FloatBarrier
 
 \begin{figure}[!htbp]
   \centering
@@ -273,7 +269,6 @@ Surface summaries in Table~\ref{tab:surface} show a large gap between mean and m
   \caption{Tumor ASD across variants. Circles summarize the case mean and squares the case median. Whiskers show SD across seeds. Each panel uses its own vertical range.}
   \label{fig:surface}
 \end{figure}
-\FloatBarrier
 
 \subsection{Lesion size}
 Table~\ref{tab:lesions} reports reference-component detection and local Dice for the full model. On LiTS, the 74 lesions below 15 mm had detection recall $0.786\pm0.020$ and local Dice $0.566\pm0.015$. For the 24 medium lesions, these values were $0.958\pm0.029$ and $0.782\pm0.013$. The external small-lesion values were $0.806\pm0.028$ and $0.522\pm0.022$. The large groups contained only six LiTS and five external lesions.
@@ -284,7 +279,6 @@ Table~\ref{tab:lesions} reports reference-component detection and local Dice for
   \label{tab:lesions}
   \FitTable{\input{generated/lesions.tex}}
 \end{table}
-\FloatBarrier
 
 Figure~\ref{fig:lesions} includes both ablations. The small-lesion local Dice values were similar across variants, and neither component consistently improved the small-lesion measures. Detection requires only one overlapping voxel, which helps explain why detection recall can be higher than local Dice.
 
@@ -294,7 +288,6 @@ Figure~\ref{fig:lesions} includes both ablations. The small-lesion local Dice va
   \caption{No-TTA lesion detection recall and local Dice by equivalent-sphere diameter. Points and whiskers show mean and SD across seeds. The large-lesion bands contain six LiTS and five external reference components.}
   \label{fig:lesions}
 \end{figure}
-\FloatBarrier
 
 The archived under-8-mm analysis can also be inspected through the exported count field. Figure~\ref{fig:under8} shows the fraction of entries with a positive \texttt{intersection\_voxels} value. The current export code counts predictions inside a reference bounding box, which can include voxels outside the reference component. Individual hit flags also have documented inconsistencies. We therefore treat this plot as an exploratory box-positive proxy. A corrected export of true component intersections is needed for a definitive under-8-mm detection estimate.
 
@@ -304,7 +297,6 @@ The archived under-8-mm analysis can also be inspected through the exported coun
   \caption{Exploratory under-8-mm box-positive proxy from the archived no-TTA detail records. Dots are seeds and bars summarize mean and SD. This proxy can count a prediction elsewhere in the component bounding box.}
   \label{fig:under8}
 \end{figure}
-\FloatBarrier
 
 \subsection{Test-time augmentation and duplicate sensitivity}
 Four-view TTA increased the mean pooled tumor Dice for all variants in both cohorts. Full ACET-Net rose from 0.737 to 0.750 on LiTS and from 0.639 to 0.663 externally. Figure~\ref{fig:tta} and Table~\ref{tab:tta} show the secondary condition separately. The additional views require more forward passes.
@@ -315,7 +307,6 @@ Four-view TTA increased the mean pooled tumor Dice for all variants in both coho
   \label{tab:tta}
   \FitTable{\input{generated/tta.tex}}
 \end{table}
-\FloatBarrier
 
 \begin{figure}[!htbp]
   \centering
@@ -323,7 +314,6 @@ Four-view TTA increased the mean pooled tumor Dice for all variants in both coho
   \caption{Mean pooled tumor Dice with and without TTA. Whiskers show SD across five seeds. Lines connect the two inference conditions for each variant.}
   \label{fig:tta}
 \end{figure}
-\FloatBarrier
 
 The matching external case contained 57,986 reference tumor voxels. Including it reduced the full-model external no-TTA pooled Dice from 0.639 to 0.587. Table~\ref{tab:external} reports all 20 evaluated cases for each variant. The sensitivity to this one case illustrates how large lesions affect pooled scores.
 
@@ -333,7 +323,6 @@ The matching external case contained 57,986 reference tumor voxels. Including it
   \label{tab:external}
   \FitTable{\input{generated/external_all.tex}}
 \end{table}
-\FloatBarrier
 
 \subsection{Training and computational cost}
 Figure~\ref{fig:training} shows the smoothed validation selection scores from the 20-epoch histories. Scores rose rapidly early in training and approached a narrower range later. The curves describe the checkpoint criterion used in this study. The five runs per variant shared a fixed data split, and the plotted spread reflects variation across training seeds.
@@ -344,7 +333,6 @@ Figure~\ref{fig:training} shows the smoothed validation selection scores from th
   \caption{Smoothed validation selection score by epoch. Lines show the mean across five seeds and shaded regions show sample SD. Checkpoints were selected individually using the validation score.}
   \label{fig:training}
 \end{figure}
-\FloatBarrier
 
 Table~\ref{tab:efficiency} summarizes patch-forward benchmarks on a Tesla T4 for a $1\times1\times32\times128\times128$ input. The model has 27.7 million parameters in all variants. The measured full-model forward time averaged 290.3 ms per patch across seeds, with peak allocated GPU memory about 0.984 GiB. The profiler estimate covers supported operators and may omit attention or elementwise operations. It does not measure end-to-end volume latency.
 
@@ -354,7 +342,6 @@ Table~\ref{tab:efficiency} summarizes patch-forward benchmarks on a Tesla T4 for
   \label{tab:efficiency}
   \FitTable{\input{generated/efficiency.tex}}
 \end{table}
-\FloatBarrier
 
 \section{Discussion}
 \subsection{Why the complete model is the reference}
