@@ -4,7 +4,8 @@ Stage-1 predictions create the boxes. Ground-truth masks are used only for the
 post-hoc coverage audit and never for crop generation or threshold selection.
 """
 from __future__ import annotations
-import argparse, json, math, shutil
+import argparse, json, math
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import numpy as np
 import torch
@@ -53,13 +54,15 @@ def main():
     stage_run = Path(a.stage1_run); cfg = Config.load(stage_run / "config.json"); patients = discover_lits(Path(a.data_root)); splits = make_splits(patients, cfg.split_seed, cfg.train_patients, cfg.val_patients, cfg.test_patients)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu"); model = get_model(1, cfg.base_channels, cfg.architecture, cfg.cerc_mode, cfg.dropout, cfg.cerc_dropout).to(device); model.set_correction_scale(1.0); load_checkpoint(stage_run / "checkpoints" / "best.pt", model, device=device); model.eval()
     patch_size = (cfg.patch_depth, cfg.patch_height, cfg.patch_width); boxes = {}; audits = {}
-    for split_index, split in enumerate(splits):
-        cache = Path(cfg.cache_root) if split_index < 2 else Path("cache/eval_lits_cache")
-        if split_index == 2: shutil.rmtree(cache, ignore_errors=True)
-        prepare_cache(split, cache, 256, cfg.target_z_spacing)
-        for patient in tqdm(split, desc=("train", "val", "test")[split_index]):
-            box, audit = predict_patient(model, patient, patch_size, cache, cfg, device, a.threshold, a.pad_mm); boxes[patient.patient_id] = box; audits[patient.patient_id] = audit
-        if split_index == 2: shutil.rmtree(cache, ignore_errors=True)
+    # Test ROIs use a temporary cache so an existing evaluation cache is preserved.
+    with TemporaryDirectory(prefix="acet_roi_eval_") as temporary_cache:
+        for split_index, split in enumerate(splits):
+            cache = Path(cfg.cache_root) if split_index < 2 else Path(temporary_cache)
+            prepare_cache(split, cache, 256, cfg.target_z_spacing)
+            for patient in tqdm(split, desc=("train", "val", "test")[split_index]):
+                box, audit = predict_patient(model, patient, patch_size, cache, cfg, device, a.threshold, a.pad_mm)
+                boxes[patient.patient_id] = box
+                audits[patient.patient_id] = audit
     output = {"boxes": boxes, "audit": audits, "threshold": a.threshold, "pad_mm": a.pad_mm, "stage1_checkpoint": str(stage_run / "checkpoints" / "best.pt")}
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(output, indent=2), encoding="utf-8"); print(json.dumps({"patients": len(boxes), "minimum_coverage": min(v["coverage"] for v in audits.values() if v["coverage"] is not None), "out": str(out)}, indent=2))
 

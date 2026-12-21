@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{cite,url}
+\usepackage{placeins}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\graphicspath{{figures/}}
+\setstretch{1.15}
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\newsavebox{\tablebox}
+\newcommand{\FitTable}[1]{\sbox{\tablebox}{\small #1}\ifdim\wd\tablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi}
+\input{links.tex}
+
+\title{Anatomy-Conditioned Error Transport for 3D Liver Tumor Segmentation}
+\author{Author information to be completed}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Liver tumor segmentation requires local detail and volumetric context, particularly for small lesions. We present ACET-Net, a residual 3D encoder--decoder whose skip connections transport signed disagreement between projected encoder and decoder features. A learned liver plausibility field modulates this disagreement, and a verification score scales the proposed feature update. We examined the full model and two component ablations across five training seeds on a fixed LiTS patient split. The primary evaluation used full-volume Stage 2 reconstruction without test-time augmentation (TTA). On 20 held-out LiTS patients, full ACET-Net achieved pooled tumor Dice $0.737\pm0.030$, precision $0.741\pm0.058$, recall $0.735\pm0.005$, and liver Dice $0.952\pm0.002$ across seeds. On 19 analysed 3DIRCADb cases, tumor Dice was $0.639\pm0.035$ after excluding one scan matching a LiTS test case from the 20 evaluated cases. Anatomy-off obtained tumor Dice $0.746\pm0.008$ on LiTS and $0.667\pm0.025$ externally. Verification-off obtained $0.741\pm0.017$ and $0.639\pm0.040$, respectively. Paired patient resampling showed substantial uncertainty in the differences. Small lesions had lower local Dice than medium lesions in both cohorts. These findings characterize the proposed mechanism and its limitations. The study does not establish an advantage for either component under this protocol.
+\end{abstract}
+\noindent\textbf{Keywords.}
+Liver tumor segmentation, 3D U-Net, anatomical prior, skip connections, ablation, LiTS.
+
+
+\section{Introduction}
+Liver and tumor delineation in computed tomography (CT) requires a model to represent structures at markedly different scales. The liver supplies spatial context, while a tumor may occupy a small fraction of the organ and have limited contrast against adjacent tissue. Lesions vary in shape, appearance, and extent across slices. The Liver Tumor Segmentation Benchmark (LiTS) provides a setting in which to examine both organ delineation and the more difficult tumor task \cite{bilic2023}.
+
+A volumetric model must preserve fine evidence while integrating context across slices. U-Net combines high-resolution encoder features with a decoder through skip connections \cite{ronneberger2015}. Its 3D extension processes volumetric neighborhoods \cite{cicek2016}. These connections help recover spatial detail lost during downsampling, but the combination of local and contextual features also leaves open how the network should handle disagreement between the two representations.
+
+Organ localization provides another source of context. Cascaded liver and lesion networks restrict the search region \cite{christ2016}, and hybrid designs combine information from individual slices and the volume \cite{li2018}. A liver prediction can guide tumor analysis, although its errors can affect subsequent decisions. The relevant design question is how to use anatomy as a soft signal while retaining access to local features.
+
+The distinction between a small lesion and surrounding tissue is also a
+measurement problem. A pooled overlap score gives more weight to large tumor
+volumes, while a patient mean gives each defined case equal weight. Lesion
+size and surface distance reveal different failure modes. We therefore report
+these views together and state how empty masks and the known cohort overlap
+are handled \cite{taha2015,bilic2023}.
+
+We investigate an anatomy-conditioned error-transport network (ACET-Net) that explicitly forms a signed difference between projected encoder and decoder features. A learned liver field modulates that difference. Separate paths process its positive and negative parts, and a verification score scales the proposed feature correction. The score measures a change in projected disagreement. Its value does not establish segmentation correctness.
+
+We evaluate the complete mechanism and two ablations across five training seeds on a fixed LiTS split and on a separate 3DIRCADb evaluation. We examine voxel-pooled and patient-macro overlap, lesion-size results, surface distances, and matched CT examples. The complete model is the reference because it contains the mechanism being studied. The ablations provide the evidence for judging each component. Several results favor an ablation, so the study does not establish superiority of the full model.
+
+\section{Related Work}
+\subsection{Volumetric liver and tumor segmentation}
+The original U-Net introduced a contracting path and a corresponding expanding path with feature transfer at matching resolutions \cite{ronneberger2015}. 3D U-Net extends the design to volumetric operations \cite{cicek2016}, while V-Net uses a volumetric network and an overlap-based objective \cite{milletari2016}. These approaches provide a foundation for learning spatial context across slices. Their training and inference settings remain important when comparing results across studies.
+
+Christ and colleagues used cascaded fully convolutional networks to segment the liver and lesions in CT \cite{christ2016}. H-DenseUNet combines a 2D representation with a 3D counterpart for volumetric context \cite{li2018}. RA-UNet integrates residual attention-aware processing in a liver and tumor segmentation pipeline \cite{jin2020}. Together, these studies illustrate different ways to focus computation and combine spatial information.
+
+\subsection{Feature modulation and evaluation}
+Attention U-Net learns gates that modulate skip features using contextual information \cite{oktay2018}. Squeeze-and-excitation recalibrates channels \cite{hu2018}, and self-attention combines information across positions \cite{vaswani2017}. ACET-Net uses a learned anatomy field to modulate a signed difference between two projected features. It then compares that difference before and after a candidate correction. The evaluated network retains channel recalibration and bottleneck self-attention in both ablations.
+
+The choice of loss and metric also shapes the interpretation of small lesions. Focal Tversky loss provides a way to weight false-positive and false-negative contributions \cite{abraham2019}. Overlap and distance metrics describe different properties of a segmentation, and their aggregation matters \cite{taha2015}. LiTS and 3DIRCADb provide complementary evaluation settings, although published LiTS descriptions include material from 3DIRCADb \cite{bilic2023,ircad}. We therefore screen for matching data and report the known overlap.
+
+These approaches use attention to select features or combine information
+across positions. In ACET-Net the signed difference keeps the direction of
+the disagreement between projected features. The anatomy field scales that
+difference and the verification term compares the projected disagreement
+before and after a candidate update. Both component ablations retain the
+other network blocks, which makes their results useful for studying these
+specific choices under the same protocol.
+
+Song and colleagues used a two-stage 3D approach with multiscale attention and residual modules, reporting tumor Dice of 0.729 on LiTS and 0.712 on 3DIRCADb \cite{song2025}. Their data allocation and evaluation procedure differ from ours. These results provide context for the present design and require matched protocols for a direct comparison.
+
+\section{Methods}
+\subsection{Cohorts and preprocessing}
+The 131 labelled LiTS training volumes were split by patient using seed 42 into 83 training, 28 validation, and 20 held-out test cases. The split was shared by all runs. Training and validation were used for fitting and checkpoint selection, respectively. The LiTS test cases were reserved for evaluation. This is an internal split of the public training collection and is distinct from the official LiTS challenge test set \cite{bilic2023}.
+
+The 20 cases in 3DIRCADb-01 were evaluated without using that cohort for model fitting, checkpoint selection, or threshold tuning. An exact-match screen of the local preprocessed labels identified 3DIRCADb-1.12 as matching LiTS-039, a held-out LiTS case, after an axis swap and flip. The corresponding normalized images had correlation approximately 1.0. The primary external analysis therefore excludes that case and includes 19 cases. Results for all 20 are reported as a sensitivity analysis. LiTS has included public 3DIRCADb material \cite{bilic2023}, so an exact-match screen cannot establish complete patient independence across the collections.
+
+CT intensities were clipped to $[-100,250]$ Hounsfield units and mapped linearly to $[0,1]$. In-plane dimensions were resized to $256\times256$ and the through-plane spacing was resampled to 1.5 mm. Images used linear interpolation and labels used nearest-neighbor interpolation. The three output labels were background, liver, and tumor. The anatomy supervision target combined liver and tumor.
+
+\subsection{Network and component variants}
+Figure~\ref{fig:architecture} shows the residual 3D encoder--decoder and one ACET cell. Four encoder blocks use 32, 64, 128, and 256 channels. Three max-pooling operations reduce resolution before the coarsest encoder block. A 512-channel residual bottleneck applies squeeze-and-excitation and one eight-head transformer layer. The decoder uses transposed convolutions, spatial matching where necessary, and residual blocks. Each of four skip connections contains an ACET cell. The coarsest transposed-convolution output is matched to the corresponding encoder size.
+
+The residual blocks use $3\times3\times3$ convolutions, instance normalization, and SiLU activations. The four signed discrepancy maps are projected to the finest resolution and averaged into an error feature. A high-resolution residual refinement block combines that feature with the final decoder representation to produce three logits. The model has 27,716,655 parameters at the evaluated width.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.98\textwidth,height=.74\textheight,keepaspectratio]{09_combined_architecture_plus_acet_cell.pdf}
+  \caption{ACET-Net architecture (a) and one anatomy-conditioned error-transport cell (b). The four cells use encoder and decoder features. The final readout also incorporates the multiscale discrepancy feature. The diagram is schematic.}
+  \label{fig:architecture}
+\end{figure}
+\FloatBarrier
+
+At level $l$, let $E_l$ be the encoder feature and $D_l$ the matched decoder feature. Learned $1\times1\times1$ projections produce scalar fields
+\begin{equation}
+  a_l=\sigma(W_l^E*E_l),\qquad h_l=\sigma(W_l^D*D_l),\qquad d_l=a_l-h_l .
+\end{equation}
+Here $\sigma$ is the sigmoid and $*$ denotes convolution. A coarser discrepancy is added through a learned gain
+\begin{equation}
+  \delta_l=d_l+\sigma(g_l)\mathcal{U}(\delta_{l+1}),
+  \label{eq:delta}
+\end{equation}
+where $\mathcal{U}$ denotes trilinear interpolation. The coarsest level omits the memory term. The sign records the direction of disagreement between the two projected fields.
+
+An anatomy head takes the concatenated encoder and decoder features. Its logit $q_l$ includes an optional interpolated coarser logit,
+\begin{equation}
+  q_l=f_l^{A}([E_l,D_l])+\sigma(b_l)\mathcal{U}(q_{l+1}),\qquad
+  p_l=\sigma(q_l).
+\end{equation}
+The full model uses $z_l=p_l\odot\delta_l$ for transport. The positive and negative parts $z_l^+=\max(z_l,0)$ and $z_l^-=\max(-z_l,0)$ enter separate learned paths,
+\begin{equation}
+  r_l=\tanh\!\left(T_l^+(z_l^+)-T_l^-(z_l^-)\right).
+\end{equation}
+The paths use pointwise convolutions, group normalization, and SiLU. At inference, the bounded correction forms a candidate $E_l^c=E_l+r_l$. During training, a spatial dropout mask shared across channels can rescale the correction. The network also applies a training-time correction scale to the skip update and the multiscale error feature.
+
+The verifier projects the candidate using the same encoder projection. The candidate discrepancy uses the same decoder hypothesis and coarser context,
+\begin{align}
+  d_l^c &= \sigma(W_l^E*E_l^c)-h_l,\\
+  \delta_l^c &= d_l^c+\sigma(g_l)\mathcal{U}(\delta_{l+1}).
+\end{align}
+The coarsest level again omits the context term. Its acceptance field is
+\begin{align}
+  I_l &= |\delta_l|-|\delta_l^c|,\\
+  \gamma_l &= \sigma\!\left(\frac{I_l}{\max(\tau_l,0.05)}\right),\\
+  \widetilde E_l &= E_l+\gamma_l\odot r_l .
+  \label{eq:verify}
+\end{align}
+The temperature $\tau_l$ is learned. The score estimates a reduction in projected disagreement and does not directly measure segmentation correctness. A sigmoid provides a continuous update scale.
+
+The finest anatomy logit also supplies a detached, bounded prior for the tumor readout. With $s_2$ the tumor logit from the refinement head,
+\begin{align}
+  u_0 &= \operatorname{clip}\big(\operatorname{stopgrad}(\sigma(q_0/0.75)),0.05,1\big),\\
+  \widehat s_2 &= s_2+0.35\log(u_0).
+\end{align}
+This adjustment precedes the three-class softmax. Auxiliary supervision trains the anatomy heads.
+
+The full model enables both anatomy modulation and verification. Anatomy-off bypasses modulation in the skip cells and the final tumor-logit prior. The anatomy heads and their auxiliary supervision remain in the network. Verification-off sets $\gamma_l=1$ while retaining anatomy modulation and the readout prior. The three variants retain the same parameter count. The anatomy comparison therefore measures the combined effect of the two anatomy-dependent routes.
+
+\subsection{Training and inference}
+The Stage 2 runs used ROI information from a separate Stage 1 liver localizer to focus training patches. The localizer was a plain 3D U-Net trained on the liver-plus-tumor union with a binary objective. A full-volume safety stream also supplied training patches. Stage 1 was not applied during the reported test inference.
+
+Stage 2 used $32\times128\times128$ voxel patches and batch size 2. Training sampling favored tumor instances and the liver boundary, with a uniform component. Within the lesion stream, the intended small, medium, and large group weights were 0.65, 0.25, and 0.10, renormalized over groups present in the patient. Spatial jitter, in-plane flips, intensity changes, and noise were used during training. The saved configurations record mixed precision and up to 64 ROI-stream patches per patient. Actual patch counts can vary after duplicate starts are removed.
+
+The standard objective combined multiclass soft Dice, weighted cross-entropy, tumor-focused focal Tversky loss, boundary-focused cross-entropy, deep supervision, and anatomy supervision \cite{abraham2019}. Cross-entropy class weights were $(0.05,0.25,1.0)$ for background, liver, and tumor. The focal Tversky term used false-positive and false-negative weights 0.40 and 0.60, exponent 0.75, and overall weight 0.5. Boundary cross-entropy used a morphological tumor boundary and weight 0.20. Four auxiliary segmentation losses used relative weights $0.1,0.2,0.3,0.4$ multiplied by 0.1. Mean binary cross-entropy on the four anatomy logits used the nearest-resampled union target and weight 0.1.
+
+Each variant was trained for 20 epochs with seeds 44--48. AdamW used learning rate $2\times10^{-4}$, weight decay $10^{-4}$, and optimizer epsilon $10^{-4}$. A five-epoch learning-rate warm-up preceded cosine decay toward $10^{-6}$. The correction scale also increased over the first five epochs. The validation score combined tumor Dice, precision, recall, IoU, and liver Dice with weights $0.45,0.15,0.15,0.10,0.15$. The checkpoint criterion smoothed the most recent three scores with weights $0.5,0.3,0.2$, normalized when fewer scores were available. The highest validation-selected checkpoint was used for evaluation.
+
+The saved full-model configurations leave validation batch size unspecified. The ablation configurations record 2. The archived runs used two data-loading workers in the inspected configurations. Resumed checkpoints do not preserve all random-number-generator state, which limits exact bitwise reproduction.
+
+Figure~\ref{fig:workflow} summarizes Stage 2 inference. Complete volumes were processed in patches with half-patch strides. Gaussian weights blended the softmax probabilities, and voxelwise argmax produced the final label map. No threshold was tuned on either test cohort. The primary condition used no TTA. Secondary TTA averaged predictions from the identity and the two in-plane flips and their combination after reversing the transforms.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.78\textwidth,height=.74\textheight,keepaspectratio]{08_workflow_ct_to_volume_flow.pdf}
+  \caption{CT-to-volume inference workflow. Standardized CT patches are processed by ACET-Net and blended with Gaussian weights before the final label map is scored. Reference labels are used for evaluation and training supervision, not as inputs during held-out inference.}
+  \label{fig:workflow}
+\end{figure}
+\FloatBarrier
+
+For the focal term, $TP_s$, $FP_s$, and $FN_s$ are sums formed with the tumor softmax probability and binary tumor target. With $\epsilon=10^{-5}$, the implementation uses
+\begin{align}
+  T &= \frac{TP_s+\epsilon}{TP_s+0.4FP_s+0.6FN_s+\epsilon},\\
+  \mathcal{L}_{\mathrm{FT}} &= \max(1-T,10^{-4})^{0.75}.
+\end{align}
+The multiclass soft Dice loss averages the three classwise Dice losses after summing over the batch and spatial dimensions.
+
+\subsection{Metrics and statistical analysis}
+For each seed, cohort, and class, we summed true-positive, false-positive, and false-negative voxel counts across analysed patients. With totals $TP$, $FP$, and $FN$, we computed
+\begin{equation}
+\begin{aligned}
+ \mathrm{Dice} &= \frac{2TP}{2TP+FP+FN}, &
+ \mathrm{Prec.} &= \frac{TP}{TP+FP},\\
+ \mathrm{Recall} &= \frac{TP}{TP+FN}, &
+ \mathrm{IoU} &= \frac{TP}{TP+FP+FN},\\
+ \mathrm{RVD} &= \frac{FP-FN}{TP+FN}. &&
+\end{aligned}
+\end{equation}
+Reported means and sample standard deviations (SDs) summarize the five seed-level values. For values $x_i$, the SD is $s=\sqrt{\sum_{i=1}^{5}(x_i-\bar{x})^2/4}$. The liver class here is label 1, excluding tumor label 2. Patient-macro Dice averages defined patient Dice values within each seed and is reported separately. Pooled Dice weights patients through their voxel counts.
+
+Average surface distance (ASD) and the 95th percentile of symmetric surface distances (HD95) were computed in millimetres where both surfaces were defined. The implementation concatenates the two directed sets of nearest-surface distances and takes their mean or 95th percentile. We summarize their case means and medians within each seed, then report mean and SD across seeds. Empty surfaces have undefined distances and are excluded from these summaries. A completely missed tumor can therefore disappear from the surface summary, while a distant false-positive region can increase a defined distance.
+
+Lesions were 18-connected components of the reference tumor mask. For a component of volume $V$ in cubic millimetres, its equivalent-sphere diameter was
+\begin{equation}
+  d=\left(\frac{6V}{\pi}\right)^{1/3}.
+\end{equation} Equivalent-sphere diameter defined the bands below 15 mm, 15--40 mm, and above 40 mm. A lesion was detected when a predicted tumor voxel intersected the reference component. Local Dice was computed in the component's tight bounding box, including predicted voxels in that box. Band summaries weight each reference lesion equally.
+
+To assess sensitivity to patient composition, we resampled patients with replacement 5,000 times using a common draw across variants and seeds. For each draw, we computed pooled Dice for each fixed seed and averaged the ablation-minus-full differences. The 2.5th and 97.5th percentiles define the reported intervals. These intervals condition on the five trained instances of each variant and do not estimate uncertainty from retraining on a different split.
+
+\section{Results}
+\subsection{Primary full-volume performance}
+Table~\ref{tab:primary} reports the primary no-TTA results. Full ACET-Net reached pooled tumor Dice $0.737\pm0.030$ on LiTS and $0.639\pm0.035$ on the 19 analysed 3DIRCADb cases. The corresponding liver Dice values were $0.952\pm0.002$ and $0.937\pm0.003$. Tumor precision varied more across seeds than recall on both cohorts.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Primary no-TTA results. Tumor metrics and liver Dice are voxel pooled within each seed and summarized as mean $\pm$ sample SD over five seeds. LiTS contains 20 held-out cases and 3DIRCADb contains 19 analysed cases.}
+  \label{tab:primary}
+  \input{generated/primary.tex}
+\end{table}
+\FloatBarrier
+
+Figure~\ref{fig:dice} displays each seed separately. The anatomy-off variant had higher mean pooled tumor Dice on LiTS and 3DIRCADb, with values of 0.746 and 0.667. Its LiTS seed spread was smaller than that of the full model. Verification-off was close to the full model in mean Dice, at 0.741 on LiTS and 0.639 externally. The external points show appreciable variation for all three variants.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.74\textheight,keepaspectratio]{seed_dice.pdf}
+  \caption{Pooled tumor Dice for each seed under no TTA. Dots are individual seeds and bars show the mean and sample SD. The external panel excludes the matching LiTS scan.}
+  \label{fig:dice}
+\end{figure}
+\FloatBarrier
+
+The precision--recall view in Figure~\ref{fig:pr} shows the same seeds as paired operating points. On LiTS, full-model recall ranged from about 0.728 to 0.740 while precision ranged from about 0.679 to 0.815. Anatomy-off had higher mean precision with slightly lower mean recall on both cohorts. The plot does not establish that the gate caused a specific type of false positive.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.74\textheight,keepaspectratio]{precision_recall.pdf}
+  \caption{Tumor precision and recall for the no-TTA seed-level results. Circles represent seeds and crosses represent variant means. Each panel uses its own axis range to reveal the within-cohort spread.}
+  \label{fig:pr}
+\end{figure}
+\FloatBarrier
+
+\subsection{Matched CT examples}
+Figure~\ref{fig:scans} presents three saved seed-44 LiTS slices, with the reference and all three variants aligned in each row. The cases were chosen to show available variation in reference-lesion size. Each slice was selected by maximum reference tumor area. The annotated diameter is the largest reference component's equivalent-sphere diameter in the full 3D volume. The figure metadata uses 6-connected components, while the quantitative size analysis uses 18-connected components. These examples illustrate local predictions and do not form a random patient sample. Volume-level comparisons use all evaluated cases.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.98\textwidth,height=.74\textheight,keepaspectratio]{scans_cases.pdf}
+  \caption{Matched seed-44 LiTS slices, arranged in three contiguous rows. Patient IDs and largest 3D reference-lesion equivalent-sphere diameters are shown in the CT column. The scale bars use the saved in-plane spacing and are labelled separately. Teal indicates liver and amber indicates tumor. Thin white circles locate the reference tumor in the first two rows.}
+  \label{fig:scans}
+\end{figure}
+\FloatBarrier
+
+\subsection{Component comparisons}
+Table~\ref{tab:bootstrap} gives paired patient-bootstrap intervals for the difference in pooled tumor Dice. The point estimates are the mean of the five seed-paired differences. All four intervals include zero. The results leave the direction and size of a component benefit uncertain under this split. They do not demonstrate equivalence between variants.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Ablation minus full pooled tumor Dice under no TTA. Intervals are paired patient-bootstrap percentiles from 5,000 draws, conditional on the five trained models.}
+  \label{tab:bootstrap}
+  \FitTable{\input{generated/bootstrap.tex}}
+\end{table}
+\FloatBarrier
+
+The anatomy-off comparison removes both skip modulation and the final tumor-logit prior, so it cannot isolate either route. Verification-off retains the anatomy routes and removes the learned acceptance scale. All variants retain anatomy-head supervision. A future factorial comparison could separate these effects.
+
+\subsection{Patient-level and surface behavior}
+The full-model patient-macro tumor Dice was $0.508\pm0.027$ on LiTS and $0.480\pm0.024$ on the analysed external cases. The difference from pooled Dice reflects the aggregation rule and the distribution of patient tumor volumes. Table~\ref{tab:macro} reports both summaries for all variants. Undefined patient Dice values are omitted from the macro mean.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{No-TTA tumor Dice under patient-macro and voxel-pooled aggregation. Values summarize five seeds. The two columns describe different weighting schemes.}
+  \label{tab:macro}
+  \FitTable{\input{generated/macro.tex}}
+\end{table}
+\FloatBarrier
+
+Surface summaries in Table~\ref{tab:surface} show a large gap between mean and median ASD. Full-model LiTS ASD averaged $27.54\pm5.60$ mm across case means and $6.54\pm2.12$ mm across case medians. The external values were $15.46\pm1.56$ and $3.57\pm0.68$ mm. The gap in Figure~\ref{fig:surface} indicates sensitivity to large defined distances. Cases with an empty predicted or reference surface are excluded from these distance summaries, and their counts are recorded in the per-seed data.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Tumor surface distances in mm and signed relative volume difference (RVD) under no TTA. Mean and median refer to defined cases within a seed. Each entry summarizes the resulting five values.}
+  \label{tab:surface}
+  \FitTable{\input{generated/surface.tex}}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.74\textheight,keepaspectratio]{surface.pdf}
+  \caption{Tumor ASD across variants. Circles summarize the case mean and squares the case median. Whiskers show SD across seeds. Each panel uses its own vertical range.}
+  \label{fig:surface}
+\end{figure}
+\FloatBarrier
+
+\subsection{Lesion size}
+Table~\ref{tab:lesions} reports reference-component detection and local Dice for the full model. On LiTS, the 74 lesions below 15 mm had detection recall $0.786\pm0.020$ and local Dice $0.566\pm0.015$. For the 24 medium lesions, these values were $0.958\pm0.029$ and $0.782\pm0.013$. The external small-lesion values were $0.806\pm0.028$ and $0.522\pm0.022$. The large groups contained only six LiTS and five external lesions.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Full ACET-Net lesion-size results under no TTA. Detection and local Dice are averages over reference components in each band, summarized across seeds.}
+  \label{tab:lesions}
+  \FitTable{\input{generated/lesions.tex}}
+\end{table}
+\FloatBarrier
+
+Figure~\ref{fig:lesions} includes both ablations. The small-lesion local Dice values were similar across variants, and neither component consistently improved the small-lesion measures. Detection requires only one overlapping voxel, which helps explain why detection recall can be higher than local Dice.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.88\textwidth,height=.74\textheight,keepaspectratio]{lesion_size.pdf}
+  \caption{No-TTA lesion detection recall and local Dice by equivalent-sphere diameter. Points and whiskers show mean and SD across seeds. The large-lesion bands contain six LiTS and five external reference components.}
+  \label{fig:lesions}
+\end{figure}
+\FloatBarrier
+
+The archived under-8-mm analysis can also be inspected through the exported count field. Figure~\ref{fig:under8} shows the fraction of entries with a positive \texttt{intersection\_voxels} value. The current export code counts predictions inside a reference bounding box, which can include voxels outside the reference component. Individual hit flags also have documented inconsistencies. We therefore treat this plot as an exploratory box-positive proxy. A corrected export of true component intersections is needed for a definitive under-8-mm detection estimate.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.74\textheight,keepaspectratio]{under8_proxy.pdf}
+  \caption{Exploratory under-8-mm box-positive proxy from the archived no-TTA detail records. Dots are seeds and bars summarize mean and SD. This proxy can count a prediction elsewhere in the component bounding box.}
+  \label{fig:under8}
+\end{figure}
+\FloatBarrier
+
+\subsection{Test-time augmentation and duplicate sensitivity}
+Four-view TTA increased the mean pooled tumor Dice for all variants in both cohorts. Full ACET-Net rose from 0.737 to 0.750 on LiTS and from 0.639 to 0.663 externally. Figure~\ref{fig:tta} and Table~\ref{tab:tta} show the secondary condition separately. The additional views require more forward passes.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Pooled tumor Dice under no TTA and four-view TTA. Difference is TTA minus no TTA, paired by seed. Values are mean $\pm$ sample SD.}
+  \label{tab:tta}
+  \FitTable{\input{generated/tta.tex}}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.74\textheight,keepaspectratio]{tta.pdf}
+  \caption{Mean pooled tumor Dice with and without TTA. Whiskers show SD across five seeds. Lines connect the two inference conditions for each variant.}
+  \label{fig:tta}
+\end{figure}
+\FloatBarrier
+
+The matching external case contained 57,986 reference tumor voxels. Including it reduced the full-model external no-TTA pooled Dice from 0.639 to 0.587. Table~\ref{tab:external} reports all 20 evaluated cases for each variant. The sensitivity to this one case illustrates how large lesions affect pooled scores.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{External pooled tumor Dice with all 20 evaluated 3DIRCADb cases, including the matching LiTS scan. The primary 19-case results appear in Tables~\ref{tab:primary} and \ref{tab:tta}.}
+  \label{tab:external}
+  \FitTable{\input{generated/external_all.tex}}
+\end{table}
+\FloatBarrier
+
+\subsection{Training and computational cost}
+Figure~\ref{fig:training} shows the smoothed validation selection scores from the 20-epoch histories. Scores rose rapidly early in training and approached a narrower range later. The curves describe the checkpoint criterion used in this study. The five runs per variant shared a fixed data split, and the plotted spread reflects variation across training seeds.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.76\textwidth,height=.74\textheight,keepaspectratio]{training.pdf}
+  \caption{Smoothed validation selection score by epoch. Lines show the mean across five seeds and shaded regions show sample SD. Checkpoints were selected individually using the validation score.}
+  \label{fig:training}
+\end{figure}
+\FloatBarrier
+
+Table~\ref{tab:efficiency} summarizes patch-forward benchmarks on a Tesla T4 for a $1\times1\times32\times128\times128$ input. The model has 27.7 million parameters in all variants. The measured full-model forward time averaged 290.3 ms per patch across seeds, with peak allocated GPU memory about 0.984 GiB. The profiler estimate covers supported operators and may omit attention or elementwise operations. It does not measure end-to-end volume latency.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Archived patch-forward benchmarks on a Tesla T4. Latency and memory summarize the five seed records. GFLOPs are estimates from supported profiler operations.}
+  \label{tab:efficiency}
+  \FitTable{\input{generated/efficiency.tex}}
+\end{table}
+\FloatBarrier
+
+\section{Discussion}
+\subsection{Why the complete model is the reference}
+The complete ACET-Net is the reference for this component study because it
+implements the proposed combination of anatomy modulation, signed transport,
+and verification. The ablations disable the anatomy-dependent routes or
+verification while retaining the remaining architecture. This makes the full model
+the natural point of comparison for the mechanism under study. The choice
+does not imply that its predictions are superior.
+
+The five-seed results provide a broader view of training variation than one
+run, but all runs share a single patient split. In the primary no-TTA analysis,
+anatomy-off has higher pooled tumor Dice on both LiTS and 3DIRCADb
+($0.746$ and $0.667$) than the full model ($0.737$ and $0.639$).
+Verification-off is close to the full model in pooled Dice. The paired
+patient-bootstrap intervals include zero for all four differences. These
+results do not establish a performance advantage for either component.
+
+The full model has slightly higher external patient-macro Dice
+($0.480$ versus $0.478$ for anatomy-off and $0.471$ for verification-off)
+and lower external median ASD across seeds ($3.57$ mm versus $3.87$ and
+$4.23$ mm). These descriptive differences depend on the aggregation and
+defined surfaces. Anatomy-off has a lower external mean ASD and higher
+pooled precision and IoU. The full model also has lower mean local Dice
+for lesions below 15 mm than either ablation in both cohorts. The evidence
+supports retaining the complete architecture as the subject of the study
+while leaving performance-based selection open. A deployment choice would
+require a prespecified validation criterion and an independent evaluation.
+
+\subsection{What the component study shows}
+The full architecture implements a learned anatomical modulation and a continuous verification scale. The five-seed results do not show a consistent pooled-Dice advantage for either component. Anatomy-off achieved higher mean pooled Dice on both cohorts, with a precision increase and a small recall decrease. Verification-off produced similar mean pooled Dice. The paired intervals are wide enough to leave meaningful uncertainty about the differences.
+
+These findings apply to the combined anatomy routes and the specific verification switch used here. The anatomy-off variant retains the supervised anatomy heads. The comparison therefore does not test removal of all anatomical supervision. The verification score compares learned projections and cannot be interpreted as a calibrated estimate of segmentation correctness.
+
+\subsection{Small lesions and metric choice}
+Small-lesion delineation remained weaker than medium-lesion delineation across the variants. The detection criterion can be met by a small overlap, whereas local Dice also reflects the amount of overlap and predictions within the reference box. The small number of large lesions makes comparisons in that band unstable. The under-8-mm proxy needs corrected component-level exports before it can support a stronger conclusion.
+
+The large difference between pooled and patient-macro Dice is important for interpretation. Pooled scores give more influence to patients with larger tumor volumes. Patient-macro scores give equal weight to each defined case. Surface summaries answer a further question and can omit empty-mask failures. Reporting overlap, lesion size, and surface statistics together exposes these different views of performance \cite{taha2015}.
+
+\subsection{Relation to prior work}
+Liver-focused cascades and hybrid volumetric networks provide established approaches to this task \cite{christ2016,li2018,jin2020}. nnU-Net provides a strong general framework for configuring biomedical segmentation pipelines \cite{isensee2021}. A matched comparison with these approaches would require the same patient split, preprocessing, training budget, and inference protocol.
+
+Song and colleagues reported LiTS tumor Dice 0.729 and 3DIRCADb tumor Dice 0.712 \cite{song2025}. Their split, resampling, CT window, liver-mask restriction, and postprocessing differ from the present study. The aggregation convention also cannot be assumed to match our voxel pooling. Their reported surface distances are substantially lower than our case means, but the handling of empty masks and the evaluation protocols differ. These published values provide context and do not support a head-to-head ranking.
+
+\subsection{Limitations}
+The study uses one fixed internal split, five seeds, and a 20-epoch budget. The seed spread captures variation among these training runs and does not capture variation across patient splits. The bootstrap conditions on the trained models. A matched conventional baseline, a transformer-off comparison, and an end-to-end cascade evaluation remain outstanding.
+
+The external sample is small. An exact preprocessed label match was found between the collections, and published descriptions indicate that LiTS has included 3DIRCADb material. Excluding the identified match reduces one known overlap and cannot rule out other related scans. The lesion-detail export also contains inconsistencies, which is why the main size analysis uses the cohort-level aggregates. Surface distances exclude undefined cases and may be dominated by distant predictions when defined.
+
+Finally, the archived full-model configuration does not record the validation batch size, and the saved resume state does not establish bitwise reproducibility. The study does not evaluate clinical utility or performance on an independently collected clinical cohort.
+
+\section{Conclusion}
+ACET-Net combines signed feature disagreement, a learned anatomical field, and continuous verification in a 3D encoder--decoder. The full model achieved pooled tumor Dice of $0.737\pm0.030$ on the held-out LiTS split and $0.639\pm0.035$ on the 19 analysed external cases. Anatomy-off had higher mean pooled Dice and verification-off was close to the full model. The study identifies small-lesion delineation and uncertainty about the component effects as priorities for further evaluation. Matched baselines, independent cohorts, and a complete cascade assessment are needed to extend these findings.
+
+\section*{Declarations}
+\paragraph{Ethics and data use} This work analyses public, de-identified datasets. The authors must confirm the applicable institutional requirements and dataset terms before submission.
+\paragraph{Data and code availability} The source collections are LiTS and
+3DIRCADb \cite{bilic2023,ircad}. The authors assembled a combined copy after
+obtaining the data from the original sources. All archived evaluation
+summaries record the combined Kaggle input path. The
+\href{https://github.com/PatrickChrist/LITS-CHALLENGE}{LiTS challenge information}
+and \href{https://www.ircad.fr/research-and-development/data-sets/liver-segmentation-3d-ircadb-01/}{IRCAD dataset page}
+provide source information. The author-provided
+\href{https://www.kaggle.com/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined}{combined Kaggle copy}
+is offered for convenience. The implementation is available in the
+\href{https://github.com/Codeninja026/Anatomy-Conditioned-Error-Transport-for-Small-Lesion-Aware-3D-Liver-Tumor-Segmentation}{GitHub repository}.
+The repository includes the evaluation archives and the scripts used to
+rebuild the reported tables and plots. Access conditions for the source data
+and derived images are described in the repository dataset notice.
+\paragraph{Model availability}
+The \href{\HFRepoURL}{Hugging Face model repository} provides inference
+weights and configurations for the \OptionalModelLink{\FullModelURL}{full model},
+\OptionalModelLink{\AnatomyOffURL}{anatomy-off variant},
+\OptionalModelLink{\VerificationOffURL}{verification-off variant}, and
+\OptionalModelLink{\LocalizerURL}{Stage 1 localizer}. The
+\href{\TrainingArchiveURL}{training archives} contain the original run
+folders for the two recorded epoch ranges, including
+checkpoints and histories. The web demo uses the localizer and full model
+seed 44. Its cascade differs from the full-volume evaluation reported here.
+
+\paragraph{Funding, competing interests, and contributions} To be completed by the authors.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -170,12 +170,13 @@ def main():
             cfg.roi_manifest = a.roi_manifest
         cfg.early_stopping_patience = a.patience
         cfg.workers = a.workers
+        cfg.val_batch_size = a.val_batch_size
         # Resume-time CLI safety: the explicit --no-amp choice must override
         # the older checkpoint config instead of being silently ignored.
         if a.no_amp:
             cfg.amp = False
     else:
-        cfg = Config(data_root=a.data_root, output_root=str(a.output_root), cache_root=a.cache_root, seed=a.seed, epochs=a.epochs, batch_size=a.batch_size, workers=a.workers,
+        cfg = Config(data_root=a.data_root, output_root=str(a.output_root), cache_root=a.cache_root, seed=a.seed, epochs=a.epochs, batch_size=a.batch_size, val_batch_size=a.val_batch_size, workers=a.workers,
                      patch_depth=a.patch_depth, patch_height=a.patch_height, patch_width=a.patch_width, base_channels=a.base_channels, cerc_dropout=a.cerc_dropout,
                      cerc_warmup_epochs=a.cerc_warmup_epochs,
                      architecture=a.architecture, cerc_mode=a.cerc_mode, loss_mode=a.loss_mode, max_train_patches_per_patient=a.max_train_patches, instance_balanced=not a.no_instance_balanced, boundary_focus_weight=a.boundary_focus_weight, boundary_aux_weight=a.boundary_aux_weight, stage1=a.stage1, roi_manifest=a.roi_manifest, ablation=a.ablation, drive_folder_id=a.drive_folder_id, drive_path=a.drive_path or a.run, drive_sync_every=1,

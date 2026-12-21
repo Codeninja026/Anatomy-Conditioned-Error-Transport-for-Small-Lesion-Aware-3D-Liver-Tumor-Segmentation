@@ -6,5 +6,7 @@ RUN pip install -r requirements.txt
 COPY backend/ ./backend/
 COPY frontend/ ./frontend/
 COPY weights/ ./weights/
+COPY scripts/ ./scripts/
+RUN python scripts/download_weights.py
 EXPOSE 8080
 CMD ["python", "backend/server.py"]

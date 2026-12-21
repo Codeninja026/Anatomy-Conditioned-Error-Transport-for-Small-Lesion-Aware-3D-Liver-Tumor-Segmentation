@@ -13,6 +13,7 @@ Local demo only — do NOT publish (LiTS is a research dataset).
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -77,10 +78,14 @@ def choose_z(lab: np.ndarray, no_tumor: bool) -> tuple[int, int]:
 
 def main() -> None:
     SAMPLE_DIR.mkdir(parents=True, exist_ok=True)
-    # drop old generated samples but keep legacy demo_ct.nii.gz
-    for p in SAMPLE_DIR.glob("*.nii.gz"):
-        if not p.name.startswith("demo_ct"):
-            p.unlink()
+    parser = argparse.ArgumentParser(description="Generate local LiTS demo samples")
+    parser.add_argument("--overwrite", action="store_true", help="Replace files with the generated sample names")
+    args = parser.parse_args()
+    targets = [SAMPLE_DIR / "manifest.json"]
+    for pid, cat, _, _ in CASES:
+        targets.extend((SAMPLE_DIR / f"{pid}_{cat}.nii.gz", SAMPLE_DIR / f"{pid}_{cat}.gt.nii.gz"))
+    if not args.overwrite and any(path.exists() for path in targets):
+        parser.error("Sample outputs already exist. Choose --overwrite to replace the named files.")
 
     manifest = {"samples": [], "generated_from": "LiTS cache", "note": "local demo only"}
     for pid, cat, cat_label, blurb in CASES:

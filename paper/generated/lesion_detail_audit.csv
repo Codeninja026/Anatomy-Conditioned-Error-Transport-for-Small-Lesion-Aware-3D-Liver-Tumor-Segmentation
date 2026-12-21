@@ -1,0 +1,61 @@
+variant,seed,cohort,inference,detail_rows,flag_count_mismatches
+full,44,LiTS,No TTA,104,0
+full,44,LiTS,TTA,104,0
+full,44,3DIRCADb,No TTA,115,0
+full,44,3DIRCADb,TTA,115,0
+full,45,LiTS,No TTA,104,0
+full,45,LiTS,TTA,104,0
+full,45,3DIRCADb,No TTA,115,0
+full,45,3DIRCADb,TTA,115,0
+full,46,LiTS,No TTA,104,0
+full,46,LiTS,TTA,104,0
+full,46,3DIRCADb,No TTA,115,0
+full,46,3DIRCADb,TTA,115,0
+full,47,LiTS,No TTA,104,0
+full,47,LiTS,TTA,104,0
+full,47,3DIRCADb,No TTA,115,0
+full,47,3DIRCADb,TTA,115,0
+full,48,LiTS,No TTA,104,0
+full,48,LiTS,TTA,104,0
+full,48,3DIRCADb,No TTA,115,0
+full,48,3DIRCADb,TTA,115,0
+anatomy_off,44,LiTS,No TTA,104,0
+anatomy_off,44,LiTS,TTA,104,0
+anatomy_off,44,3DIRCADb,No TTA,115,0
+anatomy_off,44,3DIRCADb,TTA,115,0
+anatomy_off,45,LiTS,No TTA,104,0
+anatomy_off,45,LiTS,TTA,104,0
+anatomy_off,45,3DIRCADb,No TTA,115,0
+anatomy_off,45,3DIRCADb,TTA,115,0
+anatomy_off,46,LiTS,No TTA,104,0
+anatomy_off,46,LiTS,TTA,104,0
+anatomy_off,46,3DIRCADb,No TTA,115,0
+anatomy_off,46,3DIRCADb,TTA,115,0
+anatomy_off,47,LiTS,No TTA,104,0
+anatomy_off,47,LiTS,TTA,104,0
+anatomy_off,47,3DIRCADb,No TTA,115,0
+anatomy_off,47,3DIRCADb,TTA,115,0
+anatomy_off,48,LiTS,No TTA,104,0
+anatomy_off,48,LiTS,TTA,104,0
+anatomy_off,48,3DIRCADb,No TTA,115,0
+anatomy_off,48,3DIRCADb,TTA,115,0
+verification_off,44,LiTS,No TTA,104,0
+verification_off,44,LiTS,TTA,104,0
+verification_off,44,3DIRCADb,No TTA,115,0
+verification_off,44,3DIRCADb,TTA,115,0
+verification_off,45,LiTS,No TTA,104,0
+verification_off,45,LiTS,TTA,104,0
+verification_off,45,3DIRCADb,No TTA,115,0
+verification_off,45,3DIRCADb,TTA,115,0
+verification_off,46,LiTS,No TTA,104,0
+verification_off,46,LiTS,TTA,104,0
+verification_off,46,3DIRCADb,No TTA,115,0
+verification_off,46,3DIRCADb,TTA,115,0
+verification_off,47,LiTS,No TTA,104,0
+verification_off,47,LiTS,TTA,104,0
+verification_off,47,3DIRCADb,No TTA,115,0
+verification_off,47,3DIRCADb,TTA,115,0
+verification_off,48,LiTS,No TTA,104,0
+verification_off,48,LiTS,TTA,104,0
+verification_off,48,3DIRCADb,No TTA,115,0
+verification_off,48,3DIRCADb,TTA,115,0

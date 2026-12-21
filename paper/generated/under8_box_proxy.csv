@@ -1,0 +1,61 @@
+variant,seed,cohort,inference,lesions,box_positive,box_positive_fraction
+full,44,LiTS,No TTA,30,19,0.6333333333333333
+full,44,LiTS,TTA,30,19,0.6333333333333333
+full,44,3DIRCADb,No TTA,20,15,0.75
+full,44,3DIRCADb,TTA,20,15,0.75
+full,45,LiTS,No TTA,30,18,0.6
+full,45,LiTS,TTA,30,18,0.6
+full,45,3DIRCADb,No TTA,20,14,0.7
+full,45,3DIRCADb,TTA,20,16,0.8
+full,46,LiTS,No TTA,30,18,0.6
+full,46,LiTS,TTA,30,17,0.5666666666666667
+full,46,3DIRCADb,No TTA,20,14,0.7
+full,46,3DIRCADb,TTA,20,14,0.7
+full,47,LiTS,No TTA,30,20,0.6666666666666666
+full,47,LiTS,TTA,30,20,0.6666666666666666
+full,47,3DIRCADb,No TTA,20,16,0.8
+full,47,3DIRCADb,TTA,20,15,0.75
+full,48,LiTS,No TTA,30,20,0.6666666666666666
+full,48,LiTS,TTA,30,20,0.6666666666666666
+full,48,3DIRCADb,No TTA,20,17,0.85
+full,48,3DIRCADb,TTA,20,17,0.85
+anatomy_off,44,LiTS,No TTA,30,19,0.6333333333333333
+anatomy_off,44,LiTS,TTA,30,19,0.6333333333333333
+anatomy_off,44,3DIRCADb,No TTA,20,16,0.8
+anatomy_off,44,3DIRCADb,TTA,20,16,0.8
+anatomy_off,45,LiTS,No TTA,30,18,0.6
+anatomy_off,45,LiTS,TTA,30,18,0.6
+anatomy_off,45,3DIRCADb,No TTA,20,15,0.75
+anatomy_off,45,3DIRCADb,TTA,20,17,0.85
+anatomy_off,46,LiTS,No TTA,30,18,0.6
+anatomy_off,46,LiTS,TTA,30,18,0.6
+anatomy_off,46,3DIRCADb,No TTA,20,15,0.75
+anatomy_off,46,3DIRCADb,TTA,20,15,0.75
+anatomy_off,47,LiTS,No TTA,30,18,0.6
+anatomy_off,47,LiTS,TTA,30,19,0.6333333333333333
+anatomy_off,47,3DIRCADb,No TTA,20,15,0.75
+anatomy_off,47,3DIRCADb,TTA,20,16,0.8
+anatomy_off,48,LiTS,No TTA,30,20,0.6666666666666666
+anatomy_off,48,LiTS,TTA,30,19,0.6333333333333333
+anatomy_off,48,3DIRCADb,No TTA,20,14,0.7
+anatomy_off,48,3DIRCADb,TTA,20,15,0.75
+verification_off,44,LiTS,No TTA,30,21,0.7
+verification_off,44,LiTS,TTA,30,18,0.6
+verification_off,44,3DIRCADb,No TTA,20,16,0.8
+verification_off,44,3DIRCADb,TTA,20,14,0.7
+verification_off,45,LiTS,No TTA,30,19,0.6333333333333333
+verification_off,45,LiTS,TTA,30,20,0.6666666666666666
+verification_off,45,3DIRCADb,No TTA,20,17,0.85
+verification_off,45,3DIRCADb,TTA,20,16,0.8
+verification_off,46,LiTS,No TTA,30,17,0.5666666666666667
+verification_off,46,LiTS,TTA,30,18,0.6
+verification_off,46,3DIRCADb,No TTA,20,15,0.75
+verification_off,46,3DIRCADb,TTA,20,16,0.8
+verification_off,47,LiTS,No TTA,30,20,0.6666666666666666
+verification_off,47,LiTS,TTA,30,20,0.6666666666666666
+verification_off,47,3DIRCADb,No TTA,20,17,0.85
+verification_off,47,3DIRCADb,TTA,20,13,0.65
+verification_off,48,LiTS,No TTA,30,20,0.6666666666666666
+verification_off,48,LiTS,TTA,30,20,0.6666666666666666
+verification_off,48,3DIRCADb,No TTA,20,14,0.7
+verification_off,48,3DIRCADb,TTA,20,14,0.7
