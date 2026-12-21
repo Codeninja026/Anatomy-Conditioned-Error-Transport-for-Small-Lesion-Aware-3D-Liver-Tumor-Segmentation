@@ -13,7 +13,6 @@ from .utils import seed_everything, save_checkpoint, load_checkpoint, empty_metr
 from .volume_eval import evaluate_volume_loader
 
 ARCHITECTURES = {"unet": "Plain 3D U-Net", "cers": "CERS-U-Net", "acet": "ACET-Net", "acet_v2": "ACET-Net v2 (boundary decoder)"}
-ABLATIONS = {"full": ("cers", "signed"), "no_signed_direction": ("cers", "absolute"), "no_correction": ("cers", "no_correction"), "unet": ("unet", "signed")}
 ACET_ABLATIONS = {
     "full": "Full ACET-Net",
     "anatomy_off": "A1: anatomy gate off",

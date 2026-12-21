@@ -11,6 +11,14 @@ Acquire LiTS and 3DIRCADb from their original sources under the terms in [DATASE
 
 The split uses seed 42 for 83 training, 28 validation and 20 held-out LiTS cases. Preprocessing uses a [-100, 250] HU window, 256 × 256 in-plane size and 1.5 mm slice spacing. Cache files are reused by existence. Choose a fresh cache directory if preprocessing changes.
 
+## Install the Python package
+
+After installing requirements, install the repository into the same environment so imports work outside the repository directory.
+
+    .\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
+
+The package exposes the flat src namespace, including src.model.get_model. Use the CUDA PyTorch installation from requirements.txt. The project also supports running modules directly from the repository root.
+
 ## Load an inference model
 
 Download the matching configuration and weights for the desired seed and variant. For example,
@@ -58,6 +66,12 @@ Prepare a separate bundle per variant. The script extracts only the selected bes
 
     .\.venv\Scripts\python.exe scripts/prepare_evaluation_bundle.py --archives acet_models/training_archives --index acet_models/model_index.json --variant full --output bundles/full
     .\.venv\Scripts\python.exe -m src.paper_evaluate --bundle-root bundles/full --data-root dataset --cache-root cache/lits_cache --ircadb-root dataset/3Dircadb1 --output-root evaluation/full
+
+To recreate an inference export from a prepared bundle, run
+
+    .\.venv\Scripts\python.exe scripts/export_inference.py --bundle bundles/full --index acet_models/model_index.json --variant full --seed 44 --output exports/full_seed_44
+
+This verifies the original training checkpoint and exports its model tensors and portable configuration. The serialized file checksum can differ from the published inference export. Compare tensors for equivalence.
 
 Repeat with the anatomy_off and verification_off variants and distinct output directories. The evaluator converts the 3DIRCADb patient folders automatically. The full evaluation requires CUDA and both source datasets. The archived protocol evaluates 20 external cases. The paper aggregation excludes the identified overlap and reports 19 in the primary external summary.
 
