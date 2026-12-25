@@ -1,5 +1,14 @@
 # ACET-Net for 3D liver tumor segmentation
 
+## Updated five-seed comparison
+
+The [manuscript](paper/README.md) and [aggregate results](results/five_seed_comparison/)
+compare plain U-Net, full ACET-Net, anatomy off and verification off.
+The full model showed higher pooled tumor recall and lower precision than U-Net
+on both cohorts. The anatomy-off variant had the highest external pooled tumor
+overlap. These results do not establish overall superiority of full ACET-Net.
+The primary external analysis excludes one documented duplicate.
+
 ACET-Net is a residual 3D encoder and decoder with anatomy-conditioned signed error transport in its skip connections. This repository contains the training and evaluation code, the five-seed results, the manuscript source, and a two-stage web demonstration.
 
 ## Models

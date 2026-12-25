@@ -1,13 +1,18 @@
-# ACET-Net manuscript
+# Five-seed comparison manuscript
 
-Open main.tex in Overleaf with pdfLaTeX and BibTeX. The source uses a single-column A4 layout with Times-style text and numeric citations. Author information and declarations still need completion before submission. Apply the selected journal's instructions.
+Open \`main.tex\` in Overleaf using pdfLaTeX and BibTeX. The manuscript compares
+plain U-Net, full ACET-Net, anatomy off and verification off for seeds 44–48.
+Primary evaluation uses full-volume Stage 2 inference without TTA. The external
+primary analysis excludes a documented duplicate and uses 19 cases.
 
-To rebuild numerical tables and figures from the released evaluation archives and training histories, run from the repository root:
+The numeric tables are in \`comparison_tables.tex\`. Figures are in \`figures/\`
+and \`architecture_styles/\`. Aggregate per-seed metrics and training checks
+are in \`../results/five_seed_comparison/\`.
 
-    python paper/scripts/build_results.py --output paper
+The source is a working manuscript. Complete author information, declarations
+and venue formatting before submission. Confirm ROI manifest equivalence,
+reconcile lesion-hit export discrepancies and re-profile FLOPs before making
+those claims. The manuscript reports the observed tradeoffs and does not
+claim overall superiority of the full model.
 
-The script reads the 15 evaluation ZIPs under results/seed_evaluations and the histories in paper/training_records. The original architecture diagrams are supplied in paper/figures. Rebuilding scans uses the archived, de-identified slice arrays and follows DATASET_ATTRIBUTION.md. Rebuilding the manuscript PDF requires a LaTeX distribution with BibTeX. The generated CSV files and figures can vary slightly with plotting library versions.
-
-To package the current manuscript for Overleaf, run from the repository root.
-
-    python paper/scripts/package_overleaf.py --output ACET_Net_Journal_One_Column_Overleaf.zip
+The previous PDF was removed because it did not reflect this source.

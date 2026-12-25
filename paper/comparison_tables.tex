@@ -1,0 +1,71 @@
+\begin{table}[htbp]\centering\small
+\caption{LiTS tumor segmentation without TTA. Pooled voxel metrics and case-mean surface distances, mean $\pm$ SD across five seeds.}
+\label{tab:tumor-LiTS}
+\begin{tabular}{lrrrrrr}\toprule
+Model & Dice & IoU & Prec. & Recall & ASD & HD95\\\midrule
+U-Net & $0.746\pm0.005$ & $0.595\pm0.007$ & $0.774\pm0.014$ & $0.721\pm0.005$ & $26.3\pm1.7$ & $50.5\pm2.2$\\
+ACET-Net & $0.737\pm0.030$ & $0.584\pm0.038$ & $0.741\pm0.058$ & $0.735\pm0.005$ & $27.5\pm5.6$ & $58.6\pm6.9$\\
+Anatomy off & $0.746\pm0.008$ & $0.595\pm0.011$ & $0.761\pm0.019$ & $0.733\pm0.005$ & $25.3\pm2.5$ & $52.4\pm4.7$\\
+Verification off & $0.741\pm0.017$ & $0.589\pm0.022$ & $0.746\pm0.035$ & $0.738\pm0.001$ & $27.4\pm5.5$ & $56.6\pm5.0$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{3DIRCADb tumor segmentation without TTA. Pooled voxel metrics and case-mean surface distances, mean $\pm$ SD across five seeds.}
+\label{tab:tumor-3DIRCADb}
+\begin{tabular}{lrrrrrr}\toprule
+Model & Dice & IoU & Prec. & Recall & ASD & HD95\\\midrule
+U-Net & $0.652\pm0.022$ & $0.484\pm0.024$ & $0.662\pm0.048$ & $0.644\pm0.008$ & $17.9\pm3.6$ & $42.9\pm4.9$\\
+ACET-Net & $0.639\pm0.035$ & $0.471\pm0.038$ & $0.622\pm0.070$ & $0.662\pm0.007$ & $15.5\pm1.6$ & $41.8\pm1.2$\\
+Anatomy off & $0.667\pm0.025$ & $0.500\pm0.028$ & $0.675\pm0.055$ & $0.660\pm0.009$ & $15.1\pm1.4$ & $41.5\pm3.2$\\
+Verification off & $0.639\pm0.040$ & $0.471\pm0.043$ & $0.616\pm0.074$ & $0.668\pm0.004$ & $15.4\pm1.5$ & $42.4\pm1.9$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{LiTS liver segmentation without TTA. Pooled voxel metrics and case-mean surface distances, mean $\pm$ SD across five seeds.}
+\label{tab:liver-LiTS}
+\begin{tabular}{lrrrrrr}\toprule
+Model & Dice & IoU & Prec. & Recall & ASD & HD95\\\midrule
+U-Net & $0.951\pm0.002$ & $0.906\pm0.003$ & $0.920\pm0.004$ & $0.983\pm0.001$ & $3.3\pm0.3$ & $21.7\pm5.1$\\
+ACET-Net & $0.952\pm0.002$ & $0.909\pm0.004$ & $0.924\pm0.006$ & $0.982\pm0.002$ & $2.9\pm0.4$ & $14.9\pm6.0$\\
+Anatomy off & $0.953\pm0.001$ & $0.911\pm0.002$ & $0.926\pm0.003$ & $0.982\pm0.002$ & $2.6\pm0.2$ & $14.5\pm2.8$\\
+Verification off & $0.952\pm0.002$ & $0.908\pm0.003$ & $0.924\pm0.002$ & $0.982\pm0.002$ & $2.8\pm0.4$ & $14.1\pm5.3$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{3DIRCADb liver segmentation without TTA. Pooled voxel metrics and case-mean surface distances, mean $\pm$ SD across five seeds.}
+\label{tab:liver-3DIRCADb}
+\begin{tabular}{lrrrrrr}\toprule
+Model & Dice & IoU & Prec. & Recall & ASD & HD95\\\midrule
+U-Net & $0.935\pm0.002$ & $0.878\pm0.004$ & $0.911\pm0.004$ & $0.961\pm0.003$ & $4.6\pm0.2$ & $28.1\pm3.2$\\
+ACET-Net & $0.937\pm0.003$ & $0.882\pm0.005$ & $0.915\pm0.007$ & $0.960\pm0.004$ & $4.3\pm0.5$ & $24.6\pm5.7$\\
+Anatomy off & $0.940\pm0.002$ & $0.887\pm0.004$ & $0.916\pm0.002$ & $0.964\pm0.004$ & $4.2\pm0.1$ & $22.6\pm1.2$\\
+Verification off & $0.938\pm0.003$ & $0.883\pm0.005$ & $0.918\pm0.003$ & $0.959\pm0.004$ & $4.1\pm0.3$ & $22.6\pm4.3$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{LiTS lesion-size results without TTA. Each entry gives detection recall / local Dice, averaged over five seeds.}
+\label{tab:lesion-LiTS}
+\begin{tabular}{lrrr}\toprule
+Model & $<15$ mm & 15--40 mm & $>40$ mm\\\midrule
+U-Net & 0.819 / 0.578 & 0.992 / 0.773 & 0.833 / 0.657\\
+ACET-Net & 0.786 / 0.566 & 0.958 / 0.782 & 0.867 / 0.669\\
+Anatomy off & 0.792 / 0.568 & 0.975 / 0.784 & 0.833 / 0.664\\
+Verification off & 0.800 / 0.577 & 0.967 / 0.774 & 0.833 / 0.672\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{3DIRCADb lesion-size results without TTA. Each entry gives detection recall / local Dice, averaged over five seeds.}
+\label{tab:lesion-3DIRCADb}
+\begin{tabular}{lrrr}\toprule
+Model & $<15$ mm & 15--40 mm & $>40$ mm\\\midrule
+U-Net & 0.800 / 0.499 & 0.963 / 0.704 & 1.000 / 0.729\\
+ACET-Net & 0.806 / 0.522 & 0.974 / 0.723 & 1.000 / 0.754\\
+Anatomy off & 0.811 / 0.524 & 0.979 / 0.715 & 1.000 / 0.755\\
+Verification off & 0.825 / 0.527 & 0.963 / 0.721 & 1.000 / 0.768\\
+\bottomrule\end{tabular}
+\end{table}
