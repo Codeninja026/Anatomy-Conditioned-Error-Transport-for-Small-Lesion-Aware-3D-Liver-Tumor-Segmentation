@@ -1,4 +1,0 @@
-patient_id,seed,slice_index_zyx,largest_gt_equivalent_sphere_diameter_mm,display_diameter_mm,gt_lesion_count,scale_bar_mm,horizontal_spacing_mm,source
-LiTS-083,44,265,3.8442132351319502,3.84,1,5.0,1.484375,"seed44 evaluation archives, individual JSON/NPZ"
-LiTS-012,44,276,8.82287484388941,8.82,1,10.0,1.30859375,"seed44 evaluation archives, individual JSON/NPZ"
-LiTS-009,44,257,25.772393508109456,25.77,6,20.0,1.640625,"seed44 evaluation archives, individual JSON/NPZ"

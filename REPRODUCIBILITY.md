@@ -54,7 +54,7 @@ For each seed 44–48, run the following with the desired ablation set to full, 
 
     .\.venv\Scripts\python.exe -m src.train --run acet_stage2_5seed/seed_44 --architecture acet --ablation full --seed 44 --epochs 20 --batch-size 2 --val-batch-size 2 --base-channels 32 --patch-depth 32 --patch-height 128 --patch-width 128 --max-train-patches 64 --patience 20 --roi-manifest assets/stage1/roi_manifest.json --workers 0
 
-The recorded runs used two workers in the archived configurations. The Windows command uses zero workers. Training is stochastic and the archived resume state does not capture all random-number-generator state. Exact bitwise retraining is therefore not established. The original configurations and histories are in paper/training_records and in the training ZIPs.
+The recorded runs used two workers in the archived configurations. The Windows command uses zero workers. Training is stochastic and the archived resume state does not capture all random-number-generator state. Exact bitwise retraining is therefore not established. The original configurations and histories are in [results/training_records](results/training_records/) and in the training ZIPs.
 
 ## Evaluate the archived checkpoints
 
@@ -75,10 +75,12 @@ This verifies the original training checkpoint and exports its model tensors and
 
 Repeat with the anatomy_off and verification_off variants and distinct output directories. The evaluator converts the 3DIRCADb patient folders automatically. The full evaluation requires CUDA and both source datasets. The archived protocol evaluates 20 external cases. The paper aggregation excludes the identified overlap and reports 19 in the primary external summary.
 
-## Rebuild the paper results
+## Study results
 
-The following rebuilds tables and plots from the released 15 evaluation ZIPs and recorded histories. It does not retrain models or rerun inference.
-
-    .\.venv\Scripts\python.exe paper/scripts/build_results.py --output paper
-
-Use --output with a separate directory to preserve the supplied figures and tables. The architecture diagrams are supplied in paper/figures. Open paper/main.tex in Overleaf with BibTeX, or compile with a local LaTeX installation. The author and declaration placeholders require completion before journal submission.
+The [evaluation archives](results/seed_evaluations/) include all four models,
+including the [plain U-Net baseline](results/seed_evaluations/unet/).
+The [five-seed comparison](results/five_seed_comparison/) contains pooled and
+patient-level metrics, lesion-size summaries, efficiency and bootstrap results.
+Model checkpoints are available on
+[Hugging Face](https://huggingface.co/Codeninja026/Liver_Tumor_Segmentation_Models_ACET).
+The primary external analysis excludes one documented duplicate and uses 19 cases.
