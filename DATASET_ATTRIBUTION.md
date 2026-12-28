@@ -2,7 +2,7 @@
 
 ## LiTS
 
-LiTS is available from its [challenge page](https://competitions.codalab.org/competitions/17094) and described by Bilic et al. (2023), [“The Liver Tumor Segmentation Benchmark (LiTS)”](https://pmc.ncbi.nlm.nih.gov/articles/PMC10631490/). The benchmark paper states that the dataset is licensed CC BY-NC-SA; follow the original source terms. The combined [Kaggle copy](https://www.kaggle.com/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/data) contains legacy non-LiTS material and does not replace the original attribution or license. Use only the LiTS subdirectory for training and internal evaluation.
+LiTS is available from its [challenge page](https://competitions.codalab.org/competitions/17094) and described by Bilic et al. (2023), [“The Liver Tumor Segmentation Benchmark (LiTS)”](https://pmc.ncbi.nlm.nih.gov/articles/PMC10631490/). The benchmark paper states that the dataset is licensed CC BY-NC-SA; follow the original source terms. The combined Kaggle copy contains legacy non-LiTS material and does not replace the original attribution or license. Use only the LiTS subdirectory for training and internal evaluation.
 
 ## Colorectal external evaluation
 

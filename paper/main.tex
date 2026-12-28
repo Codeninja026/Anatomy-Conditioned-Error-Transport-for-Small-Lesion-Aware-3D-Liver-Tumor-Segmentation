@@ -303,8 +303,14 @@ analysis remain necessary.
 The results characterize trade-offs without establishing consistent superiority
 of the complete mechanism.
 \section*{Code, data and model availability}
-The external dataset is available from \href{https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/}{TCIA}, DOI 10.7937/QXK2-QG03 \citep{simpson2024colorectal}.
-LiTS remains available through its benchmark custodians.
+The source code, manuscript source, figures, audited aggregate results and
+reproducibility records are available from the \href{https://github.com/Codeninja026/Anatomy-Conditioned-Error-Transport-for-Small-Lesion-Aware-3D-Liver-Tumor-Segmentation}{project GitHub repository}.
+Frozen model checkpoints and their SHA-256 manifest are available from the
+\href{https://huggingface.co/Codeninja026/Liver_Tumor_Segmentation_Models_ACET}{Hugging Face model repository}.
+The internal dataset is the LiTS benchmark (\href{https://competitions.codalab.org/competitions/17094}{challenge page}); only its 131 LiTS CT/label pairs are used for training and internal testing.
+The external dataset is available from the \href{https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/}{TCIA Colorectal-Liver-Metastases collection}, DOI 10.7937/QXK2-QG03 \citep{simpson2024colorectal}.
+The release reports aggregate results and audit counts rather than raw source
+images or patient-level identifiers.
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}
