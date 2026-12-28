@@ -33,11 +33,6 @@ The colorectal DICOM audit documents the SEG selection policy and exclusions;
 image-level independence from LiTS is not claimed.
 \end{abstract}
 \section{Introduction}
-\begin{figure}[htbp]\centering
-\includegraphics[width=.38\linewidth]{figures/intro_ct_sample.png}
-\caption{Representative axial LiTS CT slice illustrating the input modality. This benchmark example is shown before segmentation overlays.}
-\label{fig:intro-ct}
-\end{figure}
 Liver tumors vary in size, contrast, morphology, and proximity to vessels or organ boundaries. Automated delineation is therefore not simply a matter of classifying isolated voxels: a segmentation system must use fine local evidence while maintaining spatial consistency over a three-dimensional volume. Deep encoder--decoder networks are a common approach to biomedical segmentation. U-Net combines contracting and expanding paths through skip connections, while 3D U-Net and V-Net extend this design to volumetric data and overlap-oriented learning \citep{ronneberger2015unet,cicek2016unet,milletari2016vnet}. These structures offer a practical balance between local detail and contextual representation.
 
 A standard skip connection supplies high-resolution encoder features to the decoder. It does not necessarily express, as an explicit intermediate quantity, whether the encoder's local evidence supports or conflicts with the decoder's current interpretation. This observation motivates Anatomy-Conditioned Error Transport (ACET), the skip mechanism studied here. ACET projects encoder and decoder features to comparable scalar fields, forms a signed discrepancy, modulates that discrepancy by a learned liver-anatomy probability, and transports the positive and negative parts through distinct learned operators. A verifier estimates whether the candidate update reduces the projected disagreement and attenuates it otherwise. The mechanism is intended to focus representational updates on plausible organ regions and to preserve directional information in feature mismatch. This is a design rationale; the present results do not demonstrate a clinical or causal advantage.
@@ -49,6 +44,15 @@ computational cost. The design tests whether the proposed mechanisms yield
 measurable benefits under the documented protocol. Architecture differences
 between ACET-Net and plain U-Net extend beyond the transport mechanism, so their
 comparison alone cannot isolate its causal contribution.
+
+\begin{figure}[!b]\centering
+\includegraphics[width=.42\linewidth]{figures/intro_ct_pair.png}
+\caption{Two representative axial LiTS CT inputs. (a) Small-lesion example
+(LiTS-012, largest reference lesion 8.8 mm); (b) large-lesion example
+(LiTS-044, largest reference lesion 56.8 mm). Patient identifiers are public
+LiTS case labels, not clinical identifiers.}
+\label{fig:intro-ct}
+\end{figure}
 
 \section{Related Work}
 \subsection{Volumetric segmentation and liver-specific methods}
@@ -331,23 +335,21 @@ ACET-verification-off (ours) & 0.710 / 0.462 & 0.944 / 0.679 & 0.960 / 0.759 \\
 3D U-Net (ours) & 0.702 / 0.445 & 0.936 / 0.678 & 0.971 / 0.754 \\
 \bottomrule\end{tabular}\end{table}
 \section{Qualitative analysis}
-Figure~\ref{fig:qualitative-five} shows five representative LiTS test cases from
-the seed-44 evaluation export. Cases were selected before looking at model
-scores using the largest ground-truth lesion diameter, covering the small,
-medium and large lesion groups without cherry-picking a successful prediction.
-The CT column shows the input slice, the reference column shows liver and tumor
-labels, and the final column shows the ACET prediction. The examples illustrate
-close liver contours and well-localized tumors while making residual boundary
-differences visible in multifocal and large-lesion cases. This figure is
-qualitative and does not replace the patient-level metrics or uncertainty
-intervals.
-\begin{figure}[p]\centering
-\includegraphics[width=.98\linewidth]{figures/qualitative_five_cases.png}
-\caption{Cropped qualitative LiTS examples from the frozen ACET-full seed-44
-evaluation. Each row contains CT, reference mask and ACET prediction for one
-case. Rows span the predefined small (<15 mm), medium (15--40 mm) and large
-(>40 mm) lesion groups; selection used ground-truth lesion size only.}
-\label{fig:qualitative-five}
+Figure~\ref{fig:qualitative-best} gives a compact qualitative example from the
+frozen ACET-full seed-44 LiTS evaluation. The case was selected from the
+precomputed size-stratified export as a large-lesion example, not by inspecting
+the prediction score. The liver contour is close to the reference and both
+tumor regions are localized; the error map makes residual false-negative
+boundary pixels visible. This is an illustrative slice rather than an
+additional test statistic, and the cohort-level tables remain authoritative.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{figures/qualitative_best_case.png}
+\caption{Compact qualitative result for LiTS-044 from the frozen ACET-full
+seed-44 evaluation. From left to right: CT input, reference mask, ACET
+prediction, and tumor error map (true positive red, false positive green,
+false negative blue). The displayed slice belongs to the large-lesion group
+(largest reference lesion 56.8 mm).}
+\label{fig:qualitative-best}
 \end{figure}
 \begin{table}[htbp]\centering\small
 \caption{Reproducibility checklist for the reported release.}
