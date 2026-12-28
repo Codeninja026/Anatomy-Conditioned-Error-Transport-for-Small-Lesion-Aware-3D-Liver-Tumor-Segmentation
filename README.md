@@ -1,6 +1,6 @@
 # ACET-Net for 3D liver tumor segmentation
 
-ACET-Net is a residual 3D U-Net with anatomy-conditioned signed error transport in its skip connections. This release contains the LiTS-only training/evaluation code, the audited 180-case colorectal external evaluation, frozen checkpoint references, the manuscript source/PDF, and a two-stage web demonstration.
+ACET-Net is a residual 3D U-Net with anatomy-conditioned signed error transport in its skip connections. This release contains the LiTS-only training/evaluation code, the audited 180-case colorectal external evaluation, release figures, frozen checkpoint references, and a two-stage web demonstration.
 
 ## Data and study design
 
@@ -19,7 +19,7 @@ LiTS values are voxel-pooled tumor Dice from full-volume inference without TTA. 
 | ACET-verification-off (ours) | 0.741 ± 0.017 | 0.5789 ± 0.0048 |
 | 3D U-Net (ours) | 0.746 ± 0.005 | 0.5716 ± 0.0074 |
 
-The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. They include ASD and RVD: ASD is patient-macro over cases with defined surfaces; RVD is pooled from tumor voxel counts within each seed. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
+The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. ASD is the mean physical distance between the predicted and reference 3D tumor surfaces, averaged over patients with two nonempty surfaces. Its patient-mean is 25--28 mm across variants because a few severe misses or oversized false-positive regions create very long distances; the mean of within-seed patient medians is about 5.8--6.5 mm. The ASD mean is tail-sensitive and does not describe a uniform boundary shift. The base-paper ASD is not directly comparable because the split, preprocessing, inference region, and aggregation are not aligned, so ASD is omitted from the cross-study comparison. RVD is pooled from tumor voxel counts within each seed. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
 
 ![LiTS tumor Dice across seeds](assets/figures/lits_tumor_dice.png)
 
@@ -79,10 +79,9 @@ See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md) for dataset terms and citat
 ## Release links
 
 - Model weights and SHA-256 manifest: [Hugging Face model repository](https://huggingface.co/Codeninja026/Liver_Tumor_Segmentation_Models_ACET)
-- Code, figures, manuscript and audited aggregates: [GitHub repository](https://github.com/Codeninja026/Anatomy-Conditioned-Error-Transport-for-Small-Lesion-Aware-3D-Liver-Tumor-Segmentation)
+- Code, release figures and audited aggregates: [GitHub repository](https://github.com/Codeninja026/Anatomy-Conditioned-Error-Transport-for-Small-Lesion-Aware-3D-Liver-Tumor-Segmentation)
 - Internal dataset: [LiTS benchmark](https://competitions.codalab.org/competitions/17094) (use only the LiTS portion of any local combined copy)
 - External dataset: [TCIA Colorectal-Liver-Metastases](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/)
-- Manuscript: [`paper/main.pdf`](paper/main.pdf), with source in [`paper/main.tex`](paper/main.tex)
 
 ## Checkpoint folders and configuration names
 
