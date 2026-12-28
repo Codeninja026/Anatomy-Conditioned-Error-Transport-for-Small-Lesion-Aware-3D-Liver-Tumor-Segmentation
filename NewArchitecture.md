@@ -2,7 +2,11 @@
 
 ## 1. Research Motivation & Core Contribution
 
-Previous experiments with unconditioned Signed Error Transport (CERS-U-Net) showed high lesion recall (0.598) but poor tumor precision (0.246) and low tumor Dice (0.349), because error transport was triggered indiscriminately across organs (lungs, spine, surrounding bowel) producing excessive false positives.
+The implementation retains a backward-compatible CERC/CERS code path for
+loading older experiments, but the published release evaluates four model
+families only: full ACET-Net, two controlled ACET ablations, and a plain
+3D U-Net baseline. No separate CERS model is part of the reported release
+matrix.
 
 **ACET-Net (Anatomy-Conditioned Error Transport Network)** addresses this exact failure mode through one coherent, mathematically grounded architectural mechanism:
 
@@ -66,12 +70,14 @@ $$\text{Final Transported Skip: } \widetilde{E}_l = E_l + \gamma_l \cdot \mathca
 
 | ID | Architecture | Description | Research Endpoint |
 |---|---|---|---|
-| **F0** | Plain 3D U-Net | Plain convolution baseline | Standard benchmark control |
-| **F2** | CERS-U-Net | Unconditioned Error Transport | Measures effect of unconditioned error skips |
-| **F4** | **ACET-Net** | **Anatomy-Conditioned Error Transport** | **Proposed Method** |
-| **A1** | ACET-Net ($P_{\text{liver}} = 1$) | Unconditioned ablation | Proves necessity of anatomical gating |
-| **A2** | ACET-Net w/o Transformer | Conv-only ACET ablation | Isolates bottleneck self-attention contribution |
-| **A3** | ACET-Net w/o Self-Verification | No-verification ablation | Proves self-verification error reduction |
+| **F0** | Plain 3D U-Net (ours) | Plain convolution baseline | Standard benchmark control |
+| **F4** | **ACET-Net (ours)** | **Anatomy-Conditioned Error Transport** | **Proposed method** |
+| **A1** | ACET-Net anatomy-off ablation (ours) | Anatomy gate disabled | Controlled component ablation |
+| **A2** | ACET-Net verification-off ablation (ours) | Self-verification disabled | Controlled component ablation |
+
+The corresponding release folders are `unet`, `full`, `anatomy_off`, and
+`verification_off`. The `anatomy_off` folder is intentional: it is one of the
+two ACET ablations, not an additional model family.
 
 ---
 
