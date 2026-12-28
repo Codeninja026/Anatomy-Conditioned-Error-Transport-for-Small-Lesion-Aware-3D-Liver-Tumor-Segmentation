@@ -19,17 +19,23 @@ LiTS values are voxel-pooled tumor Dice from full-volume inference without TTA. 
 | ACET-verification-off (ours) | 0.741 ± 0.017 | 0.5789 ± 0.0048 |
 | 3D U-Net (ours) | 0.746 ± 0.005 | 0.5716 ± 0.0074 |
 
-The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
+The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. They include ASD and RVD: ASD is patient-macro over cases with defined surfaces; RVD is pooled from tumor voxel counts within each seed. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
 
 ![LiTS tumor Dice across seeds](assets/figures/lits_tumor_dice.png)
 
 ![LiTS lesion-size analysis](assets/figures/lits_lesion_size.png)
 
+![LiTS tumor surface and relative volume difference](assets/figures/lits_surface_rvd.png)
+
+![LiTS validation tumor Dice training history](assets/figures/lits_training_history.png)
+
+The validation-history plot summarizes 20 contiguous epochs from five audited seeds per model (mean and sample SD); it shows validation data, not held-out test performance. Python plotting code and the aggregate epoch CSV are in [`scripts/plot_results.py`](scripts/plot_results.py), [`scripts/build_training_history_summary.py`](scripts/build_training_history_summary.py), and [`results/five_seed_comparison/training_history_summary.csv`](results/five_seed_comparison/training_history_summary.csv).
+
 The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, and conditional paired bootstrap intervals are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
 
 ### Published LiTS comparison
 
-For context, Song et al. ([Sensors 2025, 25, 1814](https://doi.org/10.3390/s25061814), Tables 7–8) report LiTS liver Dice 0.972 and tumor Dice 0.729 for ELANRes-MSCA-UNet, with tumor precision 0.564 and recall 0.508. Their Table 4 reports a U-Net tumor Dice of 0.583. Our ACET-full (ours) has higher numerical tumor Dice, precision and recall under the present five-seed protocol; the comparison is descriptive because the split, preprocessing, inference region and aggregation differ. Song et al. also report R2U-Net tumor Dice 0.683 in Table 8; it is not the same as a plain U-Net.
+For context, Song et al. ([Sensors 2025, 25, 1814](https://doi.org/10.3390/s25061814), Tables 7–8) report LiTS liver Dice 0.972 and tumor Dice 0.729 for ELANRes-MSCA-UNet, with tumor precision 0.564 and recall 0.508. Their Table 4 reports a U-Net tumor Dice of 0.583. ACET-full (ours) is numerically higher than those published rows in tumor Dice, precision and recall; within our own runs, the anatomy-off and 3D U-Net variants have higher pooled Dice and precision, and verification-off has marginally higher recall. The comparison is descriptive because the split, preprocessing, inference region and aggregation differ. Song et al. also report R2U-Net tumor Dice 0.683 in Table 8; it is not the same as a plain U-Net.
 
 | LiTS method | Source | Liver Dice | Tumor Dice | Tumor precision | Tumor recall |
 |---|---|---:|---:|---:|---:|

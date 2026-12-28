@@ -46,3 +46,13 @@ The primary evaluation uses a fixed Stage 1 ROI probability cutoff of 0.30 with 
 ## Result files
 
 `results/five_seed_comparison/` contains LiTS-only seed summaries, lesion-size aggregates, efficiency records, and training checks. `results/colorectal_evaluation/` contains aggregate external metrics, paired intervals, checkpoint hashes, and the non-identifying audit summary. Patient-level files, raw images, and patient identifiers are not included.
+
+## Plotting the released results
+
+The publication figures are generated with Python/Matplotlib from the aggregate CSV exports. From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/plot_results.py --results results --output assets/figures
+```
+
+This regenerates the LiTS Dice, precision/recall, lesion-size, ASD/HD95, and RVD figures. The five-seed validation-history plot uses `results/five_seed_comparison/training_history_summary.csv`, a non-patient-level summary of the audited 20-epoch histories. In the original project workspace, regenerate that summary with `scripts/build_training_history_summary.py --history-root ..\new_5_seeds` before plotting. The release source history audit records contiguous 20-epoch logs for seeds 44--48 for all four variants.

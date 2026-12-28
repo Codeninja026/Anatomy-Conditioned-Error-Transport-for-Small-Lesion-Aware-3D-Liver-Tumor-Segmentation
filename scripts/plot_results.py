@@ -11,7 +11,10 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ("full", "anatomy_off", "verification_off", "unet")
-LABELS = ("ACET-Net", "Anatomy off", "Verification off", "U-Net")
+LABELS = ("ACET-full (ours)", "ACET-anatomy-off (ours)",
+          "ACET-verification-off (ours)", "3D U-Net (ours)")
+AXIS_LABELS = ("ACET-full\n(ours)", "ACET-anatomy-\noff (ours)",
+               "ACET-verification-\noff (ours)", "3D U-Net\n(ours)")
 
 
 def read_rows(path):
@@ -34,7 +37,7 @@ def plot_seed_dice(rows, output):
         ax.errorbar(index, mean(scores), yerr=stdev(scores) if len(scores) > 1 else 0,
                     fmt="k_", capsize=5, zorder=4)
     ax.set(title="LiTS held-out test, full-volume inference, no TTA",
-           ylabel="Voxel-pooled tumor Dice", xticks=range(len(LABELS)), xticklabels=LABELS)
+           ylabel="Voxel-pooled tumor Dice", xticks=range(len(LABELS)), xticklabels=AXIS_LABELS)
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(output / "lits_tumor_dice.png", dpi=180)
@@ -95,9 +98,80 @@ def plot_surface(rows, output):
                 ax.scatter([index] * len(vals), vals, s=22)
                 ax.errorbar(index, mean(vals), yerr=stdev(vals) if len(vals) > 1 else 0,
                             fmt="k_", capsize=4)
-        ax.set(title=title, xticks=range(len(LABELS)), xticklabels=LABELS)
+        ax.set(title=title, xticks=range(len(LABELS)), xticklabels=AXIS_LABELS)
         ax.grid(axis="y", alpha=.25)
     fig.tight_layout(); fig.savefig(output / "lits_surface.png", dpi=180); plt.close(fig)
+
+
+def plot_rvd(rows, output):
+    values = defaultdict(list)
+    for row in rows:
+        if (row["condition"] == "lits_without_tta" and row["cls"] == "tumor"
+                and row["aggregation"] == "pooled" and row["metric"] == "rvd"):
+            values[row["variant"]].append(100.0 * float(row["value"]))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    for index, (variant, label) in enumerate(zip(VARIANTS, LABELS)):
+        scores = values[variant]
+        if not scores:
+            continue
+        ax.scatter([index] * len(scores), scores, s=24, zorder=3)
+        ax.errorbar(index, mean(scores), yerr=stdev(scores) if len(scores) > 1 else 0,
+                    fmt="k_", capsize=5, zorder=4)
+    ax.axhline(0, color="black", linewidth=.8, alpha=.7)
+    ax.set(title="LiTS tumor relative volume difference, no TTA",
+           ylabel="Voxel-pooled RVD (%)", xticks=range(len(LABELS)), xticklabels=AXIS_LABELS)
+    ax.grid(axis="y", alpha=.25)
+    fig.tight_layout(); fig.savefig(output / "lits_rvd.png", dpi=180); plt.close(fig)
+
+
+def plot_surface_rvd(rows, output):
+    metrics = (("asd_mm", "Tumor ASD (mm)", "patient_mean"),
+               ("hd95_mm", "Tumor HD95 (mm)", "patient_mean"),
+               ("rvd", "Tumor RVD (%)", "pooled"))
+    fig = plt.figure(figsize=(8.0, 6.2))
+    grid = fig.add_gridspec(2, 2, height_ratios=(1, 1.15), hspace=.38, wspace=.25)
+    axes = (fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1]),
+            fig.add_subplot(grid[1, :]))
+    for ax, (metric, title, aggregation) in zip(axes, metrics):
+        for index, (variant, label) in enumerate(zip(VARIANTS, LABELS)):
+            vals = [float(row["value"]) * (100 if metric == "rvd" else 1)
+                    for row in rows if row["condition"] == "lits_without_tta"
+                    and row["cls"] == "tumor" and row["aggregation"] == aggregation
+                    and row["metric"] == metric and row["variant"] == variant
+                    and row["value"] not in (None, "")]
+            if vals:
+                ax.scatter([index] * len(vals), vals, s=15, zorder=3)
+                ax.errorbar(index, mean(vals), yerr=stdev(vals) if len(vals) > 1 else 0,
+                            fmt="k_", capsize=3, zorder=4)
+        if metric == "rvd":
+            ax.axhline(0, color="black", linewidth=.7, alpha=.7)
+        ax.set(title=title, xticks=range(len(LABELS)), xticklabels=AXIS_LABELS)
+        ax.tick_params(axis="x", labelsize=8)
+        ax.grid(axis="y", alpha=.23)
+    fig.subplots_adjust(left=.09, right=.98, top=.94, bottom=.08)
+    fig.savefig(output / "lits_surface_rvd.png", dpi=180); plt.close(fig)
+
+
+def plot_training_history(summary_path, output):
+    if not summary_path.exists():
+        return
+    summary = read_rows(summary_path)
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    for variant, label in zip(VARIANTS, LABELS):
+        rows = sorted((row for row in summary if row["variant"] == variant),
+                      key=lambda row: int(row["epoch"]))
+        if not rows:
+            continue
+        epochs = [int(row["epoch"]) for row in rows]
+        means = [float(row["mean_val_tumor_dice"]) for row in rows]
+        sds = [float(row["sd_val_tumor_dice"]) for row in rows]
+        ax.plot(epochs, means, marker="o", markersize=2.5, linewidth=1.5, label=label)
+        ax.fill_between(epochs, [m - s for m, s in zip(means, sds)],
+                        [m + s for m, s in zip(means, sds)], alpha=.12)
+    ax.set(title="LiTS validation tumor Dice across training epochs",
+           xlabel="Epoch", ylabel="Validation tumor Dice", xlim=(1, 20), ylim=(0, 1))
+    ax.grid(alpha=.25); ax.legend(fontsize=7, ncol=2)
+    fig.tight_layout(); fig.savefig(output / "lits_training_history.png", dpi=180); plt.close(fig)
 
 
 def main():
@@ -111,6 +185,10 @@ def main():
     plot_lesions(read_rows(args.results / "five_seed_comparison" / "all_lesions_per_seed.csv"), args.output)
     plot_precision_recall(metric_rows, args.output)
     plot_surface(metric_rows, args.output)
+    plot_rvd(metric_rows, args.output)
+    plot_surface_rvd(metric_rows, args.output)
+    plot_training_history(args.results / "five_seed_comparison" / "training_history_summary.csv",
+                          args.output)
 
 
 if __name__ == "__main__":

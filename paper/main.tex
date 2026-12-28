@@ -33,24 +33,16 @@ The colorectal DICOM audit documents the SEG selection policy and exclusions;
 image-level independence from LiTS is not claimed.
 \end{abstract}
 \section{Introduction}
-Liver tumors vary in size, contrast, morphology, and proximity to vessels or organ boundaries. Automated delineation is therefore not simply a matter of classifying isolated voxels: a segmentation system must use fine local evidence while maintaining spatial consistency over a three-dimensional volume. Deep encoder--decoder networks are a common approach to biomedical segmentation. U-Net combines contracting and expanding paths through skip connections, while 3D U-Net and V-Net extend this design to volumetric data and overlap-oriented learning \citep{ronneberger2015unet,cicek2016unet,milletari2016vnet}. These structures offer a practical balance between local detail and contextual representation.
+Liver tumors vary in size, contrast, morphology and proximity to vessels or organ boundaries. CT segmentation must combine local lesion evidence with three-dimensional anatomical context. U-Net and its volumetric extensions provide this context through encoder--decoder pathways and skip connections \citep{ronneberger2015unet,cicek2016unet,milletari2016vnet}.
 
-A standard skip connection supplies high-resolution encoder features to the decoder. It does not necessarily express, as an explicit intermediate quantity, whether the encoder's local evidence supports or conflicts with the decoder's current interpretation. This observation motivates Anatomy-Conditioned Error Transport (ACET), the skip mechanism studied here. ACET projects encoder and decoder features to comparable scalar fields, forms a signed discrepancy, modulates that discrepancy by a learned liver-anatomy probability, and transports the positive and negative parts through distinct learned operators. A verifier estimates whether the candidate update reduces the projected disagreement and attenuates it otherwise. The mechanism is intended to focus representational updates on plausible organ regions and to preserve directional information in feature mismatch. This is a design rationale; the present results do not demonstrate a clinical or causal advantage.
+Standard skip connections pass high-resolution encoder features to the decoder but do not explicitly represent whether those features agree with the decoder's current interpretation. Anatomy-Conditioned Error Transport (ACET) addresses this design question by projecting encoder and decoder features to scalar fields, forming a signed discrepancy, gating it with a learned liver probability, and transporting its positive and negative parts through separate operators. A verifier attenuates a candidate update when projected disagreement does not decrease. These choices are design motivations; the experiments do not establish a clinical or causal advantage.
 
-We compare full ACET-Net, anatomy-off and verification-off variants with a
-plain 3D U-Net using five training seeds on the same patient split. We report
-pooled and patient-level metrics, lesion-size outcomes, surface distances and
-computational cost. The design tests whether the proposed mechanisms yield
-measurable benefits under the documented protocol. Architecture differences
-between ACET-Net and plain U-Net extend beyond the transport mechanism, so their
-comparison alone cannot isolate its causal contribution.
+We compare ACET-full, two component ablations, and a plain 3D U-Net across five seeds on one fixed patient split. Evaluation includes voxel-pooled and patient-macro metrics, lesion-size outcomes, surface distances, and approximate compute time. Because the U-Net differs from ACET-Net beyond the transport cell, this comparison does not isolate the cell's causal effect.
 
-\begin{figure}[!b]\centering
-\includegraphics[width=.42\linewidth]{figures/intro_ct_pair.png}
-\caption{Two representative axial LiTS CT inputs. (a) Small-lesion example
-(LiTS-012, largest reference lesion 8.8 mm); (b) large-lesion example
-(LiTS-044, largest reference lesion 56.8 mm). Patient identifiers are public
-LiTS case labels, not clinical identifiers.}
+\begin{figure}[H]\centering
+\includegraphics[width=.32\linewidth]{figures/intro_ct_pair.png}
+\caption{Two axial LiTS inputs: (a) small-lesion case LiTS-012 (8.8 mm);
+(b) large-lesion case LiTS-044 (56.8 mm). These are public benchmark case IDs.}
 \label{fig:intro-ct}
 \end{figure}
 
@@ -202,20 +194,24 @@ ACET-verification-off (ours) & $0.952\pm 0.002$ & $0.741\pm 0.017$ & $0.746\pm 0
 Points are seed values and whiskers show mean plus or minus sample SD.}
 \end{figure}
 \begin{table}[htbp]\centering\small
-\caption{LiTS tumor HD95 under full-volume inference without TTA. Values are
-the mean and sample SD of the patient-macro seed means, in mm.}
-\label{tab:lits-hd95}
-\begin{tabular}{lr}\toprule
-Model & Tumor HD95 (mm) \\\midrule
-ACET-full (ours) & $58.57\pm6.91$ \\
-ACET-anatomy-off (ours) & $52.43\pm4.70$ \\
-ACET-verification-off (ours) & $56.61\pm5.03$ \\
-3D U-Net (ours) & $50.49\pm2.19$ \\
+\caption{LiTS tumor surface and volume error without TTA. ASD and HD95 are
+patient-macro means in mm; RVD is computed from voxel-pooled tumor volumes
+within each seed and shown as a percentage. Values are mean $\pm$ sample SD.}
+\label{tab:lits-surface-rvd}
+\begin{tabular}{lrrr}\toprule
+Model & ASD (mm) & HD95 (mm) & RVD (\%) \\\midrule
+ACET-full (ours) & $27.54\pm5.60$ & $58.57\pm6.91$ & $-0.28\pm7.20$ \\
+ACET-anatomy-off (ours) & $25.34\pm2.49$ & $52.43\pm4.70$ & $-3.65\pm2.85$ \\
+ACET-verification-off (ours) & $27.44\pm5.52$ & $56.61\pm5.03$ & $-0.84\pm4.56$ \\
+3D U-Net (ours) & $26.27\pm1.70$ & $50.49\pm2.19$ & $-6.85\pm2.21$ \\
 \bottomrule\end{tabular}\end{table}
 
 The overlap and classification metrics in Table~\ref{tab:lits} are pooled
-over test voxels within each seed. HD95 is computed per patient and averaged
-over cases with defined surfaces, then summarized across five seeds.
+over test voxels within each seed. ASD and HD95 are computed per patient and
+averaged over cases with defined surfaces, then summarized across five seeds.
+RVD is calculated from the summed predicted and reference tumor voxel counts
+within each seed. The ASD and HD95 means are based on 17--18 defined cases per
+seed and variant; the RVD values are sensitive to missed or very small lesions.
 
 \subsection{Context from published studies}
 Table~\ref{tab:literature} gives selected published LiTS scores for context.
@@ -227,7 +223,7 @@ ranking across studies.
 \caption{LiTS liver-tumor comparison with the published Table 8 rows from Song et al. and the present study. Values follow the respective study protocols.}
 \label{tab:literature}
 \begin{tabular}{llrrrr}\toprule
-Method & Data & Dice & ASD & RVD & Precision / Recall \\\midrule
+Method & Data & Dice & ASD (mm) & RVD (fraction) & Precision / Recall \\\midrule
 L. Bi et al. [21] & LiTS & 0.645 & 1.006 & 0.016 & 0.316 / 0.431 \\
 J. Zou et al. [16] & LiTS & 0.702 & 1.189 & 5.921 & 0.148 / 0.479 \\
 X. Li et al. [17] & LiTS & 0.686 & 1.073 & 5.164 & 0.436 / 0.515 \\
@@ -241,19 +237,22 @@ RIU-Net [38] & LiTS & 0.716 & 1.024 & 0.121 & 0.537 / 0.489 \\
 RHEU-Net [26] & LiTS & 0.702 & -- & -- & -- \\
 ELANRes-MSCA-UNet & LiTS & 0.729 & 1.012 & 0.021 & 0.564 / 0.508 \\
 U-Net (Song et al., Table 4) & LiTS & 0.583 & 1.130 & 0.031 & 0.552 / 0.383 \\
-ACET-full (ours) & LiTS & 0.737 & -- & -- & 0.741 / 0.735 \\
-ACET-anatomy-off (ours) & LiTS & 0.746 & -- & -- & 0.761 / 0.733 \\
-ACET-verification-off (ours) & LiTS & 0.741 & -- & -- & 0.746 / 0.738 \\
-3D U-Net (ours) & LiTS & 0.746 & -- & -- & 0.774 / 0.721 \\
+ACET-full (ours) & LiTS & 0.737 & $27.54\pm5.60$ & $-0.003\pm0.072$ & 0.741 / 0.735 \\
+ACET-anatomy-off (ours) & LiTS & 0.746 & $25.34\pm2.49$ & $-0.036\pm0.029$ & 0.761 / 0.733 \\
+ACET-verification-off (ours) & LiTS & 0.741 & $27.44\pm5.52$ & $-0.008\pm0.046$ & 0.746 / 0.738 \\
+3D U-Net (ours) & LiTS & 0.746 & $26.27\pm1.70$ & $-0.068\pm0.022$ & 0.774 / 0.721 \\
 \bottomrule\end{tabular}\end{table}
 The published rows are transcribed from Table 8 of Song et al. (with their
-Table 4 U-Net row added for the requested baseline comparison). ACET-full
-(ours) has the highest Dice, precision and recall among the displayed rows;
-the anatomy-off and 3D U-Net variants have slightly higher Dice and precision
-within our own experiment. Our release reports HD95 rather than ASD and does
-not use the same RVD aggregation, so those cells are intentionally marked
-``--''. Different patient splits, preprocessing, inference regions and metric
-aggregation prevent a direct state-of-the-art or clinical-superiority claim.
+Table 4 U-Net row added for the requested baseline comparison). Among those
+published rows, ACET-full (ours) has the highest tumor Dice, precision and
+recall. Within our experiment, anatomy-off and 3D U-Net have slightly higher
+pooled Dice and precision, while verification-off has slightly higher pooled
+recall. We report patient-macro ASD and voxel-pooled RVD, whereas published
+rows follow their own aggregation and surface-distance implementations. The
+large numerical ASD difference is therefore a protocol warning, not evidence
+of a direct ranking. Patient splits, preprocessing, inference regions and
+metric aggregation prevent a direct state-of-the-art or clinical-superiority
+claim.
 
 \begin{table}[htbp]\centering\small
 \caption{Approximate wall-clock budget for the five-seed experiments.}
@@ -343,13 +342,36 @@ tumor regions are localized; the error map makes residual false-negative
 boundary pixels visible. This is an illustrative slice rather than an
 additional test statistic, and the cohort-level tables remain authoritative.
 \begin{figure}[htbp]\centering
-\includegraphics[width=.98\linewidth]{figures/qualitative_best_case.png}
+\includegraphics[width=.72\linewidth]{figures/qualitative_best_case.png}
 \caption{Compact qualitative result for LiTS-044 from the frozen ACET-full
 seed-44 evaluation. From left to right: CT input, reference mask, ACET
 prediction, and tumor error map (true positive red, false positive green,
 false negative blue). The displayed slice belongs to the large-lesion group
 (largest reference lesion 56.8 mm).}
 \label{fig:qualitative-best}
+\end{figure}
+\subsection{Training history and error profiles}
+The validation curves in Figure~\ref{fig:training-history} summarize tumor
+Dice on the fixed LiTS validation split across the five training seeds. The
+shaded band is one sample SD across seeds at each epoch. These curves describe
+validation behavior only; checkpoint selection followed the saved per-run
+selection score and did not use held-out test results. Figure~\ref{fig:surface-rvd}
+shows the corresponding held-out surface and volume-error summaries. The RVD
+panel uses voxel-pooled counts, while ASD and HD95 use patient means over cases
+with defined surfaces.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{figures/lits_surface_rvd.png}
+\caption{LiTS tumor surface and volume error under full-volume inference
+without TTA. Dots show seed values and bars show mean $\pm$ sample SD. ASD and
+HD95 are patient-macro distances in mm; RVD is voxel-pooled and shown in percent.}
+\label{fig:surface-rvd}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\linewidth]{figures/lits_training_history.png}
+\caption{Validation tumor Dice over 20 training epochs. Curves show the mean
+across five seeds and shaded regions show $\pm$ one sample SD. Validation data
+are separate from the 20-case held-out LiTS test set.}
+\label{fig:training-history}
 \end{figure}
 \begin{table}[htbp]\centering\small
 \caption{Reproducibility checklist for the reported release.}
