@@ -33,6 +33,11 @@ The colorectal DICOM audit documents the SEG selection policy and exclusions;
 image-level independence from LiTS is not claimed.
 \end{abstract}
 \section{Introduction}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.38\linewidth]{figures/intro_ct_sample.png}
+\caption{Representative axial LiTS CT slice illustrating the input modality. This benchmark example is shown before segmentation overlays.}
+\label{fig:intro-ct}
+\end{figure}
 Liver tumors vary in size, contrast, morphology, and proximity to vessels or organ boundaries. Automated delineation is therefore not simply a matter of classifying isolated voxels: a segmentation system must use fine local evidence while maintaining spatial consistency over a three-dimensional volume. Deep encoder--decoder networks are a common approach to biomedical segmentation. U-Net combines contracting and expanding paths through skip connections, while 3D U-Net and V-Net extend this design to volumetric data and overlap-oriented learning \citep{ronneberger2015unet,cicek2016unet,milletari2016vnet}. These structures offer a practical balance between local detail and contextual representation.
 
 A standard skip connection supplies high-resolution encoder features to the decoder. It does not necessarily express, as an explicit intermediate quantity, whether the encoder's local evidence supports or conflicts with the decoder's current interpretation. This observation motivates Anatomy-Conditioned Error Transport (ACET), the skip mechanism studied here. ACET projects encoder and decoder features to comparable scalar fields, forms a signed discrepancy, modulates that discrepancy by a learned liver-anatomy probability, and transports the positive and negative parts through distinct learned operators. A verifier estimates whether the candidate update reduces the projected disagreement and attenuates it otherwise. The mechanism is intended to focus representational updates on plausible organ regions and to preserve directional information in feature mismatch. This is a design rationale; the present results do not demonstrate a clinical or causal advantage.
@@ -325,6 +330,38 @@ ACET-anatomy-off (ours) & 0.710 / 0.454 & 0.951 / 0.675 & 0.966 / 0.756 \\
 ACET-verification-off (ours) & 0.710 / 0.462 & 0.944 / 0.679 & 0.960 / 0.759 \\
 3D U-Net (ours) & 0.702 / 0.445 & 0.936 / 0.678 & 0.971 / 0.754 \\
 \bottomrule\end{tabular}\end{table}
+\section{Qualitative analysis}
+Figure~\ref{fig:qualitative-five} shows five representative LiTS test cases from
+the seed-44 evaluation export. Cases were selected before looking at model
+scores using the largest ground-truth lesion diameter, covering the small,
+medium and large lesion groups without cherry-picking a successful prediction.
+The CT column shows the input slice, the reference column shows liver and tumor
+labels, and the final column shows the ACET prediction. The examples illustrate
+close liver contours and well-localized tumors while making residual boundary
+differences visible in multifocal and large-lesion cases. This figure is
+qualitative and does not replace the patient-level metrics or uncertainty
+intervals.
+\begin{figure}[p]\centering
+\includegraphics[width=.98\linewidth]{figures/qualitative_five_cases.png}
+\caption{Cropped qualitative LiTS examples from the frozen ACET-full seed-44
+evaluation. Each row contains CT, reference mask and ACET prediction for one
+case. Rows span the predefined small (<15 mm), medium (15--40 mm) and large
+(>40 mm) lesion groups; selection used ground-truth lesion size only.}
+\label{fig:qualitative-five}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\caption{Reproducibility checklist for the reported release.}
+\label{tab:repro-check}
+\begin{tabular}{p{.28\linewidth}p{.63\linewidth}}\toprule
+Item & Fixed release specification \\\midrule
+Internal cohort & LiTS only; 131 patients split 83/28/20 with split seed 42. \\
+External cohort & 180 prepared colorectal cases from the TCIA collection; evaluation only. \\
+Model variants & ACET-full, anatomy-off, verification-off and 3D U-Net, each with seeds 44--48. \\
+Inference & Full-volume LiTS reconstruction; predicted-ROI colorectal inference; no TTA. \\
+Metrics & LiTS voxel-pooled overlap; colorectal patient-macro means; HD95 reported in mm. \\
+Artifacts & Source, figures and aggregate results on GitHub; frozen checkpoints and hashes on Hugging Face. \\
+\bottomrule\end{tabular}\end{table}
+
 \section{Discussion and Limitations}
 The full model achieved the highest mean colorectal tumor Dice, although
 the difference from either component ablation was small. Verification-off
@@ -350,4 +387,32 @@ The release reports aggregate results and audit counts rather than raw source
 images or patient-level identifiers.
 \bibliographystyle{plainnat}
 \bibliography{references}
+\clearpage
+\appendix
+\section{Release audit and qualitative reading guide}
+The release was checked after compilation and packaging. The checklist below
+records the boundaries that matter when reproducing or interpreting the figures
+and tables. It is included to make the manuscript self-contained rather than
+to introduce additional experiments.
+\begin{table}[htbp]\centering\small
+\caption{Post-compilation release checks.}
+\label{tab:appendix-audit}
+\begin{tabular}{p{.34\linewidth}p{.56\linewidth}}\toprule
+Check & Recorded outcome \\\midrule
+Manuscript build & Tectonic compilation completed successfully; the distributed PDF is the compiled source. \\
+Qualitative selection & Five seed-44 LiTS cases selected by ground-truth lesion size before inspecting predictions. \\
+Data boundary & LiTS is the training/internal cohort; colorectal is external evaluation only. \\
+Inference boundary & No test-time augmentation in the primary tables; LiTS uses full-volume reconstruction and colorectal uses predicted ROIs. \\
+Uncertainty & Colorectal paired intervals average differences across matched patients and condition on the five trained seeds. \\
+Public artifacts & GitHub contains code, figures and aggregates; Hugging Face contains frozen checkpoints and SHA-256 records. \\
+Privacy & The public release excludes raw patient images and patient-level colorectal identifiers. \\
+\bottomrule\end{tabular}\end{table}
+
+The qualitative panels should be read as examples of spatial behavior, not as
+additional held-out scores. The reference and prediction overlays share the
+same CT slice and color convention across rows, while the quantitative tables
+remain the authoritative source for cohort-level comparison. In particular,
+the visually close contours in a single case do not remove the limitations of
+the fixed patient split, annotation conversion, and conditional bootstrap
+analysis described in the main text.
 \end{document}
