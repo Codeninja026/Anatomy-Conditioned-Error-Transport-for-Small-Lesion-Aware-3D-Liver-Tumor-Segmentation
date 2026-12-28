@@ -1,10 +1,7 @@
-# Evaluation results
+# Results
 
-`model_comparison.csv`, `per_seed_metrics.csv` and `per_seed_lesions.csv` contain
-the primary summaries. `bootstrap.csv` contains paired patient-resampling
-intervals. `efficiency.csv` records the archived measurements.
+`five_seed_comparison/` contains LiTS-only per-seed summaries, lesion-size aggregates, efficiency records, training checks, and paired comparisons.
 
-The primary external summary excludes the identified overlap. The historical
-`comparison/` audit includes all 20 external cases, so its numbers can differ.
-Lesion-size aggregates are used because individual lesion hit flags have a
-documented export inconsistency. See the paper for interpretation and limits.
+`colorectal_evaluation/` contains audited aggregate external results, paired intervals, checkpoint hashes, and data-integrity notes. It does not contain source images or patient-level outputs.
+
+The seed evaluation ZIPs preserve LiTS summaries and model metadata. The release omits patient-level files, source images, and external cohort results from these historical archives.

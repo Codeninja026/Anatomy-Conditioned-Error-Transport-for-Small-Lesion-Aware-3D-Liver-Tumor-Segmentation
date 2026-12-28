@@ -1,86 +1,48 @@
-# Reproducing and using ACET-Net
+# Reproducing ACET-Net
 
-## Environment and data
+## Environment and LiTS data
 
-Use Python 3.14 in a virtual environment and install `requirements.txt`. The requirements pin the CUDA build of PyTorch. Windows examples below use PowerShell from the repository root.
+Use Python 3.14 and the CUDA PyTorch build from `requirements.txt`.
 
-    python -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-Acquire LiTS and 3DIRCADb from their original sources under the terms in [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md). The [combined Kaggle copy](https://www.kaggle.com/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined) is also documented. Place all 131 labelled LiTS pairs under dataset/Lits or another data root. The loader expects volume-N.nii and segmentation-N.nii. The 3DIRCADb DICOM folders are for external evaluation only.
-
-The split uses seed 42 for 83 training, 28 validation and 20 held-out LiTS cases. Preprocessing uses a [-100, 250] HU window, 256 × 256 in-plane size and 1.5 mm slice spacing. Cache files are reused by existence. Choose a fresh cache directory if preprocessing changes.
-
-## Install the Python package
-
-After installing requirements, install the repository into the same environment so imports work outside the repository directory.
-
-    .\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
-
-The package exposes the flat src namespace, including src.model.get_model. Use the CUDA PyTorch installation from requirements.txt. The project also supports running modules directly from the repository root.
-
-## Load an inference model
-
-Download the matching configuration and weights for the desired seed and variant. For example,
-
-    hf download Codeninja026/Liver_Tumor_Segmentation_Models_ACET full/seed_44/best.pt full/seed_44/config.json --local-dir acet_models
-
-The following example constructs the model and runs a synthetic patch. For a real CT, apply the same preprocessing and use the volume reconstruction code.
-
-    import json
-    import torch
-    from src.model import get_model
-
-    config = json.load(open("acet_models/full/seed_44/config.json", encoding="utf-8"))
-    model = get_model(1, config["base_channels"], config["architecture"],
-                      config.get("cerc_mode", "signed"), config.get("dropout", 0.0),
-                      config.get("cerc_dropout", 0.0), config["ablation"])
-    weights = torch.load("acet_models/full/seed_44/best.pt", map_location="cpu", weights_only=True)
-    model.load_state_dict(weights["model"], strict=True)
-    model.eval()
-    with torch.no_grad():
-        logits = model(torch.zeros(1, 1, 16, 64, 64))["logits"]
-
-Inference exports contain model weights without optimizer state. Use the training archives for resuming a run. The Stage 1 localizer and the web cascade have separate inputs and patch handling. See the web app guide.
+Place the 131 labelled LiTS pairs as `volume-N.nii` and `segmentation-N.nii` beneath `dataset/Lits`. The combined Kaggle dataset has legacy non-LiTS material; use only the LiTS subdirectory for training. The fixed split uses seed 42 with 83 training, 28 validation, and 20 test cases. Preprocessing clips CT values to [-100, 250] HU, resamples in-plane to 256 × 256, and targets 1.5 mm z spacing. Clear the cache if preprocessing changes.
 
 ## Training
 
-Stage 1 is a binary union localizer. Train it with a plain 3D U-Net. Stage 2 uses the ROI boxes in assets/stage1/roi_manifest.json, recovered from the archived project bundle. These boxes match the local Stage 1 manifest. If regenerating them, use the selected Stage 1 checkpoint and record the threshold and padding.
+Stage 1 is a binary foreground localizer. Train it as a plain 3D U-Net with the foreground union loss. Stage 2 trains ACET-Net on LiTS using ROI-guided patch sampling. See [how_to_train.md](how_to_train.md) and [NewArchitecture.md](NewArchitecture.md) for canonical commands and architecture details.
 
-    .\.venv\Scripts\python.exe -m src.train --run stage1 --architecture unet --base-channels 16 --stage1 --epochs 40 --batch-size 1 --val-batch-size 2 --patch-depth 16 --patch-height 128 --patch-width 128 --workers 0
-    .\.venv\Scripts\python.exe -m src.generate_rois --stage1-run runs/stage1 --out runs/roi_manifest.json --data-root dataset --threshold 0.05 --pad-mm 50
+The five-seed experiments used seeds 44–48, the same patient split, and 20 epochs. Checkpoint selection used validation data. The held-out LiTS test set and colorectal cohort do not tune thresholds or select checkpoints. Resumed training may not reproduce bitwise weights because every RNG state was not stored.
 
-For each seed 44–48, run the following with the desired ablation set to full, anatomy_off or verification_off. Use a new run name for each experiment.
+## Checkpoints
 
-    .\.venv\Scripts\python.exe -m src.train --run acet_stage2_5seed/seed_44 --architecture acet --ablation full --seed 44 --epochs 20 --batch-size 2 --val-batch-size 2 --base-channels 32 --patch-depth 32 --patch-height 128 --patch-width 128 --max-train-patches 64 --patience 20 --roi-manifest assets/stage1/roi_manifest.json --workers 0
+The [Hugging Face repository](https://huggingface.co/Codeninja026/Liver_Tumor_Segmentation_Models_ACET) contains inference exports and configurations for full, anatomy-off, verification-off, and U-Net models, plus the Stage 1 localizer. `model_index.json` records training checkpoint hashes. Use `hf download` to retrieve a selected checkpoint and its matching configuration.
 
-The recorded runs used two workers in the archived configurations. The Windows command uses zero workers. Training is stochastic and the archived resume state does not capture all random-number-generator state. Exact bitwise retraining is therefore not established. The original configurations and histories are in [results/training_records](results/training_records/) and in the training ZIPs.
+## LiTS evaluation
 
-## Evaluate the archived checkpoints
+Evaluate a validation-selected `best.pt` checkpoint on the fixed LiTS test split without TTA:
 
-Download the two final training archives and model index. They require substantial disk space.
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate --run <run-name> --split test --checkpoint best.pt
+```
 
-    hf download Codeninja026/Liver_Tumor_Segmentation_Models_ACET training_archives/full_model_10_20_final.zip training_archives/trained_ablations_10_20_final.zip model_index.json --local-dir acet_models
+Inference reconstructs full volumes from overlapping patches. The reported overlap metrics pool voxel counts within each seed, then summarize the five seed-level values as mean and sample SD. Surface metrics are computed per patient and averaged over defined surfaces.
 
-Prepare a separate bundle per variant. The script extracts only the selected best checkpoints, configurations and histories, and verifies each checkpoint against the model index. The output directory must be new.
+## Colorectal external evaluation
 
-    .\.venv\Scripts\python.exe scripts/prepare_evaluation_bundle.py --archives acet_models/training_archives --index acet_models/model_index.json --variant full --output bundles/full
-    .\.venv\Scripts\python.exe -m src.paper_evaluate --bundle-root bundles/full --data-root dataset --cache-root cache/lits_cache --ircadb-root dataset/3Dircadb1 --output-root evaluation/full
+Download the TCIA Colorectal-Liver-Metastases collection or its [Kaggle preparation copy](https://www.kaggle.com/datasets/codeninjalucky/colorectal-liver-tumor-dataset). Keep the DICOM data outside the repository. Convert the CT and linked SEG objects with the geometry-aware converter. The primary reference policy uses `SegmentAlgorithmType=MANUAL`; automatic and semiautomatic segmentations are not combined with the manual masks.
 
-To recreate an inference export from a prepared bundle, run
+```powershell
+.\.venv\Scripts\python.exe -m src.prepare_colorectal --data <dicom-directory> --out <prepared-directory>
+.\.venv\Scripts\python.exe -m src.evaluate_colorectal --data <prepared-directory> --models <frozen-models> --work <evaluation-output> --variants full,anatomy_off,verification_off,unet --seeds 44,45,46,47,48 --batch-size 2
+.\.venv\Scripts\python.exe scripts/build_colorectal_release.py --work <evaluation-output> --models <frozen-models> --model-index <model_index.json> --output results/colorectal_evaluation
+```
 
-    .\.venv\Scripts\python.exe scripts/export_inference.py --bundle bundles/full --index acet_models/model_index.json --variant full --seed 44 --output exports/full_seed_44
+The primary evaluation uses a fixed Stage 1 ROI probability cutoff of 0.30 with a 50 mm margin, argmax Stage 2 labels, and no TTA. No threshold is tuned on colorectal data. Metrics are patient-macro within each seed, then summarized across seeds. This differs from LiTS voxel-pooled full-volume inference. The paired bootstrap averages each patient's paired differences over the five trained seeds before resampling patients. Its intervals condition on those seeds and this cohort; they do not measure new training-split uncertainty. The data audit and known limitations are documented in `results/colorectal_evaluation/README.md`.
 
-This verifies the original training checkpoint and exports its model tensors and portable configuration. The serialized file checksum can differ from the published inference export. Compare tensors for equivalence.
+## Result files
 
-Repeat with the anatomy_off and verification_off variants and distinct output directories. The evaluator converts the 3DIRCADb patient folders automatically. The full evaluation requires CUDA and both source datasets. The archived protocol evaluates 20 external cases. The paper aggregation excludes the identified overlap and reports 19 in the primary external summary.
-
-## Study results
-
-The [evaluation archives](results/seed_evaluations/) include all four models,
-including the [plain U-Net baseline](results/seed_evaluations/unet/).
-The [five-seed comparison](results/five_seed_comparison/) contains pooled and
-patient-level metrics, lesion-size summaries, efficiency and bootstrap results.
-Model checkpoints are available on
-[Hugging Face](https://huggingface.co/Codeninja026/Liver_Tumor_Segmentation_Models_ACET).
-The primary external analysis excludes one documented duplicate and uses 19 cases.
+`results/five_seed_comparison/` contains LiTS-only seed summaries, lesion-size aggregates, efficiency records, and training checks. `results/colorectal_evaluation/` contains aggregate external metrics, paired intervals, checkpoint hashes, and the non-identifying audit summary. Patient-level files, raw images, and patient identifiers are not included.

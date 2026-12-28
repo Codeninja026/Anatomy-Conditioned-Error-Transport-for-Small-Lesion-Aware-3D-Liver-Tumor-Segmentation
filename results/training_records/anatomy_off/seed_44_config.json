@@ -1,7 +1,7 @@
 {
-  "data_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset",
+  "data_root": "dataset",
   "output_root": "/kaggle/working/acet_stage2_anatomy_off_5_seeds/runs",
-  "cache_root": "/kaggle/input/datasets/codeninjalucky/lits-cache/cache/lits_cache",
+  "cache_root": "cache/lits_cache",
   "seed": 44,
   "epochs": 20,
   "batch_size": 2,
@@ -19,7 +19,7 @@
   "base_channels": 32,
   "architecture": "acet",
   "stage1": false,
-  "roi_manifest": "/kaggle/input/models/codeninjalucky/acet-anatomy-off-10-20/pytorch/default/1/assets/stage1/roi_manifest.json",
+  "roi_manifest": "assets/stage1/roi_manifest.json",
   "drive_folder_id": "",
   "drive_path": "acet_ablation_5seed/anatomy_off/seed_44",
   "drive_sync_every": 1,

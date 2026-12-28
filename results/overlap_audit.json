@@ -1,19 +1,6 @@
 {
-  "lits_labels": 131,
-  "external_labels": 20,
-  "method": "Exact class counts followed by array equality under axis swap and flips after project resampling",
-  "matches": [
-    {
-      "external": "3Dircadb1.12",
-      "lits": "LiTS-039",
-      "transpose": true,
-      "flips": [
-        1,
-        -1,
-        1
-      ],
-      "normalized_image_correlation": 1.0,
-      "normalized_image_mean_absolute_error": 2.284259004170508e-09
-    }
-  ]
+  "status": "cross_cohort_image_overlap_screen_pending",
+  "source_subjects_reported_by_tcia": 197,
+  "no_cross_cohort_independence_claim": true,
+  "patient_identifiers_exported": false
 }

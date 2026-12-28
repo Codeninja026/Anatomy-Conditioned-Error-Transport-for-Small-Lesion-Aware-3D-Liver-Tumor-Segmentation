@@ -35,47 +35,44 @@ def lesion_size_metrics(prediction, target, spacing, patient_id=None):
     spacing = tuple(float(v) for v in spacing)
     voxel_volume = float(np.prod(spacing))
     buckets = {"small_lt_15mm": [], "medium_15_to_40mm": [], "large_gt_40mm": []}
-    for lesion_id in range(1, count + 1):
-        lesion = labels == lesion_id
-        volume_mm3 = float(lesion.sum()) * voxel_volume
+    details = []
+    # Restrict work to each component's bounding box. Building labels == id
+    # over the full volume for every lesion made this O(lesions * volume).
+    for lesion_id, slices in enumerate(ndimage.find_objects(labels), start=1):
+        if slices is None:
+            continue
+        lesion = labels[slices] == lesion_id
+        volume_mm3 = float(np.count_nonzero(lesion)) * voxel_volume
         diameter = 2.0 * (3.0 * volume_mm3 / (4.0 * np.pi)) ** (1.0 / 3.0)
         name = "small_lt_15mm" if diameter < 15.0 else ("medium_15_to_40mm" if diameter <= 40.0 else "large_gt_40mm")
         # Score each ground-truth lesion inside its own tight bounding box.
         # This includes false positives around that lesion and is a true
         # lesion-local Dice, rather than the intersection-over-GT quantity.
         coords = np.argwhere(lesion)
-        lo, hi = coords.min(0), coords.max(0) + 1
-        region = tuple(slice(int(lo[d]), int(hi[d])) for d in range(3))
-        predicted_region = prediction[region] == 2
-        target_region = lesion[region]
+        lo = np.asarray([part.start for part in slices], dtype=np.int64)
+        hi = np.asarray([part.stop for part in slices], dtype=np.int64)
+        predicted_region = prediction[slices] == 2
+        target_region = lesion
         intersection = int(np.logical_and(predicted_region, target_region).sum())
         denom = int(predicted_region.sum()) + int(target_region.sum())
         local_dice = 2.0 * intersection / denom if denom else 1.0
         buckets[name].append({"diameter_mm": diameter, "hit": bool(intersection > 0), "dice": local_dice})
-    result = {}; details = []
+        if patient_id is not None:
+            pcoords_local = np.argwhere(predicted_region)
+            pcoords = pcoords_local + lo if len(pcoords_local) else pcoords_local
+            global_coords = coords + lo
+            details.append({"patient_id": patient_id, "size_group": name, "diameter_mm": diameter,
+                            "gt_voxel_bbox_zyx": [lo.tolist(), (hi - 1).tolist()],
+                            "gt_centroid_zyx": global_coords.mean(0).tolist(), "hit": bool(len(pcoords)),
+                            "intersection_voxels": int(len(pcoords)),
+                            "predicted_inside_gt_bbox_zyx": [pcoords.min(0).tolist(), pcoords.max(0).tolist()] if len(pcoords) else None})
+    result = {}
     for name, rows in buckets.items():
         result[name] = {
             "lesions": len(rows),
             "detection_recall": sum(row["hit"] for row in rows) / len(rows) if rows else None,
             "local_dice": sum(row["dice"] for row in rows) / len(rows) if rows else None,
         }
-    for name in buckets:
-        for lesion_id in range(1, count + 1):
-            lesion = labels == lesion_id
-            volume_mm3 = float(lesion.sum()) * voxel_volume
-            diameter = 2.0 * (3.0 * volume_mm3 / (4.0 * np.pi)) ** (1.0 / 3.0)
-            bucket = "small_lt_15mm" if diameter < 15.0 else ("medium_15_to_40mm" if diameter <= 40.0 else "large_gt_40mm")
-            if bucket != name: continue
-            coords = np.argwhere(lesion)
-            lo, hi = coords.min(0), coords.max(0) + 1
-            region = tuple(slice(int(lo[d]), int(hi[d])) for d in range(3))
-            pcoords_local = np.argwhere(prediction[region] == 2)
-            pcoords = pcoords_local + lo if len(pcoords_local) else pcoords_local
-            details.append({"patient_id": patient_id, "size_group": name, "diameter_mm": diameter,
-                            "gt_voxel_bbox_zyx": [coords.min(0).tolist(), coords.max(0).tolist()],
-                            "gt_centroid_zyx": coords.mean(0).tolist(), "hit": bool(len(pcoords)),
-                            "intersection_voxels": int(len(pcoords)),
-                            "predicted_inside_gt_bbox_zyx": [pcoords.min(0).tolist(), pcoords.max(0).tolist()] if len(pcoords) else None})
     result["details"] = details
     return result
 

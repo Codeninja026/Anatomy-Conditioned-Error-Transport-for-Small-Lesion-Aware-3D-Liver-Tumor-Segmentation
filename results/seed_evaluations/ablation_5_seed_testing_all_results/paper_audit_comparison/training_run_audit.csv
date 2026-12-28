@@ -1,4 +1,4 @@
-﻿model,seed,epochs,DONE,best_epoch,best_epoch_matches_validation_score,checkpoint_hash_matches_evaluation,split_counts,same_split_all_runs,val_batch_size_saved,val_batch_size_note,metrics_history_path
+model,seed,epochs,DONE,best_epoch,best_epoch_matches_validation_score,checkpoint_hash_matches_evaluation,split_counts,same_split_all_runs,val_batch_size_saved,val_batch_size_note,metrics_history_path
 full,44,1-20 complete,PASS,18,PASS,PASS,83/28/20,PASS,,null in full configs; parser default is 2,metrics\history.json
 full,45,1-20 complete,PASS,14,PASS,PASS,83/28/20,PASS,,null in full configs; parser default is 2,metrics\history.json
 full,46,1-20 complete,PASS,19,PASS,PASS,83/28/20,PASS,,null in full configs; parser default is 2,metrics\history.json

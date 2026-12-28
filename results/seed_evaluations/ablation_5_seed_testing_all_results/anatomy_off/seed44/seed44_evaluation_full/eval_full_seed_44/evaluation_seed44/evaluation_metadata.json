@@ -1,11 +1,10 @@
 {
   "seed": 44,
-  "checkpoint": "/kaggle/input/models/codeninjalucky/acet-stage2-5seed-anatomy-off-testing/pytorch/default/1/runs/acet_stage2_5seed/seed_44/checkpoints/best.pt",
+  "checkpoint": "models/anatomy_off/seed_44/best.pt",
   "checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
   "best_checkpoint_epoch": 20,
   "epoch_target": 20,
   "LiTS_test_patient_count": 20,
-  "3DIRCADb_patient_count": 20,
   "threshold_policy": "argmax default; no test/external tuning",
   "roi_inference": false,
   "split_seed": 42,

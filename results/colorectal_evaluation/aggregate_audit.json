@@ -1,0 +1,459 @@
+{
+  "archives": 20,
+  "matched_patients": 180,
+  "seeds": [
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "means": {
+    "full": {
+      "liver_dice": 0.913895724493195,
+      "liver_precision": 0.8675757071385397,
+      "liver_recall": 0.9689258864338527,
+      "liver_hd95_mm": 48.78591502149802,
+      "tumor_dice": 0.5811570380546218,
+      "tumor_precision": 0.624709783140967,
+      "tumor_recall": 0.624054212528049,
+      "tumor_hd95_mm": 47.46802644150328,
+      "small_lt_15mm_detection_recall": 0.7022222222222222,
+      "small_lt_15mm_local_dice": 0.4592119251587753,
+      "small_lt_15mm_count": 270,
+      "medium_15_to_40mm_detection_recall": 0.9457446808510639,
+      "medium_15_to_40mm_local_dice": 0.6794272065898233,
+      "medium_15_to_40mm_count": 188,
+      "large_gt_40mm_detection_recall": 0.9714285714285714,
+      "large_gt_40mm_local_dice": 0.7671453719958831,
+      "large_gt_40mm_count": 35
+    },
+    "anatomy_off": {
+      "liver_dice": 0.9134629886616787,
+      "liver_precision": 0.8674019826934192,
+      "liver_recall": 0.9681880207372353,
+      "liver_hd95_mm": 48.195811843901254,
+      "tumor_dice": 0.5798879286700271,
+      "tumor_precision": 0.6347109012820046,
+      "tumor_recall": 0.6118014791501291,
+      "tumor_hd95_mm": 47.03276168215467,
+      "small_lt_15mm_detection_recall": 0.7096296296296296,
+      "small_lt_15mm_local_dice": 0.45353275378575353,
+      "small_lt_15mm_count": 270,
+      "medium_15_to_40mm_detection_recall": 0.951063829787234,
+      "medium_15_to_40mm_local_dice": 0.6751240157334569,
+      "medium_15_to_40mm_count": 188,
+      "large_gt_40mm_detection_recall": 0.9657142857142857,
+      "large_gt_40mm_local_dice": 0.7556323773593387,
+      "large_gt_40mm_count": 35
+    },
+    "verification_off": {
+      "liver_dice": 0.914401902966331,
+      "liver_precision": 0.8695664753244162,
+      "liver_recall": 0.9677849540431596,
+      "liver_hd95_mm": 44.43961331892758,
+      "tumor_dice": 0.5788684118739127,
+      "tumor_precision": 0.6210654666138786,
+      "tumor_recall": 0.6240368403011209,
+      "tumor_hd95_mm": 48.38789553594248,
+      "small_lt_15mm_detection_recall": 0.7103703703703704,
+      "small_lt_15mm_local_dice": 0.46224056537192815,
+      "small_lt_15mm_count": 270,
+      "medium_15_to_40mm_detection_recall": 0.9436170212765957,
+      "medium_15_to_40mm_local_dice": 0.6794576655750965,
+      "medium_15_to_40mm_count": 188,
+      "large_gt_40mm_detection_recall": 0.96,
+      "large_gt_40mm_local_dice": 0.7588307737835777,
+      "large_gt_40mm_count": 35
+    },
+    "unet": {
+      "liver_dice": 0.9097871984321474,
+      "liver_precision": 0.8630953123176062,
+      "liver_recall": 0.965426477943576,
+      "liver_hd95_mm": 50.68522809911327,
+      "tumor_dice": 0.5715518739337515,
+      "tumor_precision": 0.6225018052353074,
+      "tumor_recall": 0.6144802849714467,
+      "tumor_hd95_mm": 50.68590814875674,
+      "small_lt_15mm_detection_recall": 0.7022222222222222,
+      "small_lt_15mm_local_dice": 0.445493141930593,
+      "small_lt_15mm_count": 270,
+      "medium_15_to_40mm_detection_recall": 0.9361702127659575,
+      "medium_15_to_40mm_local_dice": 0.6778997050122997,
+      "medium_15_to_40mm_count": 188,
+      "large_gt_40mm_detection_recall": 0.9714285714285714,
+      "large_gt_40mm_local_dice": 0.7537348114159529,
+      "large_gt_40mm_count": 35
+    }
+  },
+  "paired_bootstrap": [
+    {
+      "comparison": "full minus anatomy_off",
+      "patients": 180,
+      "difference": 0.0012691093845946823,
+      "lower": -0.004691528456921705,
+      "upper": 0.007430933852467039
+    },
+    {
+      "comparison": "full minus verification_off",
+      "patients": 180,
+      "difference": 0.002288626180709127,
+      "lower": -0.0025772178310875383,
+      "upper": 0.007491516279968678
+    },
+    {
+      "comparison": "full minus unet",
+      "patients": 180,
+      "difference": 0.00960516412087033,
+      "lower": 0.0001959603247021716,
+      "upper": 0.019605006858280847
+    }
+  ],
+  "archive_metadata": [
+    {
+      "archive": "seed_44_full.zip",
+      "variant": "full",
+      "seed": 44,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_44/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_45_full.zip",
+      "variant": "full",
+      "seed": 45,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_45/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_46_full.zip",
+      "variant": "full",
+      "seed": 46,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_46/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_47_full.zip",
+      "variant": "full",
+      "seed": 47,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_47/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_48_full.zip",
+      "variant": "full",
+      "seed": 48,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_48/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_44.zip",
+      "variant": "anatomy_off",
+      "seed": 44,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_44/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_45.zip",
+      "variant": "anatomy_off",
+      "seed": 45,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_45/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_46.zip",
+      "variant": "anatomy_off",
+      "seed": 46,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_46/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_47.zip",
+      "variant": "anatomy_off",
+      "seed": 47,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_47/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_48.zip",
+      "variant": "anatomy_off",
+      "seed": 48,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_48/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_44.zip",
+      "variant": "verification_off",
+      "seed": 44,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_44/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_45.zip",
+      "variant": "verification_off",
+      "seed": 45,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_45/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_46.zip",
+      "variant": "verification_off",
+      "seed": 46,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_46/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_47.zip",
+      "variant": "verification_off",
+      "seed": 47,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_47/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_48.zip",
+      "variant": "verification_off",
+      "seed": 48,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_48/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_44.zip",
+      "variant": "unet",
+      "seed": 44,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_44/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_45.zip",
+      "variant": "unet",
+      "seed": 45,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_45/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_46.zip",
+      "variant": "unet",
+      "seed": 46,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_46/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_47.zip",
+      "variant": "unet",
+      "seed": 47,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_47/summary.json"
+      ]
+    },
+    {
+      "archive": "seed_48.zip",
+      "variant": "unet",
+      "seed": 48,
+      "tta": false,
+      "threshold": "argmax",
+      "summary_keys": [
+        "seed",
+        "summary",
+        "threshold",
+        "tta",
+        "variant"
+      ],
+      "metadata_files": [
+        "seed_48/summary.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "Checkpoint identity requires independently matching weight hashes.",
+    "Lesion aggregates were copied from summaries; voxel masks were not re-evaluated.",
+    "Bootstrap conditions on the five trained seeds and fixed cohort."
+  ]
+}

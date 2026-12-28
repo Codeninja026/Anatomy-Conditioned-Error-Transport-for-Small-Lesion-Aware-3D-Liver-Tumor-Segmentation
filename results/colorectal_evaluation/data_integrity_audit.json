@@ -1,0 +1,53 @@
+{
+  "external_source": "TCIA Colorectal-Liver-Metastases, DOI 10.7937/QXK2-QG03",
+  "download_source": "User-provided Kaggle preparation copy; attribution remains to TCIA and Simpson et al. 2024, DOI 10.1038/s41597-024-02981-2",
+  "source_inventory": {
+    "dicom_files": 18060,
+    "unreadable_or_non_dicom_headers": 174,
+    "ct_series": 197,
+    "unique_patient_identifiers": 197,
+    "unique_study_uids": 197,
+    "patient_identifiers_with_multiple_studies": 0,
+    "patient_identifiers_with_multiple_ct_series": 0,
+    "seg_objects": 420,
+    "seg_objects_linked_to_one_ct_series": 420,
+    "ct_series_with_seg": 197,
+    "ct_series_with_multiple_seg_objects": 196,
+    "seg_algorithm_types": {
+      "AUTOMATIC": 197,
+      "MANUAL": 196,
+      "SEMIAUTOMATIC": 27
+    },
+    "seg_objects_with_liver_and_tumor_labels": 420,
+    "dicom_directory_entries": 18060
+  },
+  "seg_alternative_audit": {
+    "aligned_pairs_compared": 230,
+    "exact_mask_matches": 17,
+    "nonidentical_pairs": 213,
+    "cases_with_nonidentical_alternatives": 180,
+    "median_pairwise_tumor_dice": 0.7382013262270133,
+    "policy": "SEG alternatives were not unioned. MANUAL SEG objects are the reference; automatic and semiautomatic objects are excluded.",
+    "all_masks_were_unioned": false
+  },
+  "geometry_and_exclusions": {
+    "physical_position_orientation_and_spacing_checked": true,
+    "regular_geometry_ct_series": 181,
+    "irregular_slice_spacing_exclusions": 16,
+    "valid_geometry_without_manual_seg_exclusions": 1,
+    "manual_reference_cases_evaluated": 180,
+    "total_excluded_from_evaluation": 17,
+    "historical_180_case_set_matches_manual_reference_set": true,
+    "conversion_policy": "Series with irregular slice spacing were excluded instead of forced into a uniform-spacing volume. A valid-geometry series with only automatic annotation was excluded from manual-reference evaluation.",
+    "prepared_ct_series_compared_with_prior_geometry_conversion": 181,
+    "prepared_ct_file_hashes_identical": 181,
+    "manual_reference_cases_with_one_manual_seg_each": 180,
+    "unmatched_seg_frame_positions_in_irregular_series": 34
+  },
+  "cross_cohort_overlap": {
+    "screen_status": "in_progress",
+    "independence_claim": false,
+    "note": "No cross-cohort independence claim is made pending an image-level LiTS-to-colorectal comparison."
+  },
+  "patient_identifiers_exported": false
+}

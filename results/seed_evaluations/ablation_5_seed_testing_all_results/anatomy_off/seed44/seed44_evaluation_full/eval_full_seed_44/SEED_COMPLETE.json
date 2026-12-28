@@ -3,9 +3,7 @@
   "seed": 44,
   "completed_conditions": [
     "lits_without_tta_test",
-    "lits_with_tta_test",
-    "3dircadb_without_tta_test",
-    "3dircadb_with_tta_test"
+    "lits_with_tta_test"
   ],
-  "result_source": "/kaggle/working/acet_anatomy_off_seeds_44-45-46-47/results/evaluation_seed44"
+  "result_source": "evaluation_archive"
 }

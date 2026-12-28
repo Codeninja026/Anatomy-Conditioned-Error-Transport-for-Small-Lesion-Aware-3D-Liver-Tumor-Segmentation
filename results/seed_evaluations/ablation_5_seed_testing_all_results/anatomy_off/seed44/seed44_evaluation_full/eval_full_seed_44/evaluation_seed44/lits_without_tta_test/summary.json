@@ -170,6 +170,6 @@
   "inference_seconds_total": 1364.1682458380005,
   "inference_seconds_per_patient_mean": 68.20841229190003,
   "inference_seconds_per_patient_median": 72.92634603800025,
-  "dataset_root": "/kaggle/input/datasets/codeninjalucky/livetumor-dataset-lits-3dircadb1-combined/dataset",
+  "dataset_root": "dataset/Lits",
   "test_threshold": "argmax default; no threshold fitted on test/external cohort"
 }

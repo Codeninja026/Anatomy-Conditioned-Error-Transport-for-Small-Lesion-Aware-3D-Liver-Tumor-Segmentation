@@ -90,6 +90,6 @@ ACET-Net provides a scientifically grounded solution to medical skip-connection 
 - `discover_lits` accepts exactly 131 LiTS image/label pairs and rejects any other count.
 - A fixed seed of 42 creates disjoint patient-level partitions of 83 training, 28 validation, and 20 test patients.
 - Training prepares cache arrays only for the training and validation patients; test patients are not used for optimization or model selection.
-- `assert_training_cohort` rejects every cohort other than LiTS. 3DIRCADb is loaded only by the separate zero-shot evaluator and never enters training or validation.
+- `assert_training_cohort` rejects every cohort other than LiTS. Colorectal external data is handled only by the separate evaluation converter and never enters training or validation.
 - Patches are generated after the patient split, so no slice or patch can cross a partition boundary.
 - The default training context is $16\times128\times128$ for the 8 GB RTX 5060. A $32\times128\times128$ context is an explicitly documented higher-memory experiment, not silently enabled by default.

@@ -34,7 +34,7 @@ def discover_lits(root: Path) -> list[Patient]:
         raise ValueError(f"Expected 131 LiTS pairs, found {len(pairs)} under {root}")
     return pairs
 
-def discover_prepared_cohort(root: Path, cohort="3DIRCADb") -> list[Patient]:
+def discover_prepared_cohort(root: Path, cohort="Colorectal") -> list[Patient]:
     pairs=[]
     for image in sorted(root.rglob("volume-*.nii.gz")):
         label=image.with_name(image.name.replace("volume-", "segmentation-"))
@@ -86,20 +86,23 @@ def _cache_paths(cache_root: Path, patient: Patient):
     return cache_root / f"{key}_image.npy", cache_root / f"{key}_label.npy", cache_root / f"{key}.json"
 
 def _resample_z_proxy(proxy, shape, factor, order, dtype):
-    """Resample only z one output plane at a time to cap evaluation RAM."""
+    """Resample z one output plane at a time after one source materialization."""
     source_depth = int(shape[2]); target_depth = max(1, int(round(source_depth * factor)))
+    # Plane-by-plane indexing of a compressed NIfTI proxy can decompress the
+    # whole gzip file repeatedly. Materialize once, then resample from RAM.
+    source = np.asarray(proxy, dtype=dtype)
     out = np.empty((int(shape[0]), int(shape[1]), target_depth), dtype=dtype)
     coordinates = np.linspace(0.0, source_depth - 1.0, target_depth)
     for zi, coordinate in enumerate(coordinates):
         if order == 0:
-            out[:, :, zi] = np.asarray(proxy[:, :, int(round(float(coordinate)))], dtype=dtype)
+            out[:, :, zi] = source[:, :, int(round(float(coordinate)))]
         else:
             lo = int(np.floor(coordinate)); hi = min(lo + 1, source_depth - 1); alpha = float(coordinate - lo)
-            first = np.asarray(proxy[:, :, lo], dtype=np.float32)
+            first = np.asarray(source[:, :, lo], dtype=np.float32)
             if hi == lo:
                 out[:, :, zi] = first
             else:
-                second = np.asarray(proxy[:, :, hi], dtype=np.float32)
+                second = np.asarray(source[:, :, hi], dtype=np.float32)
                 out[:, :, zi] = first + (second - first) * alpha
     return out
 

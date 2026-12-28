@@ -47,7 +47,20 @@ def volume_metrics(prediction: np.ndarray, target: np.ndarray, spacing_xyz: tupl
         denom = 2 * tp + fp + fn
         dice = 2 * tp / denom if denom else None
         iou = tp / (tp + fp + fn) if (tp + fp + fn) else None
-        surface_p, surface_y = _surface(p), _surface(y)
+        # Surface distances need only the joint foreground bounding box. Keep
+        # one voxel of zero padding so erosion still sees the true exterior;
+        # otherwise large air/background margins make each EDT needlessly
+        # expensive for full CT volumes.
+        foreground = p | y
+        if foreground.any():
+            coords = np.nonzero(foreground)
+            lo = [max(int(axis.min()) - 1, 0) for axis in coords]
+            hi = [min(int(axis.max()) + 2, prediction.shape[d]) for d, axis in enumerate(coords)]
+            crop = tuple(slice(lo[d], hi[d]) for d in range(3))
+            p_surface_input, y_surface_input = p[crop], y[crop]
+        else:
+            p_surface_input, y_surface_input = p, y
+        surface_p, surface_y = _surface(p_surface_input), _surface(y_surface_input)
         if surface_p.any() and surface_y.any():
             to_y = ndimage.distance_transform_edt(~surface_y, sampling=spacing_zyx)
             to_p = ndimage.distance_transform_edt(~surface_p, sampling=spacing_zyx)
@@ -97,7 +110,7 @@ def summarize_patients(rows: list[dict[str, Any]]) -> dict[str, Any]:
             field: _mean_std([row["metrics"][name].get(field) for row in rows])
             for field in fields
         }
-        totals = {key: sum(int(row["metrics"][name][key]) for row in rows) for key in ("tp", "fp", "fn", "tn", "prediction_voxels", "reference_voxels")}
+        totals = {key: sum(float(row["metrics"][name][key]) for row in rows) for key in ("tp", "fp", "fn", "tn", "prediction_voxels", "reference_voxels")}
         tp, fp, fn, tn = (totals[k] for k in ("tp", "fp", "fn", "tn"))
         rvd = _ratio(totals["prediction_voxels"] - totals["reference_voxels"], totals["reference_voxels"])
         out["pooled_voxel_metrics"][name] = {

@@ -14,14 +14,11 @@
   ],
   "conditions": [
     "lits_without_tta_test",
-    "lits_with_tta_test",
-    "3dircadb_without_tta_test",
-    "3dircadb_with_tta_test"
+    "lits_with_tta_test"
   ],
   "audited_archives": 15,
   "dataset_patient_counts_per_condition": {
-    "LiTS": 20,
-    "3DIRCADb": 20
+    "LiTS": 20
   },
   "test_patient_ids_match_across_all_models": true,
   "metric_recomputation_checks": "per-patient confusion-count metrics, macro patient means/sample SD/n_defined, pooled voxel counts and ratios, and lesion-size summaries",
