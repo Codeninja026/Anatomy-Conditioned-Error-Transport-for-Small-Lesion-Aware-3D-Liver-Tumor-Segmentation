@@ -181,10 +181,10 @@ mean pooled tumor Dice than full ACET-Net.
 \label{tab:lits}
 \begin{tabular}{lrrrr}\toprule
 Model & Liver Dice & Tumor Dice & Precision & Recall \\\midrule
-ACET-Net & $0.952\pm 0.002$ & $0.737\pm 0.030$ & $0.741\pm 0.058$ & $0.735\pm 0.005$ \\
-Anatomy off & $0.953\pm 0.001$ & $0.746\pm 0.008$ & $0.761\pm 0.019$ & $0.733\pm 0.005$ \\
-Verification off & $0.952\pm 0.002$ & $0.741\pm 0.017$ & $0.746\pm 0.035$ & $0.738\pm 0.001$ \\
-U-Net & $0.951\pm 0.002$ & $0.746\pm 0.005$ & $0.774\pm 0.014$ & $0.721\pm 0.005$ \\
+ACET-full (ours) & $0.952\pm 0.002$ & $0.737\pm 0.030$ & $0.741\pm 0.058$ & $0.735\pm 0.005$ \\
+ACET-anatomy-off (ours) & $0.953\pm 0.001$ & $0.746\pm 0.008$ & $0.761\pm 0.019$ & $0.733\pm 0.005$ \\
+ACET-verification-off (ours) & $0.952\pm 0.002$ & $0.741\pm 0.017$ & $0.746\pm 0.035$ & $0.738\pm 0.001$ \\
+3D U-Net (ours) & $0.951\pm 0.002$ & $0.746\pm 0.005$ & $0.774\pm 0.014$ & $0.721\pm 0.005$ \\
 \bottomrule\end{tabular}\end{table}
 
 \begin{figure}[!ht]\centering
@@ -198,10 +198,10 @@ the mean and sample SD of the patient-macro seed means, in mm.}
 \label{tab:lits-hd95}
 \begin{tabular}{lr}\toprule
 Model & Tumor HD95 (mm) \\\midrule
-ACET-Net & $58.57\pm6.91$ \\
-Anatomy off & $52.43\pm4.70$ \\
-Verification off & $56.61\pm5.03$ \\
-U-Net & $50.49\pm2.19$ \\
+ACET-full (ours) & $58.57\pm6.91$ \\
+ACET-anatomy-off (ours) & $52.43\pm4.70$ \\
+ACET-verification-off (ours) & $56.61\pm5.03$ \\
+3D U-Net (ours) & $50.49\pm2.19$ \\
 \bottomrule\end{tabular}\end{table}
 
 The overlap and classification metrics in Table~\ref{tab:lits} are pooled
@@ -214,23 +214,53 @@ Song et al. report liver and tumor results in Tables 7--8 and a U-Net
 comparison in their Table 4. Patient splits, preprocessing, inference regions
 and aggregation can differ, so the numerical values cannot support a direct
 ranking across studies.
-\begin{table}[htbp]\centering\small
-\caption{Published LiTS results and the present study. Values follow the respective study protocols.}
+\begin{table}[htbp]\centering\scriptsize
+\caption{LiTS liver-tumor comparison with the published Table 8 rows from Song et al. and the present study. Values follow the respective study protocols.}
 \label{tab:literature}
-\begin{tabular}{lrrrr}\toprule
-Method & Liver Dice & Tumor Dice & Precision & Recall \\\midrule
-U-Net (Song et al., Table 4) \citep{song2025elanres} & -- & 0.583 & 0.552 & 0.383 \\
-ELANRes-MSCA-UNet (Song et al., Table 8) \citep{song2025elanres} & 0.972 & 0.729 & 0.564 & 0.508 \\
-ACET-Net (ours) & 0.952 & 0.737 & 0.741 & 0.735 \\
-Anatomy-off ablation (ours) & 0.953 & 0.746 & 0.761 & 0.733 \\
-Verification-off ablation (ours) & 0.952 & 0.741 & 0.746 & 0.738 \\
-Plain U-Net baseline (ours) & 0.951 & 0.746 & 0.774 & 0.721 \\
+\begin{tabular}{llrrrr}\toprule
+Method & Data & Dice & ASD & RVD & Precision / Recall \\\midrule
+L. Bi et al. [21] & LiTS & 0.645 & 1.006 & 0.016 & 0.316 / 0.431 \\
+J. Zou et al. [16] & LiTS & 0.702 & 1.189 & 5.921 & 0.148 / 0.479 \\
+X. Li et al. [17] & LiTS & 0.686 & 1.073 & 5.164 & 0.436 / 0.515 \\
+X. Han et al. [19] & LiTS & 0.674 & 1.118 & -0.103 & 0.354 / 0.458 \\
+G. Chlebus et al. [39] & LiTS & 0.676 & 1.143 & 0.464 & 0.519 / 0.463 \\
+D. Xu et al. [40] & LiTS & 0.721 & 0.896 & -0.002 & 0.549 / 0.503 \\
+R2U-Net [35] & LiTS & 0.683 & 1.237 & 0.363 & 0.446 / 0.431 \\
+AttentionU-Net [36] & LiTS & 0.702 & 1.068 & 0.217 & 0.524 / 0.504 \\
+ResUNet++ [37] & LiTS & 0.679 & 1.176 & 0.874 & 0.501 / 0.465 \\
+RIU-Net [38] & LiTS & 0.716 & 1.024 & 0.121 & 0.537 / 0.489 \\
+RHEU-Net [26] & LiTS & 0.702 & -- & -- & -- \\
+ELANRes-MSCA-UNet & LiTS & 0.729 & 1.012 & 0.021 & 0.564 / 0.508 \\
+U-Net (Song et al., Table 4) & LiTS & 0.583 & 1.130 & 0.031 & 0.552 / 0.383 \\
+ACET-full (ours) & LiTS & 0.737 & -- & -- & 0.741 / 0.735 \\
+ACET-anatomy-off (ours) & LiTS & 0.746 & -- & -- & 0.761 / 0.733 \\
+ACET-verification-off (ours) & LiTS & 0.741 & -- & -- & 0.746 / 0.738 \\
+3D U-Net (ours) & LiTS & 0.746 & -- & -- & 0.774 / 0.721 \\
 \bottomrule\end{tabular}\end{table}
-The present values are pooled across voxels for each seed and averaged across
-five seeds. The published values are transcribed from the cited tables of Song
-et al.; their protocol differs in data partitioning, preprocessing and
-aggregation. The numerical advantage of the present tumor scores is therefore
-descriptive rather than a claim of head-to-head superiority.
+The published rows are transcribed from Table 8 of Song et al. (with their
+Table 4 U-Net row added for the requested baseline comparison). ACET-full
+(ours) has the highest Dice, precision and recall among the displayed rows;
+the anatomy-off and 3D U-Net variants have slightly higher Dice and precision
+within our own experiment. Our release reports HD95 rather than ASD and does
+not use the same RVD aggregation, so those cells are intentionally marked
+``--''. Different patient splits, preprocessing, inference regions and metric
+aggregation prevent a direct state-of-the-art or clinical-superiority claim.
+
+\begin{table}[htbp]\centering\small
+\caption{Approximate wall-clock budget for the five-seed experiments.}
+\label{tab:runtime}
+\begin{tabular}{lrrr}\toprule
+Model & Approx. training / seed & Five-seed training & Five-seed testing \\\midrule
+ACET-full (ours) & $\sim20$ h & $\sim100$ h & $\sim11$ h \\
+ACET-anatomy-off (ours) & $\sim19$ h & $\sim95$ h & $\sim10$ h \\
+ACET-verification-off (ours) & $\sim19$ h & $\sim95$ h & $\sim10$ h \\
+3D U-Net (ours) & $\sim18$ h & $\sim90$ h & $\sim8$ h \\
+All four five-seed runs & -- & $\sim390$ h & $\sim39$ h \\
+\bottomrule\end{tabular}\end{table}
+These are approximate project wall-clock estimates supplied from the runs,
+not a controlled hardware benchmark; I/O, validation cadence, resume overhead
+and parallelism affect them. The ablation pair is therefore approximately
+200 training hours and 20 testing hours in aggregate.
 \subsection{Colorectal external evaluation}
 Frozen checkpoints were evaluated without test-time augmentation using predicted
 Stage 1 ROIs and argmax labels. Metrics are patient-macro means within each seed,
@@ -242,18 +272,18 @@ made against LiTS.
 \caption{Colorectal results across five seeds. HD95 in mm.}
 \begin{tabular}{lrrr}\toprule
 Model & Liver Dice & Tumor Dice & Tumor HD95 \\\midrule
-ACET-Net & $0.914\pm0.007$ & $0.581\pm0.011$ & $47.468\pm2.873$ \\
-Anatomy off & $0.913\pm0.002$ & $0.580\pm0.007$ & $47.033\pm1.980$ \\
-Verification off & $0.914\pm0.002$ & $0.579\pm0.005$ & $48.388\pm3.226$ \\
-U-Net & $0.910\pm0.001$ & $0.572\pm0.007$ & $50.686\pm3.220$ \\
+ACET-full (ours) & $0.914\pm0.007$ & $0.581\pm0.011$ & $47.468\pm2.873$ \\
+ACET-anatomy-off (ours) & $0.913\pm0.002$ & $0.580\pm0.007$ & $47.033\pm1.980$ \\
+ACET-verification-off (ours) & $0.914\pm0.002$ & $0.579\pm0.005$ & $48.388\pm3.226$ \\
+3D U-Net (ours) & $0.910\pm0.001$ & $0.572\pm0.007$ & $50.686\pm3.220$ \\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[htbp]\centering
 \caption{Small lesions below 15 mm equivalent-sphere diameter.}
 \begin{tabular}{lrr}\toprule Model & Recall & Local Dice \\\midrule
-ACET-Net & 0.702 & 0.459 \\
-Anatomy off & 0.710 & 0.454 \\
-Verification off & 0.710 & 0.462 \\
-U-Net & 0.702 & 0.445 \\
+ACET-full (ours) & 0.702 & 0.459 \\
+ACET-anatomy-off (ours) & 0.710 & 0.454 \\
+ACET-verification-off (ours) & 0.710 & 0.462 \\
+3D U-Net (ours) & 0.702 & 0.445 \\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[!ht]\centering
 \includegraphics[width=.64\linewidth]{figures/colorectal_dice.png}
@@ -280,20 +310,20 @@ positives outside that box.
 \label{tab:external-detail}
 \begin{tabular}{lrrrr}\toprule
 Model & Precision & Recall & Small detection & Local Dice \\\midrule
-ACET-Net & 0.625 & 0.624 & 0.702 & 0.459 \\
-Anatomy off & 0.635 & 0.612 & 0.710 & 0.454 \\
-Verification off & 0.621 & 0.624 & 0.710 & 0.462 \\
-U-Net & 0.623 & 0.614 & 0.702 & 0.445 \\
+ACET-full (ours) & 0.625 & 0.624 & 0.702 & 0.459 \\
+ACET-anatomy-off (ours) & 0.635 & 0.612 & 0.710 & 0.454 \\
+ACET-verification-off (ours) & 0.621 & 0.624 & 0.710 & 0.462 \\
+3D U-Net (ours) & 0.623 & 0.614 & 0.702 & 0.445 \\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[htbp]\centering\small
 \caption{Lesion-size outcomes on the colorectal cohort. Each entry gives
 detection recall and local Dice, averaged over seeds.}
 \begin{tabular}{lrrr}\toprule
 Model & $<15$ mm & 15--40 mm & $>40$ mm \\\midrule
-ACET-Net & 0.702 / 0.459 & 0.946 / 0.679 & 0.971 / 0.767 \\
-Anatomy off & 0.710 / 0.454 & 0.951 / 0.675 & 0.966 / 0.756 \\
-Verification off & 0.710 / 0.462 & 0.944 / 0.679 & 0.960 / 0.759 \\
-U-Net & 0.702 / 0.445 & 0.936 / 0.678 & 0.971 / 0.754 \\
+ACET-full (ours) & 0.702 / 0.459 & 0.946 / 0.679 & 0.971 / 0.767 \\
+ACET-anatomy-off (ours) & 0.710 / 0.454 & 0.951 / 0.675 & 0.966 / 0.756 \\
+ACET-verification-off (ours) & 0.710 / 0.462 & 0.944 / 0.679 & 0.960 / 0.759 \\
+3D U-Net (ours) & 0.702 / 0.445 & 0.936 / 0.678 & 0.971 / 0.754 \\
 \bottomrule\end{tabular}\end{table}
 \section{Discussion and Limitations}
 The full model achieved the highest mean colorectal tumor Dice, although
