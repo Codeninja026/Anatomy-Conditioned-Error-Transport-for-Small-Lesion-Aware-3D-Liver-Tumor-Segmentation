@@ -29,7 +29,7 @@ The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summa
 
 ### Published LiTS comparison
 
-For context, Song et al. ([Sensors 2025, 25, 1814](https://doi.org/10.3390/s25061814), Tables 7–8) report LiTS liver Dice 0.972 and tumor Dice 0.729 for ELANRes-MSCA-UNet, with tumor precision 0.564 and recall 0.508. Their Table 4 reports a U-Net tumor Dice of 0.583. Our ACET-Net (ours) has higher numerical tumor Dice, precision and recall under the present five-seed protocol; the comparison is descriptive because the split, preprocessing, inference region and aggregation differ. Song et al. also report R2U-Net tumor Dice 0.683 in Table 8; it is not the same as a plain U-Net.
+For context, Song et al. ([Sensors 2025, 25, 1814](https://doi.org/10.3390/s25061814), Tables 7–8) report LiTS liver Dice 0.972 and tumor Dice 0.729 for ELANRes-MSCA-UNet, with tumor precision 0.564 and recall 0.508. Their Table 4 reports a U-Net tumor Dice of 0.583. Our ACET-full (ours) has higher numerical tumor Dice, precision and recall under the present five-seed protocol; the comparison is descriptive because the split, preprocessing, inference region and aggregation differ. Song et al. also report R2U-Net tumor Dice 0.683 in Table 8; it is not the same as a plain U-Net.
 
 | LiTS method | Source | Liver Dice | Tumor Dice | Tumor precision | Tumor recall |
 |---|---|---:|---:|---:|---:|
