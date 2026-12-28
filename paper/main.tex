@@ -373,6 +373,15 @@ across five seeds and shaded regions show $\pm$ one sample SD. Validation data
 are separate from the 20-case held-out LiTS test set.}
 \label{fig:training-history}
 \end{figure}
+The held-out LiTS precision--recall points in Figure~\ref{fig:lits-pr} show
+seed-to-seed variation around the pooled metrics in Table~\ref{tab:lits}; the
+black crosses mark each variant's mean across seeds.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.66\linewidth]{figures/lits_precision_recall.png}
+\caption{Voxel-pooled tumor precision and recall for each of the five LiTS
+test seeds, without TTA. Points show seeds and black crosses show the mean.}
+\label{fig:lits-pr}
+\end{figure}
 \begin{table}[htbp]\centering\small
 \caption{Reproducibility checklist for the reported release.}
 \label{tab:repro-check}
