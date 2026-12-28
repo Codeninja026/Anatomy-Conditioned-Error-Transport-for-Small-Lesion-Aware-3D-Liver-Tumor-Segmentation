@@ -210,20 +210,27 @@ over cases with defined surfaces, then summarized across five seeds.
 
 \subsection{Context from published studies}
 Table~\ref{tab:literature} gives selected published LiTS scores for context.
-Patient splits, preprocessing, inference regions and aggregation can differ.
-The numerical values cannot support a direct ranking across studies.
+Song et al. report liver and tumor results in Tables 7--8 and a U-Net
+comparison in their Table 4. Patient splits, preprocessing, inference regions
+and aggregation can differ, so the numerical values cannot support a direct
+ranking across studies.
 \begin{table}[htbp]\centering\small
 \caption{Published LiTS results and the present study. Values follow the respective study protocols.}
 \label{tab:literature}
-\begin{tabular}{lrrr}\toprule
-Method & Tumor Dice & Precision & Recall \\\midrule
-U-Net (Song et al.) \citep{song2025elanres} & 0.583 & 0.552 & 0.383 \\
-ELANRes-MSCA-UNet \citep{song2025elanres} & 0.729 & 0.564 & 0.508 \\
-ACET-Net (this study) & 0.737 & 0.741 & 0.735 \\
+\begin{tabular}{lrrrr}\toprule
+Method & Liver Dice & Tumor Dice & Precision & Recall \\\midrule
+U-Net (Song et al., Table 4) \citep{song2025elanres} & -- & 0.583 & 0.552 & 0.383 \\
+ELANRes-MSCA-UNet (Song et al., Table 8) \citep{song2025elanres} & 0.972 & 0.729 & 0.564 & 0.508 \\
+ACET-Net (ours) & 0.952 & 0.737 & 0.741 & 0.735 \\
+Anatomy-off ablation (ours) & 0.953 & 0.746 & 0.761 & 0.733 \\
+Verification-off ablation (ours) & 0.952 & 0.741 & 0.746 & 0.738 \\
+Plain U-Net baseline (ours) & 0.951 & 0.746 & 0.774 & 0.721 \\
 \bottomrule\end{tabular}\end{table}
-The present ACET-Net values are pooled across voxels for each seed and
-averaged across five seeds. The published values are from Table 4 of Song et al. The study protocols differ in data partitioning and evaluation.
-
+The present values are pooled across voxels for each seed and averaged across
+five seeds. The published values are transcribed from the cited tables of Song
+et al.; their protocol differs in data partitioning, preprocessing and
+aggregation. The numerical advantage of the present tumor scores is therefore
+descriptive rather than a claim of head-to-head superiority.
 \subsection{Colorectal external evaluation}
 Frozen checkpoints were evaluated without test-time augmentation using predicted
 Stage 1 ROIs and argmax labels. Metrics are patient-macro means within each seed,

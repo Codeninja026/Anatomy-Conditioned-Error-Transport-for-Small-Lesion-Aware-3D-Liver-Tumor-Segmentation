@@ -14,10 +14,10 @@ LiTS values are voxel-pooled tumor Dice from full-volume inference without TTA. 
 
 | Model | LiTS test tumor Dice | Colorectal external tumor Dice |
 |---|---:|---:|
-| ACET-Net | **0.737 ± 0.030** | **0.5812 ± 0.0113** |
-| Anatomy off | 0.746 ± 0.008 | 0.5799 ± 0.0071 |
-| Verification off | 0.741 ± 0.017 | 0.5789 ± 0.0048 |
-| U-Net | 0.746 ± 0.005 | 0.5716 ± 0.0074 |
+| ACET-Net (ours) | **0.737 ± 0.030** | **0.5812 ± 0.0113** |
+| Anatomy-off ablation (ours) | 0.746 ± 0.008 | 0.5799 ± 0.0071 |
+| Verification-off ablation (ours) | 0.741 ± 0.017 | 0.5789 ± 0.0048 |
+| Plain U-Net baseline (ours) | 0.746 ± 0.005 | 0.5716 ± 0.0074 |
 
 The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
 
@@ -26,6 +26,19 @@ The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed me
 ![LiTS lesion-size analysis](assets/figures/lits_lesion_size.png)
 
 The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, and conditional paired bootstrap intervals are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
+
+### Published LiTS comparison
+
+For context, Song et al. ([Sensors 2025, 25, 1814](https://doi.org/10.3390/s25061814), Tables 7–8) report LiTS liver Dice 0.972 and tumor Dice 0.729 for ELANRes-MSCA-UNet, with tumor precision 0.564 and recall 0.508. Their Table 4 reports a U-Net tumor Dice of 0.583. Our ACET-Net (ours) has higher numerical tumor Dice, precision and recall under the present five-seed protocol; the comparison is descriptive because the split, preprocessing, inference region and aggregation differ. Song et al. also report R2U-Net tumor Dice 0.683 in Table 8; it is not the same as a plain U-Net.
+
+| LiTS method | Source | Liver Dice | Tumor Dice | Tumor precision | Tumor recall |
+|---|---|---:|---:|---:|---:|
+| ACET-Net (ours) | This release | 0.952 ± 0.002 | **0.737 ± 0.030** | **0.741 ± 0.058** | **0.735 ± 0.005** |
+| Anatomy-off ablation (ours) | This release | 0.953 ± 0.001 | 0.746 ± 0.008 | 0.761 ± 0.019 | 0.733 ± 0.005 |
+| Verification-off ablation (ours) | This release | 0.952 ± 0.002 | 0.741 ± 0.017 | 0.746 ± 0.035 | 0.738 ± 0.001 |
+| Plain U-Net baseline (ours) | This release | 0.951 ± 0.002 | 0.746 ± 0.005 | 0.774 ± 0.014 | 0.721 ± 0.005 |
+| ELANRes-MSCA-UNet | Song et al., Table 8 | 0.972 | 0.729 | 0.564 | 0.508 |
+| U-Net | Song et al., Table 4 | — | 0.583 | 0.552 | 0.383 |
 
 ## Models
 
@@ -39,9 +52,9 @@ The model architecture and ACET skip cell are shown below. The released web demo
 
 ![Stage-1 to Stage-2 volume workflow](assets/figures/08_workflow_ct_to_volume_flow.png)
 
-![Live Stage-1 to Stage-2 demo on a 12.3 mm LiTS lesion](assets/demo/acet_12mm_two_stage_live.gif)
+![Full-screen live Stage-1 to Stage-2 demo](assets/demo/acet_9mm_workflow.gif)
 
-The GIF is a recorded run of the bundled LiTS-024 small-lesion example (12.3 mm reference lesion). It shows live Stage 1 patches, predicted-ROI transfer, Stage 2 patches, and the final reconstructed argmax output. It is an illustrative single-case recording, not an aggregate result.
+The GIF is the full-screen browser recording of the bundled LiTS live demo. The ribbons make each phase explicit: preprocessing, Stage 1 localizer, predicted-ROI transfer, Stage 2 ACET-Net specialist, report, and slice review. It is an illustrative single-case recording, not an aggregate result.
 
 ## Run the web demo
 
@@ -64,3 +77,9 @@ See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md) for dataset terms and citat
 - Internal dataset: [LiTS benchmark](https://competitions.codalab.org/competitions/17094) (use only the LiTS portion of any local combined copy)
 - External dataset: [TCIA Colorectal-Liver-Metastases](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/)
 - Manuscript: [`paper/main.pdf`](paper/main.pdf), with source in [`paper/main.tex`](paper/main.tex)
+
+## Checkpoint folders and configuration names
+
+The release has exactly four model families: `full` is ACET-Net (ours), `anatomy_off` is the ACET anatomy-gating ablation (ours), `verification_off` is the ACET self-verification ablation (ours), and `unet` is the plain 3D U-Net baseline (ours). `anatomy_off` is therefore expected; it is one of the two controlled ACET ablations, not a fifth model.
+
+The configuration keys `cerc_mode`, `cerc_dropout` and `cerc_warmup_epochs` are backward-compatible names for the signed error-transport correction cell used inside ACET. `cerc_dropout=0.2` is transport-path dropout during training, and `cerc_warmup_epochs=5` linearly ramps the correction scale during the first five epochs. They do not denote an extra released CERC model, and the frozen checkpoint weights are unchanged.

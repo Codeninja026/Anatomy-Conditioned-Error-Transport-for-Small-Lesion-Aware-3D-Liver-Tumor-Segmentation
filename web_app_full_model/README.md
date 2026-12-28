@@ -2,7 +2,7 @@
 
 The application runs a two-stage cascade: a plain 3D U-Net liver/foreground localizer, followed by full ACET-Net seed 44 inside the predicted padded ROI. It accepts a NIfTI CT and an optional aligned NIfTI label map with 0 for background, 1 for liver, and 2 for tumor. Labels enable reference metrics. The paper's full-volume LiTS evaluation and predicted-ROI colorectal evaluation are reported separately from this interactive demonstration.
 
-The live sequence is: CT preprocessing → Stage 1 overlapping patches → predicted ROI transfer → Stage 2 ACET-Net overlapping patches → Gaussian reconstruction → argmax labels. A recorded 12.3 mm LiTS example is available at [`../assets/demo/acet_12mm_two_stage_live.gif`](../assets/demo/acet_12mm_two_stage_live.gif).
+The live sequence is: CT preprocessing → Stage 1 overlapping patches → predicted ROI transfer → Stage 2 ACET-Net overlapping patches → Gaussian reconstruction → argmax labels. The full-screen browser recording is available at [`../assets/demo/acet_9mm_workflow.gif`](../assets/demo/acet_9mm_workflow.gif).
 
 ## Requirements
 
