@@ -6,7 +6,7 @@ ACET-Net is a residual 3D U-Net with anatomy-conditioned signed error transport 
 
 Training and internal testing use LiTS only. The combined Kaggle copy contains legacy non-LiTS material; select only the 131 LiTS CT and label pairs. The fixed split uses 83 training, 28 validation, and 20 test cases. The test set is not used for model selection or threshold tuning.
 
-The external evaluation uses the TCIA [Colorectal-Liver-Metastases collection](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/), DOI [10.7937/QXK2-QG03](https://doi.org/10.7937/QXK2-QG03). Cite Simpson et al., *Scientific Data* (2024), DOI [10.1038/s41597-024-02981-2](https://doi.org/10.1038/s41597-024-02981-2). Colorectal data was not used for training, checkpoint selection, or threshold tuning. We do not claim cross-cohort independence; see the documented limitation in the colorectal audit.
+The external evaluation uses the TCIA [Colorectal-Liver-Metastases collection](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/), DOI [10.7937/QXK2-QG03](https://doi.org/10.7937/QXK2-QG03). Cite Simpson et al., *Scientific Data* (2024), DOI [10.1038/s41597-024-02981-2](https://doi.org/10.1038/s41597-024-02981-2). Colorectal data was not used for training, checkpoint selection, or threshold tuning. Per-seed external result archives (anonymized hash IDs only) are available under [`results/colorectal_evaluation/Colorectal_all_5_seed_testing_results/`](results/colorectal_evaluation/Colorectal_all_5_seed_testing_results/).
 
 ## Results
 
@@ -31,7 +31,7 @@ The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed me
 
 The validation-history plot summarizes 20 contiguous epochs from five audited seeds per model (mean and sample SD); it shows validation data, not held-out test performance. Python plotting code and the aggregate epoch CSV are in [`scripts/plot_results.py`](scripts/plot_results.py), [`scripts/build_training_history_summary.py`](scripts/build_training_history_summary.py), and [`results/five_seed_comparison/training_history_summary.csv`](results/five_seed_comparison/training_history_summary.csv).
 
-The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, and conditional paired bootstrap intervals are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
+The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, conditional paired bootstrap intervals, and full per-seed ZIP archives (`Colorectal_all_5_seed_testing_results/`, anonymized hash IDs) are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
 
 ### Published LiTS comparison
 
@@ -74,7 +74,7 @@ Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for data setup, training, Li
 
 ## Attribution
 
-See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md) for dataset terms and citations. Source patient images and patient-level colorectal outputs are not included in this repository.
+See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md) for dataset terms and citations. Source patient images and real patient identifiers are not included in this repository (the colorectal archive folder uses anonymized hash IDs only).
 
 ## Release links
 
