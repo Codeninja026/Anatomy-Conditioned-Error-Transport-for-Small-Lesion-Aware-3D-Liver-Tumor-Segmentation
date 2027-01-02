@@ -1,23 +1,25 @@
 # ACET-Net for 3D liver tumor segmentation
 
-ACET-Net is a residual 3D U-Net with anatomy-conditioned signed error transport in its skip connections. This release contains the LiTS-only training/evaluation code, the audited 180-case colorectal external evaluation, release figures, frozen checkpoint references, and a two-stage web demonstration.
+ACET-Net is a residual 3D U-Net with anatomy-conditioned signed error transport for skip refinement. This release contains the LiTS-only training/evaluation code, the LAS-corrected 180-case colorectal external evaluation, release figures, frozen checkpoint references, and a two-stage web demonstration.
 
 ## Data and study design
 
 Training and internal testing use LiTS only. The combined Kaggle copy contains legacy non-LiTS material; select only the 131 LiTS CT and label pairs. The fixed split uses 83 training, 28 validation, and 20 test cases. The test set is not used for model selection or threshold tuning.
 
-The external evaluation uses the TCIA [Colorectal-Liver-Metastases collection](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/), DOI [10.7937/QXK2-QG03](https://doi.org/10.7937/QXK2-QG03). Cite Simpson et al., *Scientific Data* (2024), DOI [10.1038/s41597-024-02981-2](https://doi.org/10.1038/s41597-024-02981-2). Colorectal data was not used for training, checkpoint selection, or threshold tuning. Per-seed external result archives (anonymized hash IDs only) are available under [`results/colorectal_evaluation/Colorectal_all_5_seed_testing_results/`](results/colorectal_evaluation/Colorectal_all_5_seed_testing_results/).
+The external evaluation uses the TCIA [Colorectal-Liver-Metastases collection](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/), DOI [10.7937/QXK2-QG03](https://doi.org/10.7937/QXK2-QG03). Cite Simpson et al., *Scientific Data* (2024), DOI [10.1038/s41597-024-02981-2](https://doi.org/10.1038/s41597-024-02981-2). Colorectal data are strictly for external evaluation and were not used for training, checkpoint selection, or threshold tuning. Both CT volumes and reference masks are reoriented from their NIfTI affine to the LiTS-compatible LAS convention (`('L','A','S')`) before inference using the identical transform. Only LAS-corrected results are current; earlier non-LAS colorectal metrics are deprecated and removed from the canonical release path. Per-seed LAS archives (180 matched cases, five seeds, frozen checkpoints, no TTA, argmax thresholding, anonymized hash IDs only) are available under [`results/colorectal_evaluation/Colorectal_all_5_seed_testing_results_LAS/`](results/colorectal_evaluation/Colorectal_all_5_seed_testing_results_LAS/). No raw patient images or real patient identifiers are included.
 
 ## Results
 
-LiTS values are voxel-pooled tumor Dice from full-volume inference without TTA. Colorectal values are patient-macro tumor Dice from predicted-ROI inference (180 matched prepared cases), also summarized across seeds. These aggregation protocols are different and the columns are not directly comparable.
+LiTS values are voxel-pooled tumor Dice from full-volume inference without TTA. Colorectal values are patient-macro tumor Dice from LAS-corrected predicted-ROI inference (180 matched prepared cases, frozen Stage-1 ROI cutoff 0.30, 50 mm margin, argmax, no TTA), also summarized across five seeds. These aggregation protocols are different and the columns are not directly comparable.
 
-| Model | LiTS test tumor Dice | Colorectal external tumor Dice |
-|---|---:|---:|
-| ACET-full (ours) | **0.737 ± 0.030** | **0.5812 ± 0.0113** |
-| ACET-anatomy-off (ours) | 0.746 ± 0.008 | 0.5799 ± 0.0071 |
-| ACET-verification-off (ours) | 0.741 ± 0.017 | 0.5789 ± 0.0048 |
-| 3D U-Net (ours) | 0.746 ± 0.005 | 0.5716 ± 0.0074 |
+| Model | LiTS test tumor Dice | Colorectal LAS tumor Dice | Colorectal LAS liver Dice |
+|---|---:|---:|---:|
+| ACET-full (ours) | 0.737 ± 0.030 | 0.616 ± 0.004 | 0.937 ± 0.002 |
+| ACET-anatomy-off (ours) | 0.746 ± 0.008 | 0.615 ± 0.006 | 0.936 ± 0.002 |
+| ACET-verification-off (ours) | 0.741 ± 0.017 | 0.613 ± 0.005 | 0.937 ± 0.002 |
+| 3D U-Net (ours) | 0.746 ± 0.005 | 0.614 ± 0.007 | 0.934 ± 0.001 |
+
+Paired patient bootstrap 95% CIs on LAS colorectal tumor Dice (5,000 resamples, conditional on the five trained seeds and fixed cohort): ACET-full minus anatomy-off `+0.0014` (`-0.0020` to `+0.0049`), minus verification-off `+0.0029` (`-0.0010` to `+0.0068`), minus 3D U-Net `+0.0019` (`-0.0026` to `+0.0063`). All tumor Dice intervals span zero.
 
 The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed metrics, lesion-size summaries, training checks, and paired comparisons. ASD is the mean physical distance between the predicted and reference 3D tumor surfaces, averaged over patients with two nonempty surfaces. Its patient-mean is 25--28 mm across variants because a few severe misses or oversized false-positive regions create very long distances; the mean of within-seed patient medians is about 5.8--6.5 mm. The ASD mean is tail-sensitive and does not describe a uniform boundary shift. The base-paper ASD is not directly comparable because the split, preprocessing, inference region, and aggregation are not aligned, so ASD is omitted from the cross-study comparison. RVD is pooled from tumor voxel counts within each seed. The [colorectal audit and aggregate results](results/colorectal_evaluation/) report patient-macro metrics from predicted-ROI inference (Stage 1 cutoff 0.30, 50 mm margin; Stage 2 argmax; no TTA). Those metrics are not directly comparable to LiTS voxel-pooled full-volume scores.
 
@@ -31,7 +33,7 @@ The [LiTS comparison tables](results/five_seed_comparison/) preserve per-seed me
 
 The validation-history plot summarizes 20 contiguous epochs from five audited seeds per model (mean and sample SD); it shows validation data, not held-out test performance. Python plotting code and the aggregate epoch CSV are in [`scripts/plot_results.py`](scripts/plot_results.py), [`scripts/build_training_history_summary.py`](scripts/build_training_history_summary.py), and [`results/five_seed_comparison/training_history_summary.csv`](results/five_seed_comparison/training_history_summary.csv).
 
-The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, conditional paired bootstrap intervals, and full per-seed ZIP archives (`Colorectal_all_5_seed_testing_results/`, anonymized hash IDs) are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
+The colorectal audit, per-seed values, precision/recall, HD95, lesion-size summaries, checkpoint provenance, conditional paired bootstrap intervals, and full per-seed LAS ZIP archives (`Colorectal_all_5_seed_testing_results_LAS/`, anonymized hash IDs) are in [`results/colorectal_evaluation/`](results/colorectal_evaluation/). The LiTS per-seed exports are in [`results/five_seed_comparison/`](results/five_seed_comparison/).
 
 ### Published LiTS comparison
 

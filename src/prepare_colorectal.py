@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import nibabel as nib
+from nibabel.orientations import axcodes2ornt, aff2axcodes, io_orientation, ornt_transform
 import numpy as np
 import pydicom
 from tqdm.auto import tqdm
@@ -19,6 +20,16 @@ from tqdm.auto import tqdm
 
 def _hash_uid(value: str) -> str:
     return hashlib.sha256(value.encode('ascii')).hexdigest()[:16]
+
+
+def _to_lits_las(array: np.ndarray, affine: np.ndarray) -> nib.Nifti1Image:
+    """Reorient a converted DICOM array from its NIfTI affine to LAS."""
+    img = nib.Nifti1Image(array, affine)
+    transform = ornt_transform(io_orientation(affine), axcodes2ornt(('L', 'A', 'S')))
+    reoriented = img.as_reoriented(transform)
+    if aff2axcodes(reoriented.affine) != ('L', 'A', 'S'):
+        raise ValueError('LAS reorientation failed')
+    return reoriented
 
 
 def _reference_series(seg) -> set[str]:
@@ -264,7 +275,7 @@ def prepare(root: Path, out: Path) -> dict:
                 else:
                     unique_index = len(annotation_files)
                     relative = f'segmentation-{unique_index}.nii.gz'
-                    nib.save(nib.Nifti1Image(mask, affine), target / relative)
+                    nib.save(_to_lits_las(mask, affine), target / relative)
                     annotation_files.append(relative)
                     mask_hash_to_index[mask_digest] = unique_index
                     duplicate_of = None
@@ -278,18 +289,22 @@ def prepare(root: Path, out: Path) -> dict:
                 seg_details.append(seg_identity)
             if not annotation_files:
                 raise ValueError('no manual SEG annotation')
-            nib.save(nib.Nifti1Image(volume.astype(np.float32), affine), target / 'volume-0.nii.gz')
+            volume_las = _to_lits_las(volume.astype(np.float32), affine)
+            nib.save(volume_las, target / 'volume-0.nii.gz')
             first_mask = nib.load(str(target / annotation_files[0])).get_fdata(dtype=np.float32)
             ready = {'case_hash': case_id, 'study_hash': study_hash, 'series_hash': series_hash,
                      'ct_slices': len(ct_slices), 'seg_object_count': len(segs),
                      'manual_annotation_count': len(annotation_files),
                      'annotation_files': annotation_files,
                      'annotation_policy': 'Use manual DICOM SEG objects as reference annotations; ignore automatic and semiautomatic objects; average distinct manual references within patient; deduplicate exact masks.',
-                     'shape': list(volume.shape), 'spacing_mm': list(spacing),
+                     'orientation': 'LAS',
+                     'orientation_codes': list(aff2axcodes(volume_las.affine)),
+                     'shape': list(volume_las.shape), 'spacing_mm': list(spacing),
                      'labels': {'0': 'background', '1': 'liver', '2': 'tumor'},
                      'seg_details': seg_details}
             (target / 'ready.json').write_text(json.dumps(ready, indent=2), encoding='utf-8')
-            case_audit.append({**entry, 'status': 'converted', 'shape': list(mask.shape),
+            case_audit.append({**entry, 'status': 'converted', 'orientation': 'LAS',
+                               'shape': list(volume_las.shape),
                                'spacing_mm': list(spacing), 'manual_annotation_count': len(annotation_files), 'tumor_voxels_first_annotation': int(np.count_nonzero(first_mask == 2))})
             converted.append(series_uid)
         except Exception as exc:

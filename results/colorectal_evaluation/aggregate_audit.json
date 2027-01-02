@@ -1,459 +1,1344 @@
 {
-  "archives": 20,
-  "matched_patients": 180,
-  "seeds": [
-    44,
-    45,
-    46,
-    47,
-    48
+  "per_seed": [
+    {
+      "variant": "full",
+      "seed": 44,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9392223909814541,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6163180560782423,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48759098851755106,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6553935790093364,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6495383282113235,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 45.97424189098066,
+      "tumor_hd95_med_mm": 21.714453284454954,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 14.879154409249509,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 14.263600967854794,
+      "tumor_asd_med_mm": 4.784734198790449,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7407407407407407,
+      "small_lt_15mm_ld": 0.49376000298001443,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9680851063829787,
+      "medium_15_to_40mm_ld": 0.6964666393911023,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7816732964929638
+    },
+    {
+      "variant": "full",
+      "seed": 45,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9351221754365824,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6106686099051916,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48605535509169157,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6754330438856512,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6254016146439536,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 47.448029473554946,
+      "tumor_hd95_med_mm": 22.949400879517405,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 16.0487201891508,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 15.059087542630813,
+      "tumor_asd_med_mm": 4.470695388265947,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7296296296296296,
+      "small_lt_15mm_ld": 0.4672990955860574,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6869393592476961,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7771721717249963
+    },
+    {
+      "variant": "full",
+      "seed": 46,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9389153493322788,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6186094878993882,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48975656331201917,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6840112099427925,
+      "n_tumor_prec": 177,
+      "tumor_recall": 0.63521404314356,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 42.81933501330754,
+      "tumor_hd95_med_mm": 19.31093627307132,
+      "n_tumor_hd95": 177,
+      "liver_hd95_mm": 10.812952133854226,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.78436667608919,
+      "tumor_asd_med_mm": 4.741383735705281,
+      "n_tumor_asd": 177,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7185185185185186,
+      "small_lt_15mm_ld": 0.4688582487916017,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6933601507010553,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.767461294207271
+    },
+    {
+      "variant": "full",
+      "seed": 47,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9363670385170599,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6208919839677355,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.494115400504037,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6493056013562575,
+      "n_tumor_prec": 180,
+      "tumor_recall": 0.6540290333267644,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 44.39021478781175,
+      "tumor_hd95_med_mm": 20.763826132225013,
+      "n_tumor_hd95": 180,
+      "liver_hd95_mm": 14.740252915385888,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 14.311600617427555,
+      "tumor_asd_med_mm": 4.6585866605635164,
+      "n_tumor_asd": 180,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.737037037037037,
+      "small_lt_15mm_ld": 0.4913224289708818,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.973404255319149,
+      "medium_15_to_40mm_ld": 0.6996828664861057,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7897692158841754
+    },
+    {
+      "variant": "full",
+      "seed": 48,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.93506030833116,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6141267841191091,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48619940926218286,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6571907281054397,
+      "n_tumor_prec": 179,
+      "tumor_recall": 0.6379928249403254,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 43.97497733157752,
+      "tumor_hd95_med_mm": 21.710787770717886,
+      "n_tumor_hd95": 179,
+      "liver_hd95_mm": 15.70447607730635,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.514095884493594,
+      "tumor_asd_med_mm": 5.763970639545633,
+      "n_tumor_asd": 179,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7481481481481481,
+      "small_lt_15mm_ld": 0.47988351530194634,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9468085106382979,
+      "medium_15_to_40mm_ld": 0.6910133240151546,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7805099713395642
+    },
+    {
+      "variant": "anatomy_off",
+      "seed": 44,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.937954148933126,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6117625642304916,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48543995429652365,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6740962989633135,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6302870129589895,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 45.664962510201335,
+      "tumor_hd95_med_mm": 23.878256417758074,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 13.241012191713356,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.792700306227685,
+      "tumor_asd_med_mm": 4.458538114447846,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7148148148148148,
+      "small_lt_15mm_ld": 0.4653779614148177,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6869430393464264,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7807291391329821
+    },
+    {
+      "variant": "anatomy_off",
+      "seed": 45,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9374011389529062,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6210844547292806,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4937321074119118,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6767398273628512,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6393805607489712,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 43.528323536573836,
+      "tumor_hd95_med_mm": 22.97858318771666,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 10.79881057374679,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.761282928010658,
+      "tumor_asd_med_mm": 4.870657243279444,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7111111111111111,
+      "small_lt_15mm_ld": 0.4774560618434729,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9574468085106383,
+      "medium_15_to_40mm_ld": 0.6899046590906381,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7747552983752914
+    },
+    {
+      "variant": "anatomy_off",
+      "seed": 46,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9359322212387826,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6207435555543079,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.49250194512383305,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6695642049299722,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6483325518024415,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 44.102958310263595,
+      "tumor_hd95_med_mm": 21.901558814950654,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 13.510505365239123,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.367525981272902,
+      "tumor_asd_med_mm": 4.785625540136911,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7407407407407407,
+      "small_lt_15mm_ld": 0.4943145640964047,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6993914521273668,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7661999903638665
+    },
+    {
+      "variant": "anatomy_off",
+      "seed": 47,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9329366533268076,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.608173066078057,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.482097833295408,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6765038757859965,
+      "n_tumor_prec": 179,
+      "tumor_recall": 0.6181379152536735,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 39.945505205239996,
+      "tumor_hd95_med_mm": 16.07625212149407,
+      "n_tumor_hd95": 179,
+      "liver_hd95_mm": 14.005515560019212,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.749778029815241,
+      "tumor_asd_med_mm": 4.396607768045264,
+      "n_tumor_asd": 179,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7555555555555555,
+      "small_lt_15mm_ld": 0.4806026082207149,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9574468085106383,
+      "medium_15_to_40mm_ld": 0.6824130903477482,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7655793541495355
+    },
+    {
+      "variant": "anatomy_off",
+      "seed": 48,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9353456888845797,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.612038559747824,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4836371773581457,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6525136312331268,
+      "n_tumor_prec": 180,
+      "tumor_recall": 0.6454183059781834,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 44.107782542569176,
+      "tumor_hd95_med_mm": 21.053931486409027,
+      "n_tumor_hd95": 180,
+      "liver_hd95_mm": 15.227096926413465,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.647955704941959,
+      "tumor_asd_med_mm": 5.577039398100502,
+      "n_tumor_asd": 180,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7407407407407407,
+      "small_lt_15mm_ld": 0.4923707520614592,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9627659574468085,
+      "medium_15_to_40mm_ld": 0.6930211269579725,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7748197165654881
+    },
+    {
+      "variant": "verification_off",
+      "seed": 44,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.93574018131142,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6109965885838374,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48446531002342197,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6420360526334514,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6489947855330309,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 45.43659361542259,
+      "tumor_hd95_med_mm": 24.489016004551374,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 10.917543853534308,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 14.058451954904436,
+      "tumor_asd_med_mm": 5.165516108217809,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.737037037037037,
+      "small_lt_15mm_ld": 0.47235780154974427,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9627659574468085,
+      "medium_15_to_40mm_ld": 0.6967802520089793,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7846761031759512
+    },
+    {
+      "variant": "verification_off",
+      "seed": 45,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9384814876143339,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6149128926401738,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4881398473531871,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6586511728740407,
+      "n_tumor_prec": 179,
+      "tumor_recall": 0.6385471992680116,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 44.75981379767696,
+      "tumor_hd95_med_mm": 29.710448982166064,
+      "n_tumor_hd95": 179,
+      "liver_hd95_mm": 11.030918369546383,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.853762764087955,
+      "tumor_asd_med_mm": 5.006888670206326,
+      "n_tumor_asd": 179,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7333333333333333,
+      "small_lt_15mm_ld": 0.4790296860442356,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6900677013747462,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7771184657469774
+    },
+    {
+      "variant": "verification_off",
+      "seed": 46,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9379184376802089,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6181018737287322,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4911255826195039,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6782311368656176,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6351873349183835,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 41.02699313936583,
+      "tumor_hd95_med_mm": 20.539840040713255,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 11.435454020470823,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.423153024920332,
+      "tumor_asd_med_mm": 4.649676662928143,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.737037037037037,
+      "small_lt_15mm_ld": 0.483887246876369,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9414893617021277,
+      "medium_15_to_40mm_ld": 0.6892462410139311,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.77648566165277
+    },
+    {
+      "variant": "verification_off",
+      "seed": 47,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9381377272358621,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6157463797901387,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.48553137069623425,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6558603980311929,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6471886081203047,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 46.37139477657628,
+      "tumor_hd95_med_mm": 27.229742683256006,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 12.755491510562852,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.421686575048858,
+      "tumor_asd_med_mm": 5.351724714971307,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7555555555555555,
+      "small_lt_15mm_ld": 0.4985883320231333,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.973404255319149,
+      "medium_15_to_40mm_ld": 0.7024234793381958,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7683738879366854
+    },
+    {
+      "variant": "verification_off",
+      "seed": 48,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9344688780661036,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6063658752587616,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4802057528898942,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6634858912700138,
+      "n_tumor_prec": 177,
+      "tumor_recall": 0.6298431643105482,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 46.604670468950005,
+      "tumor_hd95_med_mm": 24.727625653861146,
+      "n_tumor_hd95": 177,
+      "liver_hd95_mm": 17.172767798239413,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.902712667417514,
+      "tumor_asd_med_mm": 4.9937596745655535,
+      "n_tumor_asd": 177,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7148148148148148,
+      "small_lt_15mm_ld": 0.4637504540598749,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9627659574468085,
+      "medium_15_to_40mm_ld": 0.688967246904372,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7783059698442264
+    },
+    {
+      "variant": "unet",
+      "seed": 44,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9348148891800376,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6191559263540672,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4917962267006178,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.670466961408355,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6370543958686858,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 46.35725571043916,
+      "tumor_hd95_med_mm": 18.84129725982349,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 14.725611896740945,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.772908059559336,
+      "tumor_asd_med_mm": 4.914641270604941,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7111111111111111,
+      "small_lt_15mm_ld": 0.45976568557277403,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9574468085106383,
+      "medium_15_to_40mm_ld": 0.697041017991127,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7784505999970712
+    },
+    {
+      "variant": "unet",
+      "seed": 45,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9344689204163511,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6193093073480421,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.492132378337443,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6717182234787141,
+      "n_tumor_prec": 178,
+      "tumor_recall": 0.6428760192977417,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 42.957922324065386,
+      "tumor_hd95_med_mm": 17.909490377122054,
+      "n_tumor_hd95": 178,
+      "liver_hd95_mm": 13.160950310660239,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.810948634619477,
+      "tumor_asd_med_mm": 5.1501188733689585,
+      "n_tumor_asd": 178,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7444444444444445,
+      "small_lt_15mm_ld": 0.47869750848814685,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9521276595744681,
+      "medium_15_to_40mm_ld": 0.6969428747759175,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7775433219578185
+    },
+    {
+      "variant": "unet",
+      "seed": 46,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9338432974285996,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6123772257653203,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4855988899118559,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6765045088815782,
+      "n_tumor_prec": 177,
+      "tumor_recall": 0.6312755735908538,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 45.35292093866435,
+      "tumor_hd95_med_mm": 19.568022524289244,
+      "n_tumor_hd95": 177,
+      "liver_hd95_mm": 13.573443885700373,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 13.75952193882397,
+      "tumor_asd_med_mm": 5.116883682059613,
+      "n_tumor_asd": 177,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7185185185185186,
+      "small_lt_15mm_ld": 0.46880100144140224,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9468085106382979,
+      "medium_15_to_40mm_ld": 0.6889282479352967,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7813484238296751
+    },
+    {
+      "variant": "unet",
+      "seed": 47,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9330932592402424,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.618018003392386,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4897665921486218,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6655464513420598,
+      "n_tumor_prec": 179,
+      "tumor_recall": 0.6370505135532069,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 43.41937633143604,
+      "tumor_hd95_med_mm": 22.5,
+      "n_tumor_hd95": 179,
+      "liver_hd95_mm": 16.36363973113723,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 12.666259070465518,
+      "tumor_asd_med_mm": 4.899379326146756,
+      "n_tumor_asd": 179,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7111111111111111,
+      "small_lt_15mm_ld": 0.46701953608943747,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9468085106382979,
+      "medium_15_to_40mm_ld": 0.6898390832809993,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7790017281572864
+    },
+    {
+      "variant": "unet",
+      "seed": 48,
+      "patients": 180,
+      "tta": false,
+      "threshold": "argmax",
+      "liver_dice": 0.9332696347706922,
+      "n_liver_dice": 180,
+      "tumor_dice": 0.6023447213661781,
+      "n_tumor_dice": 180,
+      "tumor_iou": 0.4738650494301363,
+      "n_tumor_iou": 180,
+      "tumor_precision": 0.6324144756120219,
+      "n_tumor_prec": 179,
+      "tumor_recall": 0.6427911509914228,
+      "n_tumor_rec": 180,
+      "tumor_hd95_mm": 54.97268983583189,
+      "tumor_hd95_med_mm": 47.85914527568399,
+      "n_tumor_hd95": 179,
+      "liver_hd95_mm": 14.290290512097581,
+      "n_liver_hd95": 180,
+      "tumor_asd_mm": 16.095157868544614,
+      "tumor_asd_med_mm": 7.326826981881718,
+      "n_tumor_asd": 179,
+      "small_lt_15mm_n": 270,
+      "small_lt_15mm_det_def": 270,
+      "small_lt_15mm_ld_def": 270,
+      "small_lt_15mm_det": 0.7333333333333333,
+      "small_lt_15mm_ld": 0.47576113847453283,
+      "medium_15_to_40mm_n": 188,
+      "medium_15_to_40mm_det_def": 188,
+      "medium_15_to_40mm_ld_def": 188,
+      "medium_15_to_40mm_det": 0.9680851063829787,
+      "medium_15_to_40mm_ld": 0.7017397986446646,
+      "large_gt_40mm_n": 35,
+      "large_gt_40mm_det_def": 35,
+      "large_gt_40mm_ld_def": 35,
+      "large_gt_40mm_det": 0.9714285714285714,
+      "large_gt_40mm_ld": 0.7817282991259308
+    }
   ],
-  "means": {
+  "summary": {
     "full": {
-      "liver_dice": 0.913895724493195,
-      "liver_precision": 0.8675757071385397,
-      "liver_recall": 0.9689258864338527,
-      "liver_hd95_mm": 48.78591502149802,
-      "tumor_dice": 0.5811570380546218,
-      "tumor_precision": 0.624709783140967,
-      "tumor_recall": 0.624054212528049,
-      "tumor_hd95_mm": 47.46802644150328,
-      "small_lt_15mm_detection_recall": 0.7022222222222222,
-      "small_lt_15mm_local_dice": 0.4592119251587753,
-      "small_lt_15mm_count": 270,
-      "medium_15_to_40mm_detection_recall": 0.9457446808510639,
-      "medium_15_to_40mm_local_dice": 0.6794272065898233,
-      "medium_15_to_40mm_count": 188,
-      "large_gt_40mm_detection_recall": 0.9714285714285714,
-      "large_gt_40mm_local_dice": 0.7671453719958831,
-      "large_gt_40mm_count": 35
+      "liver_dice": {
+        "mean": 0.9369374525197071,
+        "sd": 0.0020172563609195697,
+        "min": 0.93506030833116,
+        "max": 0.9392223909814541
+      },
+      "tumor_dice": {
+        "mean": 0.6161229843939333,
+        "sd": 0.003959138990368636,
+        "min": 0.6106686099051916,
+        "max": 0.6208919839677355
+      },
+      "tumor_iou": {
+        "mean": 0.48874354333749637,
+        "sd": 0.003350761694657272,
+        "min": 0.48605535509169157,
+        "max": 0.494115400504037
+      },
+      "tumor_precision": {
+        "mean": 0.6642668324598955,
+        "sd": 0.014723866981548034,
+        "min": 0.6493056013562575,
+        "max": 0.6840112099427925
+      },
+      "tumor_recall": {
+        "mean": 0.6404351688531854,
+        "sd": 0.011477081633106892,
+        "min": 0.6254016146439536,
+        "max": 0.6540290333267644
+      },
+      "tumor_hd95_mm": {
+        "mean": 44.921359699446484,
+        "sd": 1.8089280901371803,
+        "min": 42.81933501330754,
+        "max": 47.448029473554946
+      },
+      "tumor_hd95_med_mm": {
+        "mean": 21.289880867997315,
+        "sd": 1.351331410223397,
+        "min": 19.31093627307132,
+        "max": 22.949400879517405
+      },
+      "liver_hd95_mm": {
+        "mean": 14.437111144989354,
+        "sd": 2.099126205193407,
+        "min": 10.812952133854226,
+        "max": 16.0487201891508
+      },
+      "n_tumor_hd95_range": [
+        177,
+        180
+      ],
+      "n_tumor_dice_range": [
+        180,
+        180
+      ],
+      "n_liver_dice_range": [
+        180,
+        180
+      ],
+      "n_tumor_prec_range": [
+        177,
+        180
+      ],
+      "n_tumor_rec_range": [
+        180,
+        180
+      ],
+      "lesions": {
+        "small_lt_15mm": {
+          "n": [
+            270
+          ],
+          "det_def": [
+            270
+          ],
+          "ld_def": [
+            270
+          ],
+          "det_mean": 0.7348148148148148,
+          "det_sd": 0.011294778282945828,
+          "ld_mean": 0.48022465832610034,
+          "ld_sd": 0.012275462156270026
+        },
+        "medium_15_to_40mm": {
+          "n": [
+            188
+          ],
+          "det_def": [
+            188
+          ],
+          "ld_def": [
+            188
+          ],
+          "det_mean": 0.9585106382978724,
+          "det_sd": 0.011531640100361082,
+          "ld_mean": 0.6934924679682228,
+          "ld_sd": 0.00490595622598561
+        },
+        "large_gt_40mm": {
+          "n": [
+            35
+          ],
+          "det_def": [
+            35
+          ],
+          "ld_def": [
+            35
+          ],
+          "det_mean": 0.9714285714285713,
+          "det_sd": 1.2412670766236366e-16,
+          "ld_mean": 0.7793171899297942,
+          "ld_sd": 0.008083659113635027
+        }
+      }
     },
     "anatomy_off": {
-      "liver_dice": 0.9134629886616787,
-      "liver_precision": 0.8674019826934192,
-      "liver_recall": 0.9681880207372353,
-      "liver_hd95_mm": 48.195811843901254,
-      "tumor_dice": 0.5798879286700271,
-      "tumor_precision": 0.6347109012820046,
-      "tumor_recall": 0.6118014791501291,
-      "tumor_hd95_mm": 47.03276168215467,
-      "small_lt_15mm_detection_recall": 0.7096296296296296,
-      "small_lt_15mm_local_dice": 0.45353275378575353,
-      "small_lt_15mm_count": 270,
-      "medium_15_to_40mm_detection_recall": 0.951063829787234,
-      "medium_15_to_40mm_local_dice": 0.6751240157334569,
-      "medium_15_to_40mm_count": 188,
-      "large_gt_40mm_detection_recall": 0.9657142857142857,
-      "large_gt_40mm_local_dice": 0.7556323773593387,
-      "large_gt_40mm_count": 35
+      "liver_dice": {
+        "mean": 0.9359139702672404,
+        "sd": 0.001972415567266991,
+        "min": 0.9329366533268076,
+        "max": 0.937954148933126
+      },
+      "tumor_dice": {
+        "mean": 0.6147604400679922,
+        "sd": 0.005821945990312143,
+        "min": 0.608173066078057,
+        "max": 0.6210844547292806
+      },
+      "tumor_iou": {
+        "mean": 0.48748180349716447,
+        "sd": 0.005296356162941227,
+        "min": 0.482097833295408,
+        "max": 0.4937321074119118
+      },
+      "tumor_precision": {
+        "mean": 0.669883567655052,
+        "sd": 0.010129172792693162,
+        "min": 0.6525136312331268,
+        "max": 0.6767398273628512
+      },
+      "tumor_recall": {
+        "mean": 0.6363112693484518,
+        "sd": 0.012282430152613849,
+        "min": 0.6181379152536735,
+        "max": 0.6483325518024415
+      },
+      "tumor_hd95_mm": {
+        "mean": 43.469906420969586,
+        "sd": 2.124307438010725,
+        "min": 39.945505205239996,
+        "max": 45.664962510201335
+      },
+      "tumor_hd95_med_mm": {
+        "mean": 21.177716405665695,
+        "sd": 3.0454985595957873,
+        "min": 16.07625212149407,
+        "max": 23.878256417758074
+      },
+      "liver_hd95_mm": {
+        "mean": 13.356588123426388,
+        "sd": 1.6201222412968275,
+        "min": 10.79881057374679,
+        "max": 15.227096926413465
+      },
+      "n_tumor_hd95_range": [
+        178,
+        180
+      ],
+      "n_tumor_dice_range": [
+        180,
+        180
+      ],
+      "n_liver_dice_range": [
+        180,
+        180
+      ],
+      "n_tumor_prec_range": [
+        178,
+        180
+      ],
+      "n_tumor_rec_range": [
+        180,
+        180
+      ],
+      "lesions": {
+        "small_lt_15mm": {
+          "n": [
+            270
+          ],
+          "det_def": [
+            270
+          ],
+          "ld_def": [
+            270
+          ],
+          "det_mean": 0.7325925925925926,
+          "det_sd": 0.018957753914177356,
+          "ld_mean": 0.4820243895273738,
+          "ld_sd": 0.011811966997942572
+        },
+        "medium_15_to_40mm": {
+          "n": [
+            188
+          ],
+          "det_def": [
+            188
+          ],
+          "ld_def": [
+            188
+          ],
+          "det_mean": 0.9563829787234044,
+          "det_sd": 0.004450319290074859,
+          "ld_mean": 0.6903346735740304,
+          "ld_sd": 0.0063969103000777695
+        },
+        "large_gt_40mm": {
+          "n": [
+            35
+          ],
+          "det_def": [
+            35
+          ],
+          "ld_def": [
+            35
+          ],
+          "det_mean": 0.9714285714285713,
+          "det_sd": 1.2412670766236366e-16,
+          "ld_mean": 0.7724166997174327,
+          "ld_sd": 0.006436943224336326
+        }
+      }
     },
     "verification_off": {
-      "liver_dice": 0.914401902966331,
-      "liver_precision": 0.8695664753244162,
-      "liver_recall": 0.9677849540431596,
-      "liver_hd95_mm": 44.43961331892758,
-      "tumor_dice": 0.5788684118739127,
-      "tumor_precision": 0.6210654666138786,
-      "tumor_recall": 0.6240368403011209,
-      "tumor_hd95_mm": 48.38789553594248,
-      "small_lt_15mm_detection_recall": 0.7103703703703704,
-      "small_lt_15mm_local_dice": 0.46224056537192815,
-      "small_lt_15mm_count": 270,
-      "medium_15_to_40mm_detection_recall": 0.9436170212765957,
-      "medium_15_to_40mm_local_dice": 0.6794576655750965,
-      "medium_15_to_40mm_count": 188,
-      "large_gt_40mm_detection_recall": 0.96,
-      "large_gt_40mm_local_dice": 0.7588307737835777,
-      "large_gt_40mm_count": 35
+      "liver_dice": {
+        "mean": 0.9369493423815856,
+        "sd": 0.0017545403235537677,
+        "min": 0.9344688780661036,
+        "max": 0.9384814876143339
+      },
+      "tumor_dice": {
+        "mean": 0.6132247220003287,
+        "sd": 0.004609871046081538,
+        "min": 0.6063658752587616,
+        "max": 0.6181018737287322
+      },
+      "tumor_iou": {
+        "mean": 0.48589357271644823,
+        "sd": 0.004090907490166692,
+        "min": 0.4802057528898942,
+        "max": 0.4911255826195039
+      },
+      "tumor_precision": {
+        "mean": 0.6596529303348634,
+        "sd": 0.013091815636696017,
+        "min": 0.6420360526334514,
+        "max": 0.6782311368656176
+      },
+      "tumor_recall": {
+        "mean": 0.6399522184300558,
+        "sd": 0.008077817224931477,
+        "min": 0.6298431643105482,
+        "max": 0.6489947855330309
+      },
+      "tumor_hd95_mm": {
+        "mean": 44.83989315959833,
+        "sd": 2.2561364573582554,
+        "min": 41.02699313936583,
+        "max": 46.604670468950005
+      },
+      "tumor_hd95_med_mm": {
+        "mean": 25.33933467290957,
+        "sd": 3.4209889372955344,
+        "min": 20.539840040713255,
+        "max": 29.710448982166064
+      },
+      "liver_hd95_mm": {
+        "mean": 12.662435110470755,
+        "sd": 2.625058828751258,
+        "min": 10.917543853534308,
+        "max": 17.172767798239413
+      },
+      "n_tumor_hd95_range": [
+        177,
+        179
+      ],
+      "n_tumor_dice_range": [
+        180,
+        180
+      ],
+      "n_liver_dice_range": [
+        180,
+        180
+      ],
+      "n_tumor_prec_range": [
+        177,
+        179
+      ],
+      "n_tumor_rec_range": [
+        180,
+        180
+      ],
+      "lesions": {
+        "small_lt_15mm": {
+          "n": [
+            270
+          ],
+          "det_def": [
+            270
+          ],
+          "ld_def": [
+            270
+          ],
+          "det_mean": 0.7355555555555555,
+          "det_sd": 0.01448711645600589,
+          "ld_mean": 0.47952270411067144,
+          "ld_sd": 0.013066083656133457
+        },
+        "medium_15_to_40mm": {
+          "n": [
+            188
+          ],
+          "det_def": [
+            188
+          ],
+          "ld_def": [
+            188
+          ],
+          "det_mean": 0.9585106382978722,
+          "det_sd": 0.012129525798926987,
+          "ld_mean": 0.6934969841280448,
+          "ld_sd": 0.005933158544456078
+        },
+        "large_gt_40mm": {
+          "n": [
+            35
+          ],
+          "det_def": [
+            35
+          ],
+          "ld_def": [
+            35
+          ],
+          "det_mean": 0.9714285714285713,
+          "det_sd": 1.2412670766236366e-16,
+          "ld_mean": 0.7769920176713221,
+          "ld_sd": 0.0058162742802313075
+        }
+      }
     },
     "unet": {
-      "liver_dice": 0.9097871984321474,
-      "liver_precision": 0.8630953123176062,
-      "liver_recall": 0.965426477943576,
-      "liver_hd95_mm": 50.68522809911327,
-      "tumor_dice": 0.5715518739337515,
-      "tumor_precision": 0.6225018052353074,
-      "tumor_recall": 0.6144802849714467,
-      "tumor_hd95_mm": 50.68590814875674,
-      "small_lt_15mm_detection_recall": 0.7022222222222222,
-      "small_lt_15mm_local_dice": 0.445493141930593,
-      "small_lt_15mm_count": 270,
-      "medium_15_to_40mm_detection_recall": 0.9361702127659575,
-      "medium_15_to_40mm_local_dice": 0.6778997050122997,
-      "medium_15_to_40mm_count": 188,
-      "large_gt_40mm_detection_recall": 0.9714285714285714,
-      "large_gt_40mm_local_dice": 0.7537348114159529,
-      "large_gt_40mm_count": 35
+      "liver_dice": {
+        "mean": 0.9338980002071846,
+        "sd": 0.0007436529455015205,
+        "min": 0.9330932592402424,
+        "max": 0.9348148891800376
+      },
+      "tumor_dice": {
+        "mean": 0.6142410368451987,
+        "sd": 0.007230233308663232,
+        "min": 0.6023447213661781,
+        "max": 0.6193093073480421
+      },
+      "tumor_iou": {
+        "mean": 0.48663182730573495,
+        "sd": 0.00759623937167331,
+        "min": 0.4738650494301363,
+        "max": 0.492132378337443
+      },
+      "tumor_precision": {
+        "mean": 0.6633301241445457,
+        "sd": 0.017716859909435917,
+        "min": 0.6324144756120219,
+        "max": 0.6765045088815782
+      },
+      "tumor_recall": {
+        "mean": 0.6382095306603823,
+        "sd": 0.004835410498194159,
+        "min": 0.6312755735908538,
+        "max": 0.6428760192977417
+      },
+      "tumor_hd95_mm": {
+        "mean": 46.61203302808737,
+        "sd": 4.875870148294679,
+        "min": 42.957922324065386,
+        "max": 54.97268983583189
+      },
+      "tumor_hd95_med_mm": {
+        "mean": 25.335591087383754,
+        "sd": 12.707662464983283,
+        "min": 17.909490377122054,
+        "max": 47.85914527568399
+      },
+      "liver_hd95_mm": {
+        "mean": 14.422787267267273,
+        "sd": 1.243963737185217,
+        "min": 13.160950310660239,
+        "max": 16.36363973113723
+      },
+      "n_tumor_hd95_range": [
+        177,
+        179
+      ],
+      "n_tumor_dice_range": [
+        180,
+        180
+      ],
+      "n_liver_dice_range": [
+        180,
+        180
+      ],
+      "n_tumor_prec_range": [
+        177,
+        179
+      ],
+      "n_tumor_rec_range": [
+        180,
+        180
+      ],
+      "lesions": {
+        "small_lt_15mm": {
+          "n": [
+            270
+          ],
+          "det_def": [
+            270
+          ],
+          "ld_def": [
+            270
+          ],
+          "det_mean": 0.7237037037037037,
+          "det_sd": 0.014721931047667976,
+          "ld_mean": 0.47000897401325864,
+          "ld_sd": 0.007481626197234294
+        },
+        "medium_15_to_40mm": {
+          "n": [
+            188
+          ],
+          "det_def": [
+            188
+          ],
+          "ld_def": [
+            188
+          ],
+          "det_mean": 0.9542553191489361,
+          "det_sd": 0.008900638580149755,
+          "ld_mean": 0.694898204525601,
+          "ld_sd": 0.005404045371947598
+        },
+        "large_gt_40mm": {
+          "n": [
+            35
+          ],
+          "det_def": [
+            35
+          ],
+          "ld_def": [
+            35
+          ],
+          "det_mean": 0.9714285714285713,
+          "det_sd": 1.2412670766236366e-16,
+          "ld_mean": 0.7796144746135565,
+          "ld_sd": 0.00183674777930541
+        }
+      }
     }
   },
-  "paired_bootstrap": [
+  "bootstrap": [
     {
-      "comparison": "full minus anatomy_off",
-      "patients": 180,
-      "difference": 0.0012691093845946823,
-      "lower": -0.004691528456921705,
-      "upper": 0.007430933852467039
+      "metric": "tumor_dice",
+      "comparison": "full_minus_anatomy_off",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": 0.0013625443259410838,
+      "ci95_low": -0.0020149951962603304,
+      "ci95_high": 0.0049022618354230985,
+      "p_two_sided_sign": 0.42
     },
     {
-      "comparison": "full minus verification_off",
-      "patients": 180,
-      "difference": 0.002288626180709127,
-      "lower": -0.0025772178310875383,
-      "upper": 0.007491516279968678
+      "metric": "tumor_dice",
+      "comparison": "full_minus_verification_off",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": 0.0028982623936045474,
+      "ci95_low": -0.0009510205762260268,
+      "ci95_high": 0.006813850677240552,
+      "p_two_sided_sign": 0.138
     },
     {
-      "comparison": "full minus unet",
-      "patients": 180,
-      "difference": 0.00960516412087033,
-      "lower": 0.0001959603247021716,
-      "upper": 0.019605006858280847
+      "metric": "tumor_dice",
+      "comparison": "full_minus_unet",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": 0.0018819475487344825,
+      "ci95_low": -0.002622413375849452,
+      "ci95_high": 0.006315633035854578,
+      "p_two_sided_sign": 0.4092
+    },
+    {
+      "metric": "liver_dice",
+      "comparison": "full_minus_anatomy_off",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": 0.0010234822524666115,
+      "ci95_low": 0.000571185712937973,
+      "ci95_high": 0.0014569910806652333,
+      "p_two_sided_sign": 0.0
+    },
+    {
+      "metric": "liver_dice",
+      "comparison": "full_minus_verification_off",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": -1.1889861878688284e-05,
+      "ci95_low": -0.0005286815817635933,
+      "ci95_high": 0.0005013332633969377,
+      "p_two_sided_sign": 0.9808
+    },
+    {
+      "metric": "liver_dice",
+      "comparison": "full_minus_unet",
+      "n_patients": 180,
+      "resamples": 5000,
+      "seed": 42,
+      "mean_diff": 0.003039452312522436,
+      "ci95_low": 0.002347066284088432,
+      "ci95_high": 0.0037628405152028556,
+      "p_two_sided_sign": 0.0
     }
   ],
-  "archive_metadata": [
-    {
-      "archive": "seed_44_full.zip",
-      "variant": "full",
-      "seed": 44,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_44/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_45_full.zip",
-      "variant": "full",
-      "seed": 45,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_45/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_46_full.zip",
-      "variant": "full",
-      "seed": 46,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_46/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_47_full.zip",
-      "variant": "full",
-      "seed": 47,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_47/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_48_full.zip",
-      "variant": "full",
-      "seed": 48,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_48/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_44.zip",
-      "variant": "anatomy_off",
-      "seed": 44,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_44/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_45.zip",
-      "variant": "anatomy_off",
-      "seed": 45,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_45/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_46.zip",
-      "variant": "anatomy_off",
-      "seed": 46,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_46/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_47.zip",
-      "variant": "anatomy_off",
-      "seed": 47,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_47/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_48.zip",
-      "variant": "anatomy_off",
-      "seed": 48,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_48/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_44.zip",
-      "variant": "verification_off",
-      "seed": 44,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_44/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_45.zip",
-      "variant": "verification_off",
-      "seed": 45,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_45/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_46.zip",
-      "variant": "verification_off",
-      "seed": 46,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_46/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_47.zip",
-      "variant": "verification_off",
-      "seed": 47,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_47/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_48.zip",
-      "variant": "verification_off",
-      "seed": 48,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_48/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_44.zip",
-      "variant": "unet",
-      "seed": 44,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_44/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_45.zip",
-      "variant": "unet",
-      "seed": 45,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_45/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_46.zip",
-      "variant": "unet",
-      "seed": 46,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_46/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_47.zip",
-      "variant": "unet",
-      "seed": 47,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_47/summary.json"
-      ]
-    },
-    {
-      "archive": "seed_48.zip",
-      "variant": "unet",
-      "seed": 48,
-      "tta": false,
-      "threshold": "argmax",
-      "summary_keys": [
-        "seed",
-        "summary",
-        "threshold",
-        "tta",
-        "variant"
-      ],
-      "metadata_files": [
-        "seed_48/summary.json"
-      ]
-    }
-  ],
-  "limitations": [
-    "Checkpoint identity requires independently matching weight hashes.",
-    "Lesion aggregates were copied from summaries; voxel masks were not re-evaluated.",
-    "Bootstrap conditions on the five trained seeds and fixed cohort."
-  ]
+  "matched_patients": 180,
+  "roi_match_all_variants": true
 }

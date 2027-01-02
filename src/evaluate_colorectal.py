@@ -103,7 +103,16 @@ def main():
     device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print('Device',device,flush=True)
     patients=discover_prepared_cohort(a.data,'Colorectal')
-    patients=[p for p in patients if (p.image.parent/'ready.json').exists() and json.loads((p.image.parent/'ready.json').read_text(encoding='utf-8')).get('annotation_files')]
+    valid=[]
+    for p in patients:
+        rp = p.image.parent/'ready.json'
+        if not rp.exists(): continue
+        ready = json.loads(rp.read_text(encoding='utf-8'))
+        if not ready.get('annotation_files'): continue
+        if ready.get('orientation') != 'LAS' or ready.get('orientation_codes') != ['L', 'A', 'S']:
+            raise ValueError(f"Non-LAS or unverified prepared case rejected: {p.patient_id} (re-run prepare_colorectal.py)")
+        valid.append(p)
+    patients=valid
     if not patients: raise RuntimeError('No prepared cases')
     if len({p.patient_id for p in patients})!=len(patients): raise RuntimeError('Duplicate case IDs')
     cache=a.work/'cache_v1_z1p5_xy256_window100_250'

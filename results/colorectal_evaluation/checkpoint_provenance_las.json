@@ -1,0 +1,797 @@
+{
+  "schema_version": "1.0",
+  "release": "ACET-Net LAS-corrected colorectal external evaluation provenance",
+  "weights_zip": "5_seed_all_external_Colorectal_weights.zip",
+  "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7",
+  "stage1_config_sha256_original": "ef1016a7f7af7d1b1fd6cf6ae38f777f486bc42f55dbe751d2bb51023a0af27f",
+  "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+  "all_20_match_local_training_checkpoints": true,
+  "all_15_acet_match_model_index_training_sha256": true,
+  "embedded_hashes_present_in_kaggle_las_result_zips": false,
+  "limitation": "All 20 Stage-2 checkpoints in 5_seed_all_external_Colorectal_weights.zip and Stage-1 best.pt were independently hashed and cross-checked against local training checkpoints and model_index.json (15 ACET-family + 5 newly added U-Net entries). However, the 20 Kaggle LAS result ZIPs (colorectal_las_results_updated_seed/) omit checkpoint_sha256, config_sha256, and roi_manifest_sha256 inside summary.json, so provenance binds them to the companion weights package rather than a hash recorded inside each result archive.",
+  "checkpoints": [
+    {
+      "relative_path": "models/stage1/best.pt",
+      "config_relative_path": "models/stage1/config.json",
+      "variant": "stage1",
+      "seed": 42,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7",
+      "config_sha256": "ef1016a7f7af7d1b1fd6cf6ae38f777f486bc42f55dbe751d2bb51023a0af27f",
+      "matches_assets_stage1": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "stage1": true,
+      "evaluation_settings": {
+        "role": "liver_plus_tumor_union_roi_localizer",
+        "roi_probability_threshold": 0.3,
+        "roi_margin_mm": 50.0
+      },
+      "no_tta": true,
+      "threshold": "prob>=0.30 (margin 50 mm)"
+    },
+    {
+      "relative_path": "models/full/seed_44/best.pt",
+      "config_relative_path": "models/full/seed_44/config.json",
+      "variant": "full",
+      "seed": 44,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "3ad83cbcf51e28ff4a5edaec8c7f4dda287f0cf6e989964773f2a7751a514ca5",
+      "config_sha256": "f0f171fce9ae575f2475d271e7d5a2825d2973640dcf386ee3d9b921dc9739cb",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "3ad83cbcf51e28ff4a5edaec8c7f4dda287f0cf6e989964773f2a7751a514ca5",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "3ad83cbcf51e28ff4a5edaec8c7f4dda287f0cf6e989964773f2a7751a514ca5",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/full/seed_45/best.pt",
+      "config_relative_path": "models/full/seed_45/config.json",
+      "variant": "full",
+      "seed": 45,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "67fdef602adebe99f14b32d2f4f5444810f3e99f26da6b9f759fab75960eb604",
+      "config_sha256": "dbe8f04225907f3e0adb3d5a443bf78fa3195dfe9fde911efeb562e60d30dffb",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "67fdef602adebe99f14b32d2f4f5444810f3e99f26da6b9f759fab75960eb604",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "67fdef602adebe99f14b32d2f4f5444810f3e99f26da6b9f759fab75960eb604",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/full/seed_46/best.pt",
+      "config_relative_path": "models/full/seed_46/config.json",
+      "variant": "full",
+      "seed": 46,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "3837f63a795b66587f29612bb72cf26475883bff3560a967b02c631f5475eab3",
+      "config_sha256": "4e8df68b51a6dc5062c08c8d0cbc737c4e04c18f5b6b1fa13d88777f313aa55a",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "3837f63a795b66587f29612bb72cf26475883bff3560a967b02c631f5475eab3",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "3837f63a795b66587f29612bb72cf26475883bff3560a967b02c631f5475eab3",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/full/seed_47/best.pt",
+      "config_relative_path": "models/full/seed_47/config.json",
+      "variant": "full",
+      "seed": 47,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "199db8fd65bd5c1386cab2e029fc674cc74c9029f1fa9c24ca23d205b343f7db",
+      "config_sha256": "6aa66b8204899390dd993d14f07eac22a0a7c1fcb8d64ae132434bd038a8973b",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "199db8fd65bd5c1386cab2e029fc674cc74c9029f1fa9c24ca23d205b343f7db",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "199db8fd65bd5c1386cab2e029fc674cc74c9029f1fa9c24ca23d205b343f7db",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/full/seed_48/best.pt",
+      "config_relative_path": "models/full/seed_48/config.json",
+      "variant": "full",
+      "seed": 48,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "8c7a958b85435a84fa3c266cf34249c07f7694684464497a52a39236d784e2ce",
+      "config_sha256": "5716e0de4110af045a78b587a1c08b675f43c1b35737293c100a2e59c7e40069",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "8c7a958b85435a84fa3c266cf34249c07f7694684464497a52a39236d784e2ce",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "8c7a958b85435a84fa3c266cf34249c07f7694684464497a52a39236d784e2ce",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/anatomy_off/seed_44/best.pt",
+      "config_relative_path": "models/anatomy_off/seed_44/config.json",
+      "variant": "anatomy_off",
+      "seed": 44,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+      "config_sha256": "db6f4f92769db9bff4ec3038aab039480fa061b0c8964f1dc05a5b4a2831c82f",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/anatomy_off/seed_45/best.pt",
+      "config_relative_path": "models/anatomy_off/seed_45/config.json",
+      "variant": "anatomy_off",
+      "seed": 45,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "c44b63a26ad4eca6c28605cc69b207607299f534ead277581f037b75d29f3154",
+      "config_sha256": "6415f1890b5dd52243a1645f1080972f0988c291a9a8e15b0d5c9fc7c6aadd4b",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "c44b63a26ad4eca6c28605cc69b207607299f534ead277581f037b75d29f3154",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "c44b63a26ad4eca6c28605cc69b207607299f534ead277581f037b75d29f3154",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/anatomy_off/seed_46/best.pt",
+      "config_relative_path": "models/anatomy_off/seed_46/config.json",
+      "variant": "anatomy_off",
+      "seed": 46,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "f4e58818aba981f90a364b604483abd0b5b69ad1b2adb3ce39ed2d12ee96ec72",
+      "config_sha256": "16a06dbd866f394c0407acfa57d334e835afe9306063554efd78b846de3c5492",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "f4e58818aba981f90a364b604483abd0b5b69ad1b2adb3ce39ed2d12ee96ec72",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "f4e58818aba981f90a364b604483abd0b5b69ad1b2adb3ce39ed2d12ee96ec72",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/anatomy_off/seed_47/best.pt",
+      "config_relative_path": "models/anatomy_off/seed_47/config.json",
+      "variant": "anatomy_off",
+      "seed": 47,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "987983e5610d89093af4c57de7101e9755a4244a106b20ff1fbcd2d43d79baf5",
+      "config_sha256": "0aed0e5377749dec793168d34360597a876504c57ab6a2cc2543a4623e2303d1",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "987983e5610d89093af4c57de7101e9755a4244a106b20ff1fbcd2d43d79baf5",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "987983e5610d89093af4c57de7101e9755a4244a106b20ff1fbcd2d43d79baf5",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/anatomy_off/seed_48/best.pt",
+      "config_relative_path": "models/anatomy_off/seed_48/config.json",
+      "variant": "anatomy_off",
+      "seed": 48,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "6999383cb23c904b74453b0d14fdd55edea90ca0e70e78f44c71eac2f85e34a3",
+      "config_sha256": "f15035eb6a088052dfd50f99f70a6dd407985ac27fed6659ed39ae8941004c95",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "6999383cb23c904b74453b0d14fdd55edea90ca0e70e78f44c71eac2f85e34a3",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "6999383cb23c904b74453b0d14fdd55edea90ca0e70e78f44c71eac2f85e34a3",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "anatomy_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/verification_off/seed_44/best.pt",
+      "config_relative_path": "models/verification_off/seed_44/config.json",
+      "variant": "verification_off",
+      "seed": 44,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "399f7c3a117ff79c0d32593e9aa5fd3ddab8312387e2c234cb5e708008c91120",
+      "config_sha256": "57cfe44a1807d8a40fed9a7c1505500fa56f54ca523137ed4cf723a0f7f1fd44",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "399f7c3a117ff79c0d32593e9aa5fd3ddab8312387e2c234cb5e708008c91120",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "399f7c3a117ff79c0d32593e9aa5fd3ddab8312387e2c234cb5e708008c91120",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "verification_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/verification_off/seed_45/best.pt",
+      "config_relative_path": "models/verification_off/seed_45/config.json",
+      "variant": "verification_off",
+      "seed": 45,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "3834866c20fdb1f5930e2424f1d88ffae5941de67409b0245cb21b9869164819",
+      "config_sha256": "48252f413f07a42927b2676e0e29e4c2c71675dd2f124877a4afe4ff9b028723",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "3834866c20fdb1f5930e2424f1d88ffae5941de67409b0245cb21b9869164819",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "3834866c20fdb1f5930e2424f1d88ffae5941de67409b0245cb21b9869164819",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "verification_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/verification_off/seed_46/best.pt",
+      "config_relative_path": "models/verification_off/seed_46/config.json",
+      "variant": "verification_off",
+      "seed": 46,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "3ac5c5678763ed9b65184be08b8ceab8541903b0129369c0d0212c31a0beefa3",
+      "config_sha256": "be61c6b56f9be30c9ab669facbcf56a4945a5fcb87494391373e16603f7e5f68",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "3ac5c5678763ed9b65184be08b8ceab8541903b0129369c0d0212c31a0beefa3",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "3ac5c5678763ed9b65184be08b8ceab8541903b0129369c0d0212c31a0beefa3",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "verification_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/verification_off/seed_47/best.pt",
+      "config_relative_path": "models/verification_off/seed_47/config.json",
+      "variant": "verification_off",
+      "seed": 47,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "9fb6e210ce3bdf88a27fd9b67f0f410bd83dbdf519b0fbf38dbd0927d3aa65e0",
+      "config_sha256": "f26f8d8ac3793135bf3a2b2632a7951959cc6a85a9b211793a0a45eb81abb1d3",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "9fb6e210ce3bdf88a27fd9b67f0f410bd83dbdf519b0fbf38dbd0927d3aa65e0",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "9fb6e210ce3bdf88a27fd9b67f0f410bd83dbdf519b0fbf38dbd0927d3aa65e0",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "verification_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/verification_off/seed_48/best.pt",
+      "config_relative_path": "models/verification_off/seed_48/config.json",
+      "variant": "verification_off",
+      "seed": 48,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "1f5d3273c3502d36eed6d5802822e5442e5ab0b6bfe0683bccee5775c8356551",
+      "config_sha256": "398526839606f39e74fed7c1c4a59d0b091de5241d71a8307cf8929cac303c60",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "1f5d3273c3502d36eed6d5802822e5442e5ab0b6bfe0683bccee5775c8356551",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": "1f5d3273c3502d36eed6d5802822e5442e5ab0b6bfe0683bccee5775c8356551",
+      "matches_model_index_training_sha256": true,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "acet",
+      "ablation": "verification_off",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/unet/seed_44/best.pt",
+      "config_relative_path": "models/unet/seed_44/config.json",
+      "variant": "unet",
+      "seed": 44,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "6e962760213478dddec3fdf156bd1bbf49faf238edf8cbf29840fc24a004cce4",
+      "config_sha256": "bdc5e6cd5aae036a4b8343385c317d102ea7e457acf081dfba22812d5bcbc07d",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "6e962760213478dddec3fdf156bd1bbf49faf238edf8cbf29840fc24a004cce4",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": null,
+      "matches_model_index_training_sha256": null,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/unet/seed_45/best.pt",
+      "config_relative_path": "models/unet/seed_45/config.json",
+      "variant": "unet",
+      "seed": 45,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "e7c61452a75df3dfa8c16f7c03d4ccbde963417690e15766c63e68922de468f7",
+      "config_sha256": "2619d29d3949b2e3bdd3830a538baaedd5ed780a5c02d0131211de0add445ba9",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "e7c61452a75df3dfa8c16f7c03d4ccbde963417690e15766c63e68922de468f7",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": null,
+      "matches_model_index_training_sha256": null,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/unet/seed_46/best.pt",
+      "config_relative_path": "models/unet/seed_46/config.json",
+      "variant": "unet",
+      "seed": 46,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "f3000253f5c93e12efca65d80648acd8623ca99d6bece878193c17788f35e05e",
+      "config_sha256": "3665d2a9f702a65274567801a0accff5c119fdcbd7fed636313421c8fd1791d4",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "f3000253f5c93e12efca65d80648acd8623ca99d6bece878193c17788f35e05e",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": null,
+      "matches_model_index_training_sha256": null,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/unet/seed_47/best.pt",
+      "config_relative_path": "models/unet/seed_47/config.json",
+      "variant": "unet",
+      "seed": 47,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "9168c0e158e9061dfc6eaac8ccffa152ce4e45b275d2fe9cc444fce1996660e4",
+      "config_sha256": "e82a041775e7594c21a2432093a72176c0a82071a5f40042e0f4f59782b6bb0b",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "9168c0e158e9061dfc6eaac8ccffa152ce4e45b275d2fe9cc444fce1996660e4",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": null,
+      "matches_model_index_training_sha256": null,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    },
+    {
+      "relative_path": "models/unet/seed_48/best.pt",
+      "config_relative_path": "models/unet/seed_48/config.json",
+      "variant": "unet",
+      "seed": 48,
+      "checkpoint_filename": "best.pt",
+      "checkpoint_sha256": "1da9d23c6b0fd8a76ad368d5e92550e028914298ccb8ce317f6576c6896a4653",
+      "config_sha256": "0dd36c512c437ae5c3314339c5d1da440119542eba6b6d4a079a4390b4a14b95",
+      "local_training_checkpoint_exists": true,
+      "local_training_checkpoint_sha256": "1da9d23c6b0fd8a76ad368d5e92550e028914298ccb8ce317f6576c6896a4653",
+      "matches_local_training_checkpoint": true,
+      "model_index_training_sha256": null,
+      "matches_model_index_training_sha256": null,
+      "roi_manifest_sha256": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+      "architecture": "unet",
+      "ablation": "full",
+      "base_channels": 32,
+      "evaluation_settings": {
+        "orientation": "LAS",
+        "orientation_codes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "cohort": "TCIA Colorectal-Liver-Metastases (n=180)",
+        "patch_size": [
+          32,
+          128,
+          128
+        ],
+        "target_z_spacing_mm": 1.5,
+        "stage1_roi_probability_threshold": 0.3,
+        "stage1_roi_margin_mm": 50.0,
+        "stage1_checkpoint_sha256": "2973e1e593efc5035ab6e95b65ba7576ba1d3859ce8a0a4ca10e89bbc8af13b7"
+      },
+      "no_tta": true,
+      "threshold": "argmax"
+    }
+  ],
+  "public_code_zip": "5_seed_all_external_Colorectal.zip",
+  "public_code_zip_sha256": "3c4b8edc5e952ea260a77d62c68e1eeca082f81d138462859c1c1e5a463e8ec0",
+  "stage1_config_sha256_public_zip_sanitized": "f416c0d04440fd5dd7560efb48c5192b3fa64d73c61512f1b4c36e9b222c42ee"
+}

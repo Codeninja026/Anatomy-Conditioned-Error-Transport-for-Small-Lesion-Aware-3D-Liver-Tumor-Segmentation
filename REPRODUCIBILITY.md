@@ -33,7 +33,7 @@ Inference reconstructs full volumes from overlapping patches. The reported overl
 
 ## Colorectal external evaluation
 
-Download the TCIA Colorectal-Liver-Metastases collection or its [Kaggle preparation copy](https://www.kaggle.com/datasets/codeninjalucky/colorectal-liver-tumor-dataset). Keep the DICOM data outside the repository. Convert the CT and linked SEG objects with the geometry-aware converter. The primary reference policy uses `SegmentAlgorithmType=MANUAL`; automatic and semiautomatic segmentations are not combined with the manual masks.
+Download the TCIA Colorectal-Liver-Metastases collection or its [Kaggle preparation copy](https://www.kaggle.com/datasets/codeninjalucky/colorectal-liver-tumor-dataset). Keep the DICOM data outside the repository. Convert the CT and linked SEG objects with the geometry-aware LAS converter (`src/prepare_colorectal.py`), which reorients both CT and mask identically from their NIfTI affine to `('L','A','S')` and records `"orientation": "LAS"` in each `ready.json`. `src/evaluate_colorectal.py` rejects non-LAS prepared cases so stale non-LAS files cannot be silently reused. The primary reference policy uses `SegmentAlgorithmType=MANUAL`; automatic and semiautomatic segmentations are not combined with the manual masks.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.prepare_colorectal --data <dicom-directory> --out <prepared-directory>

@@ -1,0 +1,167 @@
+[
+  {
+    "variant": "full",
+    "seed": 44,
+    "file": "full/seed_44/best.pt",
+    "sha256": "3c0791ba5fe2ca13f8eb3714fa7eb539a5729e7b8564d9cd56a3ed8e169a671d",
+    "training_checkpoint_sha256": "3ad83cbcf51e28ff4a5edaec8c7f4dda287f0cf6e989964773f2a7751a514ca5",
+    "inference_only": true
+  },
+  {
+    "variant": "full",
+    "seed": 45,
+    "file": "full/seed_45/best.pt",
+    "sha256": "72a54aca6a847b230931fd8665a2bdd39d8744111a808fd2b072e3a381cb318a",
+    "training_checkpoint_sha256": "67fdef602adebe99f14b32d2f4f5444810f3e99f26da6b9f759fab75960eb604",
+    "inference_only": true
+  },
+  {
+    "variant": "full",
+    "seed": 46,
+    "file": "full/seed_46/best.pt",
+    "sha256": "bd809bcb8b5692e5d43e2d5fe1f1c8c7cb7f5dc2d9373010b00e20bc05a54579",
+    "training_checkpoint_sha256": "3837f63a795b66587f29612bb72cf26475883bff3560a967b02c631f5475eab3",
+    "inference_only": true
+  },
+  {
+    "variant": "full",
+    "seed": 47,
+    "file": "full/seed_47/best.pt",
+    "sha256": "fa3ee97ea4a4243ac887a43181c640ea7ca84130ebde0a5ac992d663fcf9b338",
+    "training_checkpoint_sha256": "199db8fd65bd5c1386cab2e029fc674cc74c9029f1fa9c24ca23d205b343f7db",
+    "inference_only": true
+  },
+  {
+    "variant": "full",
+    "seed": 48,
+    "file": "full/seed_48/best.pt",
+    "sha256": "4346e7cea1dc5e53cb435f375069ba72f8a41d9ca5a3a09bb9f2e5253ce356b1",
+    "training_checkpoint_sha256": "8c7a958b85435a84fa3c266cf34249c07f7694684464497a52a39236d784e2ce",
+    "inference_only": true
+  },
+  {
+    "variant": "anatomy_off",
+    "seed": 44,
+    "file": "anatomy_off/seed_44/best.pt",
+    "sha256": "a2f28c557e7c878c8501b704e3472f2c5a91e3bdd47dacea9a5d3b56cb395cc5",
+    "training_checkpoint_sha256": "25fc21d0e8eccc191d86c5bbfe5a8134b708fe9c8ae9b9dd3edf6f1fe9d88021",
+    "inference_only": true
+  },
+  {
+    "variant": "anatomy_off",
+    "seed": 45,
+    "file": "anatomy_off/seed_45/best.pt",
+    "sha256": "51534a1c41855a2e2d8499a64088e9a75ccdb7adc94f9081b70f93694bbc501f",
+    "training_checkpoint_sha256": "c44b63a26ad4eca6c28605cc69b207607299f534ead277581f037b75d29f3154",
+    "inference_only": true
+  },
+  {
+    "variant": "anatomy_off",
+    "seed": 46,
+    "file": "anatomy_off/seed_46/best.pt",
+    "sha256": "9bf50ddadbb4405092d088be0dd3dba9bcdaef53247857eb93ea8f5c72e656d3",
+    "training_checkpoint_sha256": "f4e58818aba981f90a364b604483abd0b5b69ad1b2adb3ce39ed2d12ee96ec72",
+    "inference_only": true
+  },
+  {
+    "variant": "anatomy_off",
+    "seed": 47,
+    "file": "anatomy_off/seed_47/best.pt",
+    "sha256": "44c2f04ea93bf66c3318ae2c788f2d810bd30727f2877e2dca431de4ab97f5f0",
+    "training_checkpoint_sha256": "987983e5610d89093af4c57de7101e9755a4244a106b20ff1fbcd2d43d79baf5",
+    "inference_only": true
+  },
+  {
+    "variant": "anatomy_off",
+    "seed": 48,
+    "file": "anatomy_off/seed_48/best.pt",
+    "sha256": "81f278398385393369defe01e2788bd247b2676ac280d2f862d51ac44e4632b6",
+    "training_checkpoint_sha256": "6999383cb23c904b74453b0d14fdd55edea90ca0e70e78f44c71eac2f85e34a3",
+    "inference_only": true
+  },
+  {
+    "variant": "verification_off",
+    "seed": 44,
+    "file": "verification_off/seed_44/best.pt",
+    "sha256": "cbc15bfecaa2d903451f29a860b31b6c0e535c27e0ec93b2f15326de8ff0fd6e",
+    "training_checkpoint_sha256": "399f7c3a117ff79c0d32593e9aa5fd3ddab8312387e2c234cb5e708008c91120",
+    "inference_only": true
+  },
+  {
+    "variant": "verification_off",
+    "seed": 45,
+    "file": "verification_off/seed_45/best.pt",
+    "sha256": "563e40658cc8ea12a248c9c8298f3aa3b2a3d8b1bbd9adc46ca330ca9f7c4783",
+    "training_checkpoint_sha256": "3834866c20fdb1f5930e2424f1d88ffae5941de67409b0245cb21b9869164819",
+    "inference_only": true
+  },
+  {
+    "variant": "verification_off",
+    "seed": 46,
+    "file": "verification_off/seed_46/best.pt",
+    "sha256": "663409ea173fb185df370e75cef7340fe97a58c32c8d3e278b6df0083958610b",
+    "training_checkpoint_sha256": "3ac5c5678763ed9b65184be08b8ceab8541903b0129369c0d0212c31a0beefa3",
+    "inference_only": true
+  },
+  {
+    "variant": "verification_off",
+    "seed": 47,
+    "file": "verification_off/seed_47/best.pt",
+    "sha256": "b8390a30a19a62bc06c03ef8de17c3a7e51c16211028f15f6ccab9356cacefda",
+    "training_checkpoint_sha256": "9fb6e210ce3bdf88a27fd9b67f0f410bd83dbdf519b0fbf38dbd0927d3aa65e0",
+    "inference_only": true
+  },
+  {
+    "variant": "verification_off",
+    "seed": 48,
+    "file": "verification_off/seed_48/best.pt",
+    "sha256": "05eb6ad9ffbf6d5da928bae193c0eee28b8c731b766e2b7c6b03768feb20b171",
+    "training_checkpoint_sha256": "1f5d3273c3502d36eed6d5802822e5442e5ab0b6bfe0683bccee5775c8356551",
+    "inference_only": true
+  },
+  {
+    "variant": "unet",
+    "seed": 44,
+    "file": "unet/seed44/best.pt",
+    "sha256": "3fff24c64a1c9da46175b297e6fb552c35e197c37b01b3f78ad99d70dcf9cc3e",
+    "training_checkpoint_sha256": "6e962760213478dddec3fdf156bd1bbf49faf238edf8cbf29840fc24a004cce4",
+    "inference_only": true,
+    "source_note": "Verified from 5_seed_all_external_Colorectal_weights.zip and local training folder baseline_5_seed_training_0_20_full"
+  },
+  {
+    "variant": "unet",
+    "seed": 45,
+    "file": "unet/seed45/best.pt",
+    "sha256": "85cfa30c5026286e7a37365532271a2f018ee28c6364a606bdca54f13c3a550a",
+    "training_checkpoint_sha256": "e7c61452a75df3dfa8c16f7c03d4ccbde963417690e15766c63e68922de468f7",
+    "inference_only": true,
+    "source_note": "Verified from 5_seed_all_external_Colorectal_weights.zip and local training folder baseline_5_seed_training_0_20_full"
+  },
+  {
+    "variant": "unet",
+    "seed": 46,
+    "file": "unet/seed46/best.pt",
+    "sha256": "1e140de6487ac0183020319c12b39dff5edb37ec3c24f9fed78dc2ef5f2e2412",
+    "training_checkpoint_sha256": "f3000253f5c93e12efca65d80648acd8623ca99d6bece878193c17788f35e05e",
+    "inference_only": true,
+    "source_note": "Verified from 5_seed_all_external_Colorectal_weights.zip and local training folder baseline_5_seed_training_0_20_full"
+  },
+  {
+    "variant": "unet",
+    "seed": 47,
+    "file": "unet/seed47/best.pt",
+    "sha256": "9c7f2e2fd98169af9472620716ef7a779b1fe4bfcec67619b20862f3e8034a40",
+    "training_checkpoint_sha256": "9168c0e158e9061dfc6eaac8ccffa152ce4e45b275d2fe9cc444fce1996660e4",
+    "inference_only": true,
+    "source_note": "Verified from 5_seed_all_external_Colorectal_weights.zip and local training folder baseline_5_seed_training_0_20_full"
+  },
+  {
+    "variant": "unet",
+    "seed": 48,
+    "file": "unet/seed48/best.pt",
+    "sha256": "28cd07a79490d2351962737030d74156cdd782ab1d937af14ed203bf974d37ef",
+    "training_checkpoint_sha256": "1da9d23c6b0fd8a76ad368d5e92550e028914298ccb8ce317f6576c6896a4653",
+    "inference_only": true,
+    "source_note": "Verified from 5_seed_all_external_Colorectal_weights.zip and local training folder baseline_5_seed_training_0_20_full"
+  }
+]

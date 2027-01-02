@@ -45,9 +45,22 @@
     "unmatched_seg_frame_positions_in_irregular_series": 34
   },
   "cross_cohort_overlap": {
-    "screen_status": "in_progress",
+    "screen_performed": false,
     "independence_claim": false,
-    "note": "No cross-cohort independence claim is made pending an image-level LiTS-to-colorectal comparison."
+    "note": "LiTS and TCIA Colorectal-Liver-Metastases were obtained and processed separately; no image-level comparison was performed to exclude shared patients."
   },
-  "patient_identifiers_exported": false
+  "patient_identifiers_exported": false,
+  "orientation_policy": {
+    "convention": "LAS",
+    "orientation_codes": [
+      "L",
+      "A",
+      "S"
+    ],
+    "method": "NIfTI affine reorientation (nibabel ornt_transform) applied identically to CT and segmentation masks before inference",
+    "roi_boxes_differ_from_non_las": "180 / 180",
+    "all_four_variants_roi_sha256_identical": "d234c2330aec454e3037ebb9ebc3765e404505b966b80d1ef13c0f358cb61b93",
+    "supersedes_non_las_results": true,
+    "kaggle_las_preparation_audit_archived_locally": false
+  }
 }
